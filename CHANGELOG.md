@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.13.0
+
+A small status pill, a search of its own width, and saved views as chips beside the search, as the app mockups draw them
+in a list's find row and table. Every element and class of 0.12.0 keeps its markup; two looks change, both listed below.
+
+### Status pill
+
+- `.sheen-pill.sheen-small`: 22px tall with 12px words (`--sheen-size-pill-small`, `--sheen-size-pill-small-text`, the
+  sizes a picker's pill in a small table already had). `<x-sheen::pill class="sheen-small">` takes it.
+- Look change: a pill inside `.sheen-table.sheen-small` is small without the class, as a pill menu button there already
+  was. Such a pill was 26px with 13px words before.
+
+### Find row
+
+- `.sheen-find.sheen-fixed`: the search keeps `--sheen-size-find` (the new `size.find` token, 300) and only shrinks on a
+  narrow row, where `.sheen-find` alone takes the whole row.
+- Look change: a find row that holds a `.sheen-chip-row` gives its search that width, and the chip row takes the rest of
+  the row (add `.sheen-scroll` to keep the chips on one line). Saved views drawn as `.sheen-chip.sheen-small` buttons with
+  `aria-pressed` sit beside the search that way. Before, the search took the whole row and squeezed the chips.
+
+### Fixes
+
+- The elements page names its version again (it said 0.11.1 through 0.12.0).
+- The 0.12.0 entry below said the open menu carries `sheen-menu-end` while it lines up with the end edge. It carries the
+  class whenever `align="end"` asks for it; a menu that takes the other edge to stay whole carries `sheen-menu-flip` too.
+
 ## 0.12.0
 
 A menu button can open its menu lined up with its own end edge. Additive: every element, attribute and class of 0.11.1
@@ -11,7 +37,8 @@ works as before, and a menu button without the new attribute opens where it did.
   the end of a bar or a page head opens its menu under itself, where a wider menu used to start at the button's start
   edge and reach past its end. Near the screen's start edge the menu still takes the other edge, so it stays whole.
 - The attribute is read each time the menu opens, so an app can set it after the element is drawn. The open menu
-  carries the class `sheen-menu-end` while it is lined up that way.
+  carries the class `sheen-menu-end` while the attribute asks for the end edge, and `sheen-menu-flip` as well when it
+  takes the other edge to stay whole (corrected in 0.13.0).
 
 ## 0.11.1
 
