@@ -324,7 +324,7 @@ work, and fills in its own words.
 | `.sheen-list-kit` | the column the three rows sit in; a container, so the rows fold at 760px of its own width |
 | `.sheen-views-row`, `.sheen-view-tabs`, `.sheen-view-tab` (`small` count), `.sheen-views-end` | quick filters as tabs with counts, saved views at the end (a menu button there opens 320px to 360px wide; a class rule on that button or an inline `--sheen-menu-min-size` or `--sheen-menu-max-size` wins) |
 | `.sheen-find-row`, `.sheen-control`, `.sheen-find`, `.sheen-control-count`, `.sheen-compact-glyph` | one wide search and compact 36px controls; a compact control keeps only its glyph and count when narrow |
-| `.sheen-find.sheen-fixed` (0.13.0), `.sheen-chip-row` in a find row | a search of its own width (`--sheen-size-find`, 300px) that only shrinks; a find row holding a chip row (saved views as `.sheen-chip.sheen-small` buttons with `aria-pressed`) gives its search that width and the chips the rest |
+| `.sheen-find.sheen-fixed`, `.sheen-view-chips` (0.13.0) | a search of its own width (`--sheen-size-find`, 300px; never under half the row); saved views as chips on a `.sheen-chip-row.sheen-view-chips` of `.sheen-chip.sheen-small` buttons with `aria-pressed`: in a find row they give the search that width and take the rest |
 | `.sheen-applied-row`, `.sheen-filter-chip`, `.sheen-chip-remove`, `.sheen-last-used`, `.sheen-result-count` | one removable chip per filter, Clear all and the count; narrow, chips scroll and the count stays |
 | `.sheen-link-button` | a text button for small steps: Save view, Clear all, Select all |
 | `.sheen-page-tabs` (with `.sheen-view-tab` links, `aria-current="page"`) | a module's page tab row |

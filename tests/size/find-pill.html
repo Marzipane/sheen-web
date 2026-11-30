@@ -1,7 +1,8 @@
 <!doctype html>
 <!-- 0.13.0 a list's find row and table as the app mockups draw them: a search of its own width with saved views as chips
      beside it, a small table whose status pills are small, and the table's foot with its range line and pager. Open it
-     next to the mockups' work queue and rules lists at 1440 wide; ?dir=rtl&theme=dark for Arabic dark. -->
+     next to the mockups' work queue and rules lists at 1440 wide; ?dir=rtl&theme=dark for Arabic dark, with the mockups'
+     Arabic words. -->
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
@@ -12,11 +13,6 @@
   body { margin: 0; background: var(--sheen-background); font-family: system-ui, sans-serif; }
   main { display: grid; gap: 16px; padding: 24px; }
 </style>
-<script>
-  const q = new URLSearchParams(location.search);
-  if (q.get('dir') === 'rtl') document.documentElement.setAttribute('dir', 'rtl');
-  if (q.get('theme')) document.documentElement.setAttribute('data-theme', q.get('theme'));
-</script>
 </head>
 <body class="sheen">
 <main>
@@ -24,30 +20,30 @@
     <div class="sheen-find-row" role="search">
       <label class="sheen-control sheen-find" data-size="search">
         <svg class="sheen-icon" aria-hidden="true"></svg>
-        <input type="search" placeholder="Search work items" aria-label="Search work items">
+        <input type="search" placeholder="Search work items" data-ar-placeholder="ابحث في المهام" aria-label="Search work items">
         <kbd class="sheen-kbd">/</kbd>
       </label>
-      <div class="sheen-chip-row sheen-scroll" role="group" aria-label="Views" data-size="chips">
-        <button type="button" class="sheen-chip sheen-small" aria-pressed="false">My work</button>
-        <button type="button" class="sheen-chip sheen-small" aria-pressed="false">Needs someone</button>
-        <button type="button" class="sheen-chip sheen-small" aria-pressed="false">Due soon</button>
-        <button type="button" class="sheen-chip sheen-small" aria-pressed="false">Money</button>
-        <button type="button" class="sheen-chip sheen-small" aria-pressed="false">Field</button>
-        <button type="button" class="sheen-chip sheen-small" aria-pressed="true">All <span class="sheen-num">14</span></button>
+      <div class="sheen-chip-row sheen-scroll sheen-view-chips" role="group" aria-label="Views" data-size="chips">
+        <button type="button" class="sheen-chip sheen-small" aria-pressed="false" data-ar="عملي">My work</button>
+        <button type="button" class="sheen-chip sheen-small" aria-pressed="false" data-ar="بلا مسؤول">Needs someone</button>
+        <button type="button" class="sheen-chip sheen-small" aria-pressed="false" data-ar="قريب الموعد">Due soon</button>
+        <button type="button" class="sheen-chip sheen-small" aria-pressed="false" data-ar="المالية">Money</button>
+        <button type="button" class="sheen-chip sheen-small" aria-pressed="false" data-ar="الميدان">Field</button>
+        <button type="button" class="sheen-chip sheen-small" aria-pressed="true" data-ar="الكل 14">All 14</button>
       </div>
     </div>
   </div>
 
   <div class="sheen-table-wrap sheen-table-card">
     <table class="sheen-table sheen-small">
-      <thead><tr><th scope="col">Applies to</th><th scope="col">Priority</th><th scope="col">Status</th></tr></thead>
+      <thead><tr><th scope="col" data-ar="النوع">Type</th><th scope="col" data-ar="السبب">Why</th><th scope="col" data-ar="الحالة">Status</th></tr></thead>
       <tbody>
-        <tr><td>Safety and access</td><td>Urgent</td><td><span class="sheen-pill sheen-success" data-size="pill">Live</span></td></tr>
-        <tr><td>All other tickets</td><td>Normal</td><td><span class="sheen-pill sheen-danger" data-size="pill">Over time</span></td></tr>
+        <tr><td><span class="sheen-pill sheen-danger" data-size="pill" data-ar="دفع فاشل">Failed payment</span></td><td data-ar="رُفضت البطاقة مرتين">Card declined twice</td><td><span class="sheen-pill sheen-danger" data-ar="تجاوز الموعد">Over time</span></td></tr>
+        <tr><td><span class="sheen-pill sheen-warning" data-size="pill" data-ar="غير مُجاب">Not answered</span></td><td data-ar="لا شاحنة أو طقم متاح">No van or kit free</td><td><span class="sheen-pill sheen-warning" data-ar="مفتوحة">Open</span></td></tr>
       </tbody>
     </table>
     <div class="sheen-table-foot" data-size="foot">
-      <span>Showing 1–5 of 14</span>
+      <span data-ar="عرض 1–5 من 14">Showing 1–5 of 14</span>
       <span class="sheen-pager">
         <button type="button" aria-label="Previous page" disabled><svg class="sheen-icon" aria-hidden="true"></svg></button>
         <b>1</b>
@@ -56,8 +52,18 @@
     </div>
   </div>
 
-  <p><span class="sheen-pill sheen-small sheen-warning" data-size="pill-classed">Open</span>
-     <span class="sheen-pill" data-size="pill-plain">Open</span></p>
+  <p><span class="sheen-pill sheen-small sheen-warning" data-size="pill-classed" data-ar="مفتوحة">Open</span>
+     <span class="sheen-pill" data-size="pill-plain" data-ar="مفتوحة">Open</span></p>
 </main>
+<script>
+  const q = new URLSearchParams(location.search);
+  if (q.get('theme')) document.documentElement.setAttribute('data-theme', q.get('theme'));
+  if (q.get('dir') === 'rtl') {
+    document.documentElement.setAttribute('dir', 'rtl');
+    document.documentElement.setAttribute('lang', 'ar');
+    for (const el of document.querySelectorAll('[data-ar]')) el.textContent = el.dataset.ar;
+    for (const el of document.querySelectorAll('[data-ar-placeholder]')) el.placeholder = el.dataset.arPlaceholder;
+  }
+</script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 ## 0.13.0
 
 A small status pill, a search of its own width, and saved views as chips beside the search, as the app mockups draw them
-in a list's find row and table. Every element and class of 0.12.0 keeps its markup; two looks change, both listed below.
+in a list's find row and table. Every element and class of 0.12.0 keeps its markup; one look changes, in small tables.
 
 ### Status pill
 
@@ -14,11 +14,13 @@ in a list's find row and table. Every element and class of 0.12.0 keeps its mark
 
 ### Find row
 
-- `.sheen-find.sheen-fixed`: the search keeps `--sheen-size-find` (the new `size.find` token, 300) and only shrinks on a
-  narrow row, where `.sheen-find` alone takes the whole row.
-- Look change: a find row that holds a `.sheen-chip-row` gives its search that width, and the chip row takes the rest of
-  the row (add `.sheen-scroll` to keep the chips on one line). Saved views drawn as `.sheen-chip.sheen-small` buttons with
-  `aria-pressed` sit beside the search that way. Before, the search took the whole row and squeezed the chips.
+- `.sheen-find.sheen-fixed`: the search keeps `--sheen-size-find` (the new `size.find` token, 300), where `.sheen-find`
+  alone takes the whole row. On a narrow row it shrinks, never under half the row: 276px of a 552px row, 156px of 312px.
+  It takes the mockups' 12px corners and 14px words from the new `radius.find` and `size.findText` tokens.
+- `.sheen-view-chips`: saved views as chips, on a `.sheen-chip-row` of `.sheen-chip.sheen-small` buttons with
+  `aria-pressed`. A find row that holds one gives its search the fixed width without the class, and the chips take the
+  rest of the row (add `.sheen-scroll` to keep them on one line and scroll). Any other chip row in a find row, such as a
+  filter's chip choices, changes nothing.
 
 ### Fixes
 
