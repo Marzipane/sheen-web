@@ -3,6 +3,8 @@
 //   A button with a menu. class="sheen-small" on the element makes its button the small size. With glyph, the button shows only that sheen glyph and label becomes its accessible name.
 //   variant="control" draws the button as a find-row control (36px, outlined; square with a glyph);
 //   icon="star" puts a glyph before the label, chevron a chevron after it, compact keeps only the icon in a narrow list kit.
+//   align="end" (0.12.0) lines the menu up with the button's end edge instead of its start edge, as a bar's or a head's
+//   menu at the end of its row does; it still takes the other edge where the screen has no room.
 //   menu.items = [{id, label, disabled, hint, shortcut, danger, glyph, accent}], plus {separator: true} and {heading: 'Words'}
 //   between them. hint is a second line (why an item is off, who can do it); shortcut shows at the end; glyph before the
 //   label. Up and Down move and skip disabled items, separators and headings, Enter picks, Esc
@@ -98,6 +100,7 @@ class SheenMenuButton extends HTMLElement {
   open() {
     var self = this;
     this.button.setAttribute('aria-expanded', 'true');
+    this.menu.classList.toggle('sheen-menu-end', this.getAttribute('align') === 'end');
     if (!this.shown) this.shown = popup(this.menu, this.button, this, function () { self.hide(); });
     // The first item that is safe to land on: never a danger one, so Enter right after opening can't delete.
     var first = this.rows().filter(function (row) { return !row.classList.contains('sheen-danger'); })[0];

@@ -3,7 +3,7 @@
 // - takes all of its words from attributes (already translated); it never renders text of its own;
 // - mirrors for dir="rtl" (positions use inset-inline-start, keys follow the reading direction);
 // - follows light/dark through the sheen tokens and stops motion under prefers-reduced-motion.
-var VERSION = '0.11.1';
+var VERSION = '0.12.0';
 
 function define(tag, cls) {
   if (!window.customElements.get(tag)) window.customElements.define(tag, cls);
@@ -69,7 +69,7 @@ function isRtl(el) {
 }
 
 // Places a fixed (or top-layer) box under an anchor's rectangle: lined up with the anchor's start edge (read from the
-// box's own direction), on the other edge
+// box's own direction), or from 0.12.0 its end edge when the box has the class sheen-menu-end, on the other edge
 // when that would leave the screen, and above the anchor when it doesn't fit below
 // and there is more room above. A box with auto width shrinks to the room between its left and the screen's end, so it
 // is measured at 0,0 first, where nothing narrows it. Returns { flip, up } for the caller's classes.
@@ -77,10 +77,11 @@ function placeUnder(box, a) {
   var rtl = isRtl(box), s = box.style, gap = 6, w = window.innerWidth, h = window.innerHeight;
   s.position = 'fixed'; s.margin = '0'; s.right = 'auto'; s.bottom = 'auto'; s.left = '0px'; s.top = '0px';
   var r = box.getBoundingClientRect(), width = r.right - r.left, height = r.bottom - r.top;
-  var atEnd = rtl;   // in Arabic the start edge is the anchor's right edge
-  var left = atEnd ? a.right - width : a.left;
+  // The anchor's right edge: its start edge in Arabic, its end edge in English.
+  var atRight = rtl !== box.classList.contains('sheen-menu-end');
+  var left = atRight ? a.right - width : a.left;
   var flip = left < 0 || left + width > w;
-  if (flip) left = atEnd ? a.left : a.right - width;
+  if (flip) left = atRight ? a.left : a.right - width;
   // Wider than the room on either side (a phone): it keeps to the screen, and from 0.8.0 the minimum gap
   // (--sheen-space-min) from its edges where the screen has that much room to spare, so it never sits flush against one.
   var room = Math.max(0, w - width);

@@ -126,8 +126,4 @@ test('the active row scrolls into view, and a group\'s first row brings its head
   assert.deepEqual(seen, [], 'hovering scrolls nothing');
 });
 
-test('0.11.1: the version', () => {
-  assert.equal(JSON.parse(read('package.json')).version, '0.11.1');
-  const w = page('');
-  assert.equal(w.sheenElements.version, '0.11.1');
-});
+// The version check moved to menu-button-0.12.test.mjs with 0.12.0.

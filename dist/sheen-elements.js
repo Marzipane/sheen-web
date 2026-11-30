@@ -11,7 +11,7 @@ var TINTS = ["blue","red","green","orange","purple","teal","violet","gray"];
 // - takes all of its words from attributes (already translated); it never renders text of its own;
 // - mirrors for dir="rtl" (positions use inset-inline-start, keys follow the reading direction);
 // - follows light/dark through the sheen tokens and stops motion under prefers-reduced-motion.
-var VERSION = '0.11.1';
+var VERSION = '0.12.0';
 
 function define(tag, cls) {
   if (!window.customElements.get(tag)) window.customElements.define(tag, cls);
@@ -77,7 +77,7 @@ function isRtl(el) {
 }
 
 // Places a fixed (or top-layer) box under an anchor's rectangle: lined up with the anchor's start edge (read from the
-// box's own direction), on the other edge
+// box's own direction), or from 0.12.0 its end edge when the box has the class sheen-menu-end, on the other edge
 // when that would leave the screen, and above the anchor when it doesn't fit below
 // and there is more room above. A box with auto width shrinks to the room between its left and the screen's end, so it
 // is measured at 0,0 first, where nothing narrows it. Returns { flip, up } for the caller's classes.
@@ -85,10 +85,11 @@ function placeUnder(box, a) {
   var rtl = isRtl(box), s = box.style, gap = 6, w = window.innerWidth, h = window.innerHeight;
   s.position = 'fixed'; s.margin = '0'; s.right = 'auto'; s.bottom = 'auto'; s.left = '0px'; s.top = '0px';
   var r = box.getBoundingClientRect(), width = r.right - r.left, height = r.bottom - r.top;
-  var atEnd = rtl;   // in Arabic the start edge is the anchor's right edge
-  var left = atEnd ? a.right - width : a.left;
+  // The anchor's right edge: its start edge in Arabic, its end edge in English.
+  var atRight = rtl !== box.classList.contains('sheen-menu-end');
+  var left = atRight ? a.right - width : a.left;
   var flip = left < 0 || left + width > w;
-  if (flip) left = atEnd ? a.left : a.right - width;
+  if (flip) left = atRight ? a.left : a.right - width;
   // Wider than the room on either side (a phone): it keeps to the screen, and from 0.8.0 the minimum gap
   // (--sheen-space-min) from its edges where the screen has that much room to spare, so it never sits flush against one.
   var room = Math.max(0, w - width);
@@ -1948,6 +1949,8 @@ define('sheen-scope-picker', SheenScopePicker);
 //   A button with a menu. class="sheen-small" on the element makes its button the small size. With glyph, the button shows only that sheen glyph and label becomes its accessible name.
 //   variant="control" draws the button as a find-row control (36px, outlined; square with a glyph);
 //   icon="star" puts a glyph before the label, chevron a chevron after it, compact keeps only the icon in a narrow list kit.
+//   align="end" (0.12.0) lines the menu up with the button's end edge instead of its start edge, as a bar's or a head's
+//   menu at the end of its row does; it still takes the other edge where the screen has no room.
 //   menu.items = [{id, label, disabled, hint, shortcut, danger, glyph, accent}], plus {separator: true} and {heading: 'Words'}
 //   between them. hint is a second line (why an item is off, who can do it); shortcut shows at the end; glyph before the
 //   label. Up and Down move and skip disabled items, separators and headings, Enter picks, Esc
@@ -2043,6 +2046,7 @@ class SheenMenuButton extends HTMLElement {
   open() {
     var self = this;
     this.button.setAttribute('aria-expanded', 'true');
+    this.menu.classList.toggle('sheen-menu-end', this.getAttribute('align') === 'end');
     if (!this.shown) this.shown = popup(this.menu, this.button, this, function () { self.hide(); });
     // The first item that is safe to land on: never a danger one, so Enter right after opening can't delete.
     var first = this.rows().filter(function (row) { return !row.classList.contains('sheen-danger'); })[0];
