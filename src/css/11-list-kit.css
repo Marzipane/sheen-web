@@ -37,6 +37,11 @@ sheen-lookup[data-disabled],sheen-select[data-disabled],.sheen-select-option[ari
 sheen-lookup[variant="control"][data-open],sheen-select[variant="control"][data-open],.sheen-control[aria-expanded="true"]{background:var(--sheen-tonal)}
 .sheen-control .sheen-icon{inline-size:15px;block-size:15px;flex:none;color:var(--sheen-text-secondary)}
 .sheen-find{flex:1 1 auto;min-inline-size:0;cursor:text;font-weight:400}
+/* a search of its own width (0.13.0): it keeps --sheen-size-find and shrinks on a narrow row, never under half the row. A
+   find row that holds saved views as chips (a chip row marked .sheen-view-chips) gives its search that width, and the chips
+   take the rest of the row and scroll in it. Any other chip row in a find row (a filter's choices) changes nothing. */
+:is(.sheen-find.sheen-fixed,.sheen-find-row:has(.sheen-view-chips) .sheen-find){flex:0 1 var(--sheen-size-find);min-inline-size:min(var(--sheen-size-find),50%);border-radius:var(--sheen-radius-find);font-size:var(--sheen-size-find-text)}
+.sheen-find-row .sheen-view-chips{flex:1 1 auto;min-inline-size:0}
 .sheen-select-input,.sheen-find input{all:unset;flex:1;min-inline-size:0;color:var(--sheen-text)}
 .sheen-select-placeholder,.sheen-select-input::placeholder,.sheen-find input::placeholder{color:var(--sheen-text-tertiary)}
 .sheen-control-count{min-inline-size:18px;block-size:18px;border-radius:9px;padding-inline:5px;display:inline-grid;place-items:center;background:var(--sheen-accent);color:var(--sheen-on-accent);font-size:11px;font-weight:700;font-variant-numeric:tabular-nums}

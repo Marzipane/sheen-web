@@ -2,7 +2,6 @@
 // menu does, instead of its start edge. It still flips to the other edge where the screen has no room.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { page } from './setup.mjs';
 
 // jsdom's window is 1024 wide. A 260px menu under a button at the given rectangle.
@@ -66,7 +65,4 @@ test('menu button align="end": the menu carries sheen-menu-end, which placement 
   assert.equal(list.style.left, '400px');
 });
 
-test('0.12.0: the version', () => {
-  assert.equal(JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')).version, '0.12.0');
-  assert.equal(page('').sheenElements.version, '0.12.0');
-});
+// The version check moved to kit-0.13.test.mjs with 0.13.0.
