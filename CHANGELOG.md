@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.12.0
+
+A menu button can open its menu lined up with its own end edge. Additive: every element, attribute and class of 0.11.1
+works as before, and a menu button without the new attribute opens where it did.
+
+### `<sheen-menu-button>`
+
+- `align="end"` lines the menu up with the button's end edge: the right edge in English, the left in Arabic. A button at
+  the end of a bar or a page head opens its menu under itself, where a wider menu used to start at the button's start
+  edge and reach past its end. Near the screen's start edge the menu still takes the other edge, so it stays whole.
+- The attribute is read each time the menu opens, so an app can set it after the element is drawn. The open menu
+  carries the class `sheen-menu-end` while it is lined up that way.
+
 ## 0.11.1
 
 The command palette lists every item while its box is empty. From 0.3.0 to 0.11.0 it drew the first 60 rows, typed or
