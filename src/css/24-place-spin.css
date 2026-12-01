@@ -1,0 +1,18 @@
+/* 0.14.0 where a dialog sits, and a spinner */
+/* Two parts the app mockups draw that pages built by hand: a dialog placed 14% down or in the middle, and a spinner
+   before the words of a step at work. Each is a class a page opts in to; a page without them draws as in 0.13. */
+/* A modal <dialog> sits in the middle of the window, where the browser puts it, and a confirm 14% down. .sheen-place-top
+   puts any dialog 14% down as well, as the app mockups place the shortcuts sheet under the header; .sheen-place-center
+   brings a confirm back to the middle, as the mockups draw the confirm of a page's own step. A dialog taller than its
+   room still scrolls inside. */
+.sheen-dialog.sheen-place-top{margin-block-start:14vh;max-block-size:calc(100dvh - 14vh - var(--sheen-space-l))}
+.sheen-dialog.sheen-place-center,.sheen-dialog.sheen-small.sheen-confirm.sheen-place-center{margin-block:auto;max-block-size:calc(100dvh - 48px)}
+/* a spinner: a ring in the words' colour with its end quarter open, turning once in .8s, as the mockups draw a step at
+   work; still with less motion. In a busy button it goes before the words, the button's own 8px from them:
+   <button class="sheen-button" aria-busy="true"><span class="sheen-spinner" aria-hidden="true"></span>Working…</button>,
+   and the pointer over that button shows progress. */
+.sheen-spinner{display:inline-block;flex:none;box-sizing:border-box;inline-size:var(--sheen-size-spinner);block-size:var(--sheen-size-spinner);border:var(--sheen-size-spinner-stroke) solid currentColor;border-inline-end-color:transparent;border-radius:50%}
+@media (prefers-reduced-motion: no-preference){.sheen-spinner{animation:sheen-spinner .8s linear infinite}}
+@keyframes sheen-spinner{to{transform:rotate(360deg)}}
+.sheen-button[aria-busy="true"]{cursor:progress}
+/* end 0.14.0 where a dialog sits, and a spinner */

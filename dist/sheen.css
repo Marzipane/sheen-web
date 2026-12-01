@@ -1,5 +1,5 @@
 /* sheen-web tokens, generated from tokens/tokens.json (Flutter sheen 0.3.6) */
-:root{--sheen-background:#FAFAF8;--sheen-surface:#FFFFFF;--sheen-surface-muted:#F2F2EF;--sheen-track:#E6E6E2;--sheen-separator:#10131817;--sheen-text:#101318;--sheen-text-secondary:#555B66;--sheen-text-tertiary:#6A707B;--sheen-accent:#0A5FE0;--sheen-on-accent:#FFFFFF;--sheen-accent-text:#0A5FE0;--sheen-success:#0B7A3E;--sheen-warning:#8F5200;--sheen-danger:#C62828;--sheen-rating:#F5B83D;--sheen-sheet:#FFFFFF;--sheen-deal-fill:#C62828;--sheen-tonal:#1013180D;--sheen-tint-blue:#1F6FEB;--sheen-tint-red:#E5484D;--sheen-tint-green:#30A46C;--sheen-tint-orange:#F76B15;--sheen-tint-purple:#6E56CF;--sheen-tint-teal:#0090A8;--sheen-tint-violet:#8E4EC6;--sheen-tint-gray:#6A707B;--sheen-space-xs:4px;--sheen-space-s:8px;--sheen-space-m:12px;--sheen-space-l:16px;--sheen-space-xl:20px;--sheen-space-xxl:24px;--sheen-space-xxxl:32px;--sheen-space-hit:44px;--sheen-space-min:8px;--sheen-radius-card:24px;--sheen-radius-photo:20px;--sheen-radius-sheet:38px;--sheen-radius-field:14px;--sheen-radius-group:20px;--sheen-radius-find:12px;--sheen-width-readable:720px;--sheen-width-wide:1080px;--sheen-width-page:1440px;--sheen-size-app-bar:60px;--sheen-size-field:38px;--sheen-size-control:36px;--sheen-size-find:300px;--sheen-size-find-text:14px;--sheen-size-avatar-xs:18px;--sheen-size-avatar-s:30px;--sheen-size-avatar-m:40px;--sheen-size-avatar-xs-text:9px;--sheen-size-avatar-s-text:12px;--sheen-size-avatar-m-text:15px;--sheen-size-avatar-note-text:12px;--sheen-size-button-xsmall:32px;--sheen-size-confirm:440px;--sheen-size-confirm-button:34px;--sheen-size-pill-small:22px;--sheen-size-pill-small-text:12px;--sheen-size-select-chip:24px;--sheen-size-select-clear:24px;--sheen-size-panel-wide:440px;--sheen-size-icon-button-compact:30px;--sheen-size-icon-button-compact-radius:9px;--sheen-size-icon-button-compact-glyph:18px;--sheen-size-table-tight-padding:9px;--sheen-size-date-pop-min:260px;--sheen-size-date-pop-max:360px;--sheen-size-date-range-pop:540px;--sheen-size-date-presets:168px;--sheen-size-date-end:42px;--sheen-size-calendar-day:30px;--sheen-size-calendar-button:24px;--sheen-size-scope-segment:30px;--sheen-size-scope-row:30px;--sheen-size-scope-chip:26px;--sheen-size-scope-list:260px;--sheen-size-chart:180px;--sheen-motion-press:337ms linear(0, 0.029, 0.099, 0.189, 0.286, 0.381, 0.471, 0.553, 0.625, 0.688, 0.742, 0.787, 0.826, 0.858, 0.884, 0.906, 0.924, 0.939, 0.951, 0.961, 0.968, 0.975, 0.98, 0.984, 0.987, 0.99, 0.992, 0.994, 0.995, 0.996, 0.997, 0.997, 1);--sheen-motion-press-duration:337ms;--sheen-motion-snappy:385ms linear(0, 0.028, 0.095, 0.186, 0.287, 0.389, 0.487, 0.578, 0.658, 0.728, 0.788, 0.838, 0.878, 0.911, 0.937, 0.957, 0.972, 0.984, 0.992, 0.998, 1.002, 1.004, 1.006, 1.006, 1.006, 1.006, 1.006, 1.005, 1.004, 1.004, 1.003, 1.002, 1);--sheen-motion-snappy-duration:385ms;--sheen-motion-smooth:607ms linear(0, 0.029, 0.099, 0.189, 0.286, 0.382, 0.472, 0.553, 0.625, 0.688, 0.742, 0.788, 0.826, 0.858, 0.885, 0.906, 0.924, 0.939, 0.951, 0.961, 0.968, 0.975, 0.98, 0.984, 0.987, 0.99, 0.992, 0.994, 0.995, 0.996, 0.997, 0.997, 1);--sheen-motion-smooth-duration:607ms;--sheen-motion-gentle:809ms linear(0, 0.029, 0.099, 0.189, 0.286, 0.382, 0.471, 0.553, 0.625, 0.688, 0.742, 0.787, 0.826, 0.858, 0.884, 0.906, 0.924, 0.939, 0.951, 0.961, 0.968, 0.975, 0.98, 0.984, 0.987, 0.99, 0.992, 0.994, 0.995, 0.996, 0.997, 0.997, 1);--sheen-motion-gentle-duration:809ms;--sheen-motion-celebrate:729ms linear(0, 0.036, 0.124, 0.242, 0.372, 0.501, 0.621, 0.727, 0.816, 0.888, 0.944, 0.985, 1.014, 1.032, 1.042, 1.046, 1.045, 1.042, 1.037, 1.031, 1.025, 1.019, 1.014, 1.01, 1.006, 1.003, 1.001, 1, 0.999, 0.998, 0.998, 0.998, 1);--sheen-motion-celebrate-duration:729ms;--sheen-motion-fade-in:180ms;--sheen-motion-fade-out:120ms;--sheen-motion-reduced-fade:150ms;--sheen-motion-press-down:120ms;--sheen-motion-stagger:30ms;--sheen-motion-ease-out:cubic-bezier(0.2, 0, 0, 1);--sheen-motion-ease-in:cubic-bezier(0.4, 0, 1, 1);--sheen-motion-press-scale:0.97;color-scheme:light}
+:root{--sheen-background:#FAFAF8;--sheen-surface:#FFFFFF;--sheen-surface-muted:#F2F2EF;--sheen-track:#E6E6E2;--sheen-separator:#10131817;--sheen-text:#101318;--sheen-text-secondary:#555B66;--sheen-text-tertiary:#6A707B;--sheen-accent:#0A5FE0;--sheen-on-accent:#FFFFFF;--sheen-accent-text:#0A5FE0;--sheen-success:#0B7A3E;--sheen-warning:#8F5200;--sheen-danger:#C62828;--sheen-rating:#F5B83D;--sheen-sheet:#FFFFFF;--sheen-deal-fill:#C62828;--sheen-tonal:#1013180D;--sheen-tint-blue:#1F6FEB;--sheen-tint-red:#E5484D;--sheen-tint-green:#30A46C;--sheen-tint-orange:#F76B15;--sheen-tint-purple:#6E56CF;--sheen-tint-teal:#0090A8;--sheen-tint-violet:#8E4EC6;--sheen-tint-gray:#6A707B;--sheen-space-xs:4px;--sheen-space-s:8px;--sheen-space-m:12px;--sheen-space-l:16px;--sheen-space-xl:20px;--sheen-space-xxl:24px;--sheen-space-xxxl:32px;--sheen-space-hit:44px;--sheen-space-min:8px;--sheen-radius-card:24px;--sheen-radius-photo:20px;--sheen-radius-sheet:38px;--sheen-radius-field:14px;--sheen-radius-group:20px;--sheen-radius-find:12px;--sheen-radius-avatar-xs:5px;--sheen-radius-avatar-s:8px;--sheen-radius-avatar-m:10px;--sheen-width-readable:720px;--sheen-width-table:960px;--sheen-width-wide:1080px;--sheen-width-page:1440px;--sheen-breakpoint-narrow:760px;--sheen-breakpoint-medium:960px;--sheen-size-app-bar:60px;--sheen-size-field:38px;--sheen-size-control:36px;--sheen-size-find:300px;--sheen-size-find-text:14px;--sheen-size-avatar-xs:18px;--sheen-size-avatar-s:30px;--sheen-size-avatar-m:40px;--sheen-size-avatar-xs-text:9px;--sheen-size-avatar-s-text:12px;--sheen-size-avatar-m-text:15px;--sheen-size-avatar-note-text:12px;--sheen-size-button-xsmall:32px;--sheen-size-confirm:440px;--sheen-size-confirm-button:34px;--sheen-size-pill-small:22px;--sheen-size-pill-small-text:12px;--sheen-size-select-chip:24px;--sheen-size-select-clear:24px;--sheen-size-panel-wide:440px;--sheen-size-panel-large:880px;--sheen-size-msg-time:11px;--sheen-size-spinner:16px;--sheen-size-spinner-stroke:2px;--sheen-size-toast-edge:1.5px;--sheen-size-alert-title:15px;--sheen-size-alert-text:13px;--sheen-size-alert-note:12.5px;--sheen-size-icon-button-compact:30px;--sheen-size-icon-button-compact-radius:9px;--sheen-size-icon-button-compact-glyph:18px;--sheen-size-table-tight-padding:9px;--sheen-size-date-pop-min:260px;--sheen-size-date-pop-max:360px;--sheen-size-date-range-pop:540px;--sheen-size-date-presets:168px;--sheen-size-date-end:42px;--sheen-size-calendar-day:30px;--sheen-size-calendar-button:24px;--sheen-size-scope-segment:30px;--sheen-size-scope-row:30px;--sheen-size-scope-chip:26px;--sheen-size-scope-list:260px;--sheen-size-chart:180px;--sheen-motion-press:337ms linear(0, 0.029, 0.099, 0.189, 0.286, 0.381, 0.471, 0.553, 0.625, 0.688, 0.742, 0.787, 0.826, 0.858, 0.884, 0.906, 0.924, 0.939, 0.951, 0.961, 0.968, 0.975, 0.98, 0.984, 0.987, 0.99, 0.992, 0.994, 0.995, 0.996, 0.997, 0.997, 1);--sheen-motion-press-duration:337ms;--sheen-motion-snappy:385ms linear(0, 0.028, 0.095, 0.186, 0.287, 0.389, 0.487, 0.578, 0.658, 0.728, 0.788, 0.838, 0.878, 0.911, 0.937, 0.957, 0.972, 0.984, 0.992, 0.998, 1.002, 1.004, 1.006, 1.006, 1.006, 1.006, 1.006, 1.005, 1.004, 1.004, 1.003, 1.002, 1);--sheen-motion-snappy-duration:385ms;--sheen-motion-smooth:607ms linear(0, 0.029, 0.099, 0.189, 0.286, 0.382, 0.472, 0.553, 0.625, 0.688, 0.742, 0.788, 0.826, 0.858, 0.885, 0.906, 0.924, 0.939, 0.951, 0.961, 0.968, 0.975, 0.98, 0.984, 0.987, 0.99, 0.992, 0.994, 0.995, 0.996, 0.997, 0.997, 1);--sheen-motion-smooth-duration:607ms;--sheen-motion-gentle:809ms linear(0, 0.029, 0.099, 0.189, 0.286, 0.382, 0.471, 0.553, 0.625, 0.688, 0.742, 0.787, 0.826, 0.858, 0.884, 0.906, 0.924, 0.939, 0.951, 0.961, 0.968, 0.975, 0.98, 0.984, 0.987, 0.99, 0.992, 0.994, 0.995, 0.996, 0.997, 0.997, 1);--sheen-motion-gentle-duration:809ms;--sheen-motion-celebrate:729ms linear(0, 0.036, 0.124, 0.242, 0.372, 0.501, 0.621, 0.727, 0.816, 0.888, 0.944, 0.985, 1.014, 1.032, 1.042, 1.046, 1.045, 1.042, 1.037, 1.031, 1.025, 1.019, 1.014, 1.01, 1.006, 1.003, 1.001, 1, 0.999, 0.998, 0.998, 0.998, 1);--sheen-motion-celebrate-duration:729ms;--sheen-motion-fade-in:180ms;--sheen-motion-fade-out:120ms;--sheen-motion-reduced-fade:150ms;--sheen-motion-press-down:120ms;--sheen-motion-stagger:30ms;--sheen-motion-ease-out:cubic-bezier(0.2, 0, 0, 1);--sheen-motion-ease-in:cubic-bezier(0.4, 0, 1, 1);--sheen-motion-press-scale:0.97;color-scheme:light}
 @media (prefers-reduced-motion:reduce){:root{--sheen-motion-press:150ms linear;--sheen-motion-press-duration:150ms;--sheen-motion-snappy:150ms linear;--sheen-motion-snappy-duration:150ms;--sheen-motion-smooth:150ms linear;--sheen-motion-smooth-duration:150ms;--sheen-motion-gentle:150ms linear;--sheen-motion-gentle-duration:150ms;--sheen-motion-celebrate:150ms linear;--sheen-motion-celebrate-duration:150ms;--sheen-motion-press-scale:1;}}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--sheen-background:#05070B;--sheen-surface:#0E1219;--sheen-surface-muted:#161B24;--sheen-track:#212734;--sheen-separator:#FFFFFF17;--sheen-text:#F5F6F8;--sheen-text-secondary:#A9B0BD;--sheen-text-tertiary:#868E9D;--sheen-accent:#1F6FEB;--sheen-on-accent:#FFFFFF;--sheen-accent-text:#6AA8FF;--sheen-success:#5EE08F;--sheen-warning:#FFC266;--sheen-danger:#FF7A7A;--sheen-rating:#F5B83D;--sheen-sheet:#10141B;--sheen-deal-fill:#D93036;--sheen-tonal:#FFFFFF14;color-scheme:dark}}
 :root[data-theme="dark"]{--sheen-background:#05070B;--sheen-surface:#0E1219;--sheen-surface-muted:#161B24;--sheen-track:#212734;--sheen-separator:#FFFFFF17;--sheen-text:#F5F6F8;--sheen-text-secondary:#A9B0BD;--sheen-text-tertiary:#868E9D;--sheen-accent:#1F6FEB;--sheen-on-accent:#FFFFFF;--sheen-accent-text:#6AA8FF;--sheen-success:#5EE08F;--sheen-warning:#FFC266;--sheen-danger:#FF7A7A;--sheen-rating:#F5B83D;--sheen-sheet:#10141B;--sheen-deal-fill:#D93036;--sheen-tonal:#FFFFFF14;color-scheme:dark}
@@ -49,6 +49,16 @@
 @media (max-width:720px){.sheen-grid{grid-template-columns:minmax(0,1fr)}
 .sheen-grid.sheen-scroll-s{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1 * clamp(16px,4.45vw,64px));padding-inline:clamp(16px,4.45vw,64px);scrollbar-width:none}
 .sheen-grid.sheen-scroll-s>*{flex:0 0 78%;scroll-snap-align:start}}
+/* columns that fold (0.14.0): a grid whose columns the page gives in --sheen-fold-cols. Under the narrow breakpoint
+   (--sheen-breakpoint-narrow, 760) it takes --sheen-fold-to, one column unless the page names another; with
+   .sheen-fold-medium it folds under the medium one (960) already. The page sets the two properties and no media query of
+   its own, and leaves grid-template-columns to this rule. */
+.sheen-fold{display:grid;grid-template-columns:var(--sheen-fold-cols,minmax(0,1fr))}
+@media (max-width:960px){.sheen-fold.sheen-fold-medium{grid-template-columns:var(--sheen-fold-to,minmax(0,1fr))}}
+@media (max-width:760px){.sheen-fold{grid-template-columns:var(--sheen-fold-to,minmax(0,1fr))}}
+/* a second line (0.14.0): the line .sheen-avatar-name draws under a name, for words with no avatar beside them, such as a
+   table cell's place over its device */
+.sheen-subline{display:block;color:var(--sheen-text-secondary);font-size:var(--sheen-size-avatar-note-text)}
 .sheen-skeleton{background:linear-gradient(90deg,var(--sheen-track),var(--sheen-surface-muted),var(--sheen-track));background-size:200% 100%;border-radius:12px;animation:sheen-shimmer 1.4s linear infinite}
 @keyframes sheen-shimmer{to{background-position:-200% 0}}
 [dir="rtl"] .sheen-flip-rtl svg{transform:scaleX(-1)}
@@ -146,6 +156,18 @@
 .sheen-alert.sheen-warning{background:color-mix(in srgb,var(--sheen-warning) 14%,transparent);color:var(--sheen-text)}
 .sheen-alert.sheen-danger{background:color-mix(in srgb,var(--sheen-danger) 14%,transparent);color:var(--sheen-text)}
 .sheen-alert.sheen-success{background:color-mix(in srgb,var(--sheen-success) 14%,transparent);color:var(--sheen-text)}
+/* 0.14.0 an alert's words, its glyph and its middle: .sheen-alert-words holds a title (<b>) over its text (<span>), 15
+   and 13px as the app mockups' banner, and a fainter note (<small>, 12.5px in the secondary colour) as their offline
+   banner's line; it takes the room between the glyph and a button. A toned alert's glyph (its first svg or sheen-glyph
+   child) takes the tone's colour. .sheen-center sets the glyph and a button in the middle of the words' height, as the
+   mockups' state banner; without it they stay at the top. */
+.sheen-alert-words{display:flex;flex-direction:column;flex:1;min-inline-size:0;font-size:var(--sheen-size-alert-text);line-height:1.3}
+.sheen-alert-words>b{font-size:var(--sheen-size-alert-title)}
+.sheen-alert-words>small{font-size:var(--sheen-size-alert-note);color:var(--sheen-text-secondary)}
+.sheen-alert.sheen-warning>:is(svg,sheen-glyph){color:var(--sheen-warning)}
+.sheen-alert.sheen-danger>:is(svg,sheen-glyph){color:var(--sheen-danger)}
+.sheen-alert.sheen-success>:is(svg,sheen-glyph){color:var(--sheen-success)}
+.sheen-alert.sheen-center{align-items:center}
 .sheen-pill{display:inline-flex;align-items:center;height:26px;padding-inline:10px;border-radius:13px;font-size:13px;font-weight:700;background:var(--sheen-tonal,rgba(127,127,127,.14));color:var(--sheen-text-secondary)}
 .sheen-pill.sheen-success{background:color-mix(in srgb,var(--sheen-success) 16%,transparent);color:color-mix(in srgb,var(--sheen-success) 80%,var(--sheen-text))}
 .sheen-pill.sheen-warning{background:color-mix(in srgb,var(--sheen-warning) 16%,transparent);color:color-mix(in srgb,var(--sheen-warning) 80%,var(--sheen-text))}
@@ -476,6 +498,10 @@
 .sheen-msg-user{align-self:flex-end;background:var(--sheen-accent);color:var(--sheen-on-accent);border-end-end-radius:6px}
 .sheen-msg-ai{align-self:flex-start;background:var(--sheen-surface-muted);border-end-start-radius:6px}
 .sheen-msg-note{align-self:center;font-size:12.5px;color:var(--sheen-text-tertiary);text-align:center}
+/* a bubble's time (0.14.0): a <small> as its last child, on a line of its own under the words, 11px and faded to 70%, as
+   the app mockups draw a message's time; in a sent bubble it stays full white, which keeps 4.5:1 on the accent */
+.sheen-msg>small{display:block;margin-block-start:calc(var(--sheen-space-xs) / 2);font-size:var(--sheen-size-msg-time);opacity:.7}
+.sheen-msg-user>small{opacity:1}
 .sheen-drawer{position:sticky;inset-block-start:0;block-size:100dvh;inline-size:min(400px,100vw);display:flex;flex-direction:column;border-radius:0;padding:16px;gap:12px;z-index:6}
 .sheen-drawer[hidden]{display:none}
 @media (max-width:1100px){.sheen-drawer{position:fixed;inset-block:0;inset-inline-end:0}}
@@ -702,7 +728,9 @@ sheen-menu-button{position:relative;display:inline-block}
 .sheen-menu-item[aria-disabled="true"]{color:var(--sheen-text-tertiary);cursor:not-allowed}
 .sheen-menu-item:has(.sheen-menu-words){display:flex;align-items:center;gap:10px}
 .sheen-select-words,.sheen-menu-words{display:flex;flex-direction:column;flex:1;min-inline-size:0}
-.sheen-menu-hint{font-size:11.5px;font-weight:500;color:var(--sheen-text-tertiary)}
+.sheen-menu-hint,.sheen-menu-note{font-size:11.5px;font-weight:500;color:var(--sheen-text-tertiary)}
+/* a note (0.14.0): the hint's words at the end of the label's line ("Soon"), so the item stays one line tall */
+.sheen-menu-note{flex:none;margin-inline-start:auto;white-space:nowrap}
 .sheen-menu-item .sheen-kbd{margin-inline-start:auto}
 .sheen-menu-item.sheen-danger{color:var(--sheen-danger)}
 .sheen-menu-item.sheen-danger[aria-disabled="true"]{color:var(--sheen-text-tertiary)}
@@ -1010,6 +1038,18 @@ th[aria-sort="ascending"],th[aria-sort="descending"]{color:var(--sheen-text)}
 .sheen-avatar-name{display:inline-flex;align-items:center;gap:var(--sheen-space-s)}
 .sheen-avatar-name b{white-space:nowrap}
 .sheen-avatar-name small{display:block;color:var(--sheen-text-secondary);font-size:var(--sheen-size-avatar-note-text)}
+/* 0.14.0 a square avatar: shape="square" (on the element or on a box with the class) makes a tile, as the app mockups draw
+   a glyph at the start of a list row. Its corners are radius tokens by size: 8 at 30 (size="s", the mockups' tile), 10 at
+   40, 5 at 18. On a tint it takes that tint's fill flat, as the mockups draw it, darkened as the circle's is for the same
+   4.5:1 under white; a glyph on it (the element's glyph attribute, or an svg child) is white and 60% of the box, the
+   mockups' 18 of 30. data-tint="accent" (tint="accent" on the element) fills any avatar with the accent instead. */
+.sheen-avatar[shape="square"]{border-radius:var(--sheen-radius-avatar-m)}
+.sheen-avatar[shape="square"][size="s"]{border-radius:var(--sheen-radius-avatar-s)}
+.sheen-avatar[shape="square"][size="xs"]{border-radius:var(--sheen-radius-avatar-xs)}
+.sheen-avatar[shape="square"][data-tint]{background:var(--sheen-avatar-fill)}
+.sheen-avatar[shape="square"]>svg{inline-size:60%;block-size:60%}
+.sheen-avatar[data-tint]>svg{color:var(--sheen-on-accent)}
+.sheen-avatar[data-tint="accent"]{--sheen-avatar-fill:var(--sheen-accent)}
 
 /* 13-app-pages.css */
 /* 0.7.0 app pages */
@@ -1049,6 +1089,11 @@ sheen-lookup:has(>.sheen-select-trigger:focus-visible),sheen-select:has(>.sheen-
 .sheen-page-tabs .sheen-view-tab{margin-block-end:0;padding-inline:24px;color:var(--sheen-text-secondary)}
 .sheen-page-tabs .sheen-view-tab:hover{color:var(--sheen-text)}
 .sheen-page-tabs .sheen-view-tab[aria-current="page"]{color:var(--sheen-text-secondary)}
+/* a view or page tab whose page isn't there yet (0.14.0): aria-disabled="true" keeps the resting tab's look with no hover
+   fill and no pointer, and holds the words that say why (a .sheen-visually-hidden child) inside its own box, so a
+   scrolling tab row clips them with it */
+.sheen-view-tab[aria-disabled="true"]{position:relative;cursor:default}
+.sheen-view-tab[aria-disabled="true"]:hover{color:var(--sheen-text-secondary);background:none}
 .sheen-page-title{margin:0;font-size:26px;font-weight:700;letter-spacing:-.02em}
 /* an app page's header: the crumbs at 12.5px, the 26px title and a 14px secondary
    line with room for a pill beside it, then the actions at the end edge on the bottom line. The mockups set no narrow
@@ -1103,6 +1148,12 @@ sheen-toaster[position="top"]{inset-block:var(--sheen-toaster-top,20px) auto;ins
 .sheen-toast-danger .sheen-toast-glyph{color:var(--sheen-danger)}
 sheen-toaster[position="top"] .sheen-toast{padding-block:12px;padding-inline:14px;gap:10px;border-radius:18px;cursor:default}
 sheen-toaster[position="top"] .sheen-toast-text{font-size:14.5px;font-weight:600}
+/* a danger toast (0.14.0): an edge of the danger colour at 60% just inside its own edge, as the mockups draw a step that
+   failed; at the top its action (Retry) is a small button, where the other tones keep the link (the element). The edge
+   is a shadow on a layer of its own, so the toast keeps the glass's shadows and the edge keeps its 1.5px, which a border
+   or an outline would round to whole pixels. */
+.sheen-toast.sheen-toast-danger{position:relative}
+.sheen-toast.sheen-toast-danger::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 var(--sheen-size-toast-edge) color-mix(in srgb,var(--sheen-danger) 60%,transparent)}
 @media (prefers-reduced-motion: no-preference){sheen-toaster[position="top"] .sheen-toast{animation-name:sheen-toast-down}}
 @keyframes sheen-toast-down{from{opacity:0;transform:translateY(-12px)}}
 /* small buttons in the list kit, the Filters footer and a list message are 34px (the app mockups' find row and panel) */
@@ -1416,6 +1467,10 @@ sheen-date-range[data-presets] .sheen-date-presets{padding-inline-end:0;padding-
    content and the 440px width, since this rule comes after the sheen-small one. At no specificity, as sheen-small: an
    app's class rule on the panel or an inline --sheen-panel-size wins over it. */
 :where(sheen-side-panel.sheen-wide){--sheen-panel-size:var(--sheen-size-panel-wide)}
+/* class="sheen-large" on a side panel (0.14.0): twice the wide one, 880px (--sheen-size-panel-large), for a panel that
+   holds a form beside its preview or a long trace. The window's width still caps it, and at no specificity, as the other
+   sizes, an app's class rule or an inline --sheen-panel-size wins over it. */
+:where(sheen-side-panel.sheen-large){--sheen-panel-size:var(--sheen-size-panel-large)}
 
 /* class="sheen-end" on a th or td: its words and a sort button sit at the end edge (the right, the left in Arabic), the
    way a number column lines up; with sheen-num its digits line up too */
@@ -1534,3 +1589,23 @@ sheen-chart[hidden]{display:none}
 .sheen-chart-limit-label{position:absolute;inset-inline-end:0;white-space:nowrap;font-size:11px;font-weight:600;line-height:1.5;color:var(--sheen-danger);pointer-events:none}
 /* forced colours paint every box's background over: the bars keep a system colour, the dimmed ones grey */
 @media (forced-colors: active){.sheen-chart-bar{forced-color-adjust:none;background:CanvasText}.sheen-chart-bar.sheen-chart-dim{background:GrayText}.sheen-chart-line,.sheen-chart-limit{stroke:CanvasText}.sheen-chart-area{fill:none}}
+
+/* 24-place-spin.css */
+/* 0.14.0 where a dialog sits, and a spinner */
+/* Two parts the app mockups draw that pages built by hand: a dialog placed 14% down or in the middle, and a spinner
+   before the words of a step at work. Each is a class a page opts in to; a page without them draws as in 0.13. */
+/* A modal <dialog> sits in the middle of the window, where the browser puts it, and a confirm 14% down. .sheen-place-top
+   puts any dialog 14% down as well, as the app mockups place the shortcuts sheet under the header; .sheen-place-center
+   brings a confirm back to the middle, as the mockups draw the confirm of a page's own step. A dialog taller than its
+   room still scrolls inside. */
+.sheen-dialog.sheen-place-top{margin-block-start:14vh;max-block-size:calc(100dvh - 14vh - var(--sheen-space-l))}
+.sheen-dialog.sheen-place-center,.sheen-dialog.sheen-small.sheen-confirm.sheen-place-center{margin-block:auto;max-block-size:calc(100dvh - 48px)}
+/* a spinner: a ring in the words' colour with its end quarter open, turning once in .8s, as the mockups draw a step at
+   work; still with less motion. In a busy button it goes before the words, the button's own 8px from them:
+   <button class="sheen-button" aria-busy="true"><span class="sheen-spinner" aria-hidden="true"></span>Working…</button>,
+   and the pointer over that button shows progress. */
+.sheen-spinner{display:inline-block;flex:none;box-sizing:border-box;inline-size:var(--sheen-size-spinner);block-size:var(--sheen-size-spinner);border:var(--sheen-size-spinner-stroke) solid currentColor;border-inline-end-color:transparent;border-radius:50%}
+@media (prefers-reduced-motion: no-preference){.sheen-spinner{animation:sheen-spinner .8s linear infinite}}
+@keyframes sheen-spinner{to{transform:rotate(360deg)}}
+.sheen-button[aria-busy="true"]{cursor:progress}
+/* end 0.14.0 where a dialog sits, and a spinner */

@@ -66,6 +66,18 @@
 .sheen-alert.sheen-warning{background:color-mix(in srgb,var(--sheen-warning) 14%,transparent);color:var(--sheen-text)}
 .sheen-alert.sheen-danger{background:color-mix(in srgb,var(--sheen-danger) 14%,transparent);color:var(--sheen-text)}
 .sheen-alert.sheen-success{background:color-mix(in srgb,var(--sheen-success) 14%,transparent);color:var(--sheen-text)}
+/* 0.14.0 an alert's words, its glyph and its middle: .sheen-alert-words holds a title (<b>) over its text (<span>), 15
+   and 13px as the app mockups' banner, and a fainter note (<small>, 12.5px in the secondary colour) as their offline
+   banner's line; it takes the room between the glyph and a button. A toned alert's glyph (its first svg or sheen-glyph
+   child) takes the tone's colour. .sheen-center sets the glyph and a button in the middle of the words' height, as the
+   mockups' state banner; without it they stay at the top. */
+.sheen-alert-words{display:flex;flex-direction:column;flex:1;min-inline-size:0;font-size:var(--sheen-size-alert-text);line-height:1.3}
+.sheen-alert-words>b{font-size:var(--sheen-size-alert-title)}
+.sheen-alert-words>small{font-size:var(--sheen-size-alert-note);color:var(--sheen-text-secondary)}
+.sheen-alert.sheen-warning>:is(svg,sheen-glyph){color:var(--sheen-warning)}
+.sheen-alert.sheen-danger>:is(svg,sheen-glyph){color:var(--sheen-danger)}
+.sheen-alert.sheen-success>:is(svg,sheen-glyph){color:var(--sheen-success)}
+.sheen-alert.sheen-center{align-items:center}
 .sheen-pill{display:inline-flex;align-items:center;height:26px;padding-inline:10px;border-radius:13px;font-size:13px;font-weight:700;background:var(--sheen-tonal,rgba(127,127,127,.14));color:var(--sheen-text-secondary)}
 .sheen-pill.sheen-success{background:color-mix(in srgb,var(--sheen-success) 16%,transparent);color:color-mix(in srgb,var(--sheen-success) 80%,var(--sheen-text))}
 .sheen-pill.sheen-warning{background:color-mix(in srgb,var(--sheen-warning) 16%,transparent);color:color-mix(in srgb,var(--sheen-warning) 80%,var(--sheen-text))}

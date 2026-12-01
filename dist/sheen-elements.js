@@ -11,7 +11,7 @@ var TINTS = ["blue","red","green","orange","purple","teal","violet","gray"];
 // - takes all of its words from attributes (already translated); it never renders text of its own;
 // - mirrors for dir="rtl" (positions use inset-inline-start, keys follow the reading direction);
 // - follows light/dark through the sheen tokens and stops motion under prefers-reduced-motion.
-var VERSION = '0.13.0';
+var VERSION = '0.14.0';
 
 function define(tag, cls) {
   if (!window.customElements.get(tag)) window.customElements.define(tag, cls);
@@ -380,7 +380,9 @@ class SheenToaster extends HTMLElement {
   mount(item) {
     var self = this, o = item.opts, tone = o.tone || 'info', top = this.getAttribute('position') === 'top';
     // A glyph (0.7.0) replaces the tone's dot. At the top, as Flutter sheen's toast: the action is a link, a press on the
-    // toast closes it, and its close button shows only while it has keyboard focus. Esc on any toast closes it.
+    // toast closes it, and its close button shows only while it has keyboard focus. Esc on any toast closes it. A danger
+    // toast's action (Retry) is a small button there too (0.14.0), as the app mockups draw a step that failed.
+    var link = top && tone !== 'danger';
     var mark = o.glyph ? glyph(o.glyph, 18) : h('span', { class: 'sheen-toast-dot', 'aria-hidden': 'true' });
     if (o.glyph) mark.classList.add('sheen-toast-glyph');
     var node = h('div', { class: 'sheen-toast sheen-glass sheen-toast-' + tone, id: item.id, role: tone === 'danger' ? 'alert' : 'status' },
@@ -388,7 +390,7 @@ class SheenToaster extends HTMLElement {
       h('div', { class: 'sheen-toast-text' },
         o.title ? h('b', { text: o.title }) : null,
         o.message ? h('span', { class: 'sheen-secondary', text: o.message }) : null),
-      o.action ? h('button', { type: 'button', class: top ? 'sheen-link-button' : 'sheen-button sheen-small', text: o.action.label,
+      o.action ? h('button', { type: 'button', class: link ? 'sheen-link-button' : 'sheen-button sheen-small', text: o.action.label,
         onclick: function () { try { o.action.onClick(); } finally { self.dismiss(item.id); } } }) : null,
       h('button', { type: 'button', class: 'sheen-icon-button sheen-toast-close' + (top ? ' sheen-focus-only' : ''), 'aria-label': this.getAttribute('close-label') || '',
         onclick: function () { self.dismiss(item.id); } }, glyph('close', 18)));
@@ -1529,7 +1531,8 @@ define('sheen-hover-card', SheenHoverCard);
 //   heading="Filters" puts that title and the close button on one row above the body (0.7.0).
 //   modal dims the page behind it: a press on the dim closes it, Tab stays inside while it is open, and focus that lands
 //   outside comes back in (0.7.0). Hidden by its attribute, it takes its dim away too; moved while open, it keeps one.
-//   --sheen-panel-size sets its width (440px by default); class="sheen-small" makes it 400px wide, for filters and editors.
+//   --sheen-panel-size sets its width (440px by default); class="sheen-small" makes it 400px wide, for filters and editors;
+//   class="sheen-large" 880px (0.14.0), for a form beside its preview.
 //   Fires "sheen-panel-close".
 class SheenSidePanel extends HTMLElement {
   connectedCallback() {
@@ -1951,10 +1954,11 @@ define('sheen-scope-picker', SheenScopePicker);
 //   icon="star" puts a glyph before the label, chevron a chevron after it, compact keeps only the icon in a narrow list kit.
 //   align="end" (0.12.0) lines the menu up with the button's end edge instead of its start edge, as a bar's or a head's
 //   menu at the end of its row does; it still takes the other edge where the screen has no room.
-//   menu.items = [{id, label, disabled, hint, shortcut, danger, glyph, accent}], plus {separator: true} and {heading: 'Words'}
-//   between them. hint is a second line (why an item is off, who can do it); shortcut shows at the end; glyph before the
-//   label. Up and Down move and skip disabled items, separators and headings, Enter picks, Esc
-//   closes; focus goes back to the button. A press outside or focus leaving closes it and leaves focus where it went.
+//   menu.items = [{id, label, disabled, hint, note, shortcut, danger, glyph, accent}], plus {separator: true} and
+//   {heading: 'Words'} between them. hint is a second line (why an item is off, who can do it); note (0.14.0) is a few
+//   words at the end of the label's own line ("Soon"), so the item stays one line tall and a long menu of them still fits;
+//   shortcut shows at the end; glyph before the label. Up and Down move and skip disabled items, separators and
+//   headings, Enter picks, Esc closes; focus goes back to the button. A press outside or focus leaving closes it and leaves focus where it went.
 //   It stays on screen and above everything around it: it opens in the top layer (popover), so no scrolling box, glass
 //   (backdrop-filter) box or sticky cell can cut it off, shift it or paint over it; where the popover API is missing it is
 //   placed fixed instead. It sits under its button, lines up with the button's other edge near the screen edge, opens
@@ -2029,13 +2033,14 @@ class SheenMenuButton extends HTMLElement {
       if (item.separator) { self.menu.appendChild(h('div', { role: 'separator', class: 'sheen-menu-separator' })); return; }
       if (item.heading) { self.menu.appendChild(h('div', { role: 'presentation', class: 'sheen-menu-heading', text: item.heading })); return; }
       var row = h('button', { type: 'button', role: 'menuitem', tabindex: '-1', class: 'sheen-menu-item' + (item.danger ? ' sheen-danger' : '') + (item.accent ? ' sheen-accent' : ''), 'aria-disabled': item.disabled ? 'true' : null, 'aria-keyshortcuts': item.shortcut || null, 'data-id': item.id, onclick: function () { if (!item.disabled) self.pick(item); } });
-      // A plain item is its label alone; a glyph goes before it, a hint (why it is off, who can) under it, a shortcut at
-      // the end.
-      if (item.hint || item.shortcut || item.glyph) {
+      // A plain item is its label alone; a glyph goes before it, a hint (why it is off, who can) under it, a note and a
+      // shortcut at the end of its line.
+      if (item.hint || item.note || item.shortcut || item.glyph) {
         if (item.glyph) row.appendChild(glyph(item.glyph, 16));
         var words = h('span', { class: 'sheen-menu-words' }, h('span', { text: item.label }));
         if (item.hint) words.appendChild(h('small', { class: 'sheen-menu-hint', text: item.hint }));
         row.appendChild(words);
+        if (item.note) row.appendChild(h('small', { class: 'sheen-menu-note', text: item.note }));
         if (item.shortcut) row.appendChild(h('kbd', { class: 'sheen-kbd', text: item.shortcut }));
       } else row.textContent = item.label;
       self.menu.appendChild(row);
@@ -2082,6 +2087,10 @@ define('sheen-menu-button', SheenMenuButton);
 //   else the name. size: "s" or "xs" (the stylesheet maps them to the size tokens); 40 without. With label it is an
 //   image with that name; without, screen readers skip it (the name sits beside it). It follows later changes to every
 //   attribute.
+//   (0.14.0) glyph="phone" shows that sheen glyph instead of the initials; tint="green" (a tint name, or "accent") sets the
+//   fill where the key would pick one, with or without a name; shape="square" (the stylesheet) makes it a tile:
+//   <sheen-avatar shape="square" size="s" glyph="phone" tint="green"></sheen-avatar>. A glyph or tint it doesn't know is
+//   left out, as if the attribute weren't there.
 
 // "Maria Santos" → "MS": the first code point of each of the first n words, in capitals.
 function avatarInitials(name, n) {
@@ -2098,14 +2107,16 @@ function avatarTint(key) {
 }
 
 class SheenAvatar extends HTMLElement {
-  static get observedAttributes() { return ['name', 'letters', 'tint-key', 'image', 'label']; }
+  static get observedAttributes() { return ['name', 'letters', 'tint-key', 'image', 'label', 'glyph', 'tint']; }
   connectedCallback() { this.render(); }
   attributeChangedCallback() { if (this.isConnected) this.render(); }
   render() {
     var self = this, name = (this.getAttribute('name') || '').trim(), key = (this.getAttribute('tint-key') || '').trim();
     var letters = parseInt(this.getAttribute('letters'), 10), label = this.getAttribute('label'), src = this.getAttribute('image') || '';
+    var tint = (this.getAttribute('tint') || '').trim(), mark = (this.getAttribute('glyph') || '').trim();
+    var fill = tint === 'accent' || TINTS.indexOf(tint) >= 0 ? tint : name ? avatarTint(key || name) : '';
     this.classList.add('sheen-avatar');
-    if (name) this.setAttribute('data-tint', avatarTint(key || name)); else this.removeAttribute('data-tint');
+    if (fill) this.setAttribute('data-tint', fill); else this.removeAttribute('data-tint');
     if (label) {
       this.setAttribute('role', 'img');
       this.setAttribute('aria-label', label);
@@ -2130,7 +2141,7 @@ class SheenAvatar extends HTMLElement {
       img.setAttribute('src', src);
       this.photo = img;
     }
-    var face = name ? h('span', { text: avatarInitials(name, letters > 0 ? letters : 2) }) : glyph('user-fill', 22);
+    var face = Object.prototype.hasOwnProperty.call(GLYPHS, mark) ? glyph(mark, 20) : name ? h('span', { text: avatarInitials(name, letters > 0 ? letters : 2) }) : glyph('user-fill', 22);
     if (this.photo) this.replaceChildren(face, this.photo); else this.replaceChildren(face);
   }
 }

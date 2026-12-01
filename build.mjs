@@ -24,15 +24,23 @@ const reducedMotionVars = ({ springs, durationsMs }) =>
   Object.keys(springs).map((k) => `--sheen-motion-${k}:${durationsMs.reducedFade}ms linear;--sheen-motion-${k}-duration:${durationsMs.reducedFade}ms;`).join('') + '--sheen-motion-press-scale:1;';
 
 const tokenCss = `/* sheen-web tokens, generated from tokens/tokens.json (Flutter sheen ${tokens.flutterVersion}) */
-:root{${colorVars(tokens.color.light)}${tintVars}${numVars('space', tokens.space)}${numVars('radius', tokens.radius)}${numVars('width', tokens.width)}${numVars('size', tokens.size)}${motionVars(tokens.motion)}color-scheme:light}
+:root{${colorVars(tokens.color.light)}${tintVars}${numVars('space', tokens.space)}${numVars('radius', tokens.radius)}${numVars('width', tokens.width)}${numVars('breakpoint', tokens.breakpoint)}${numVars('size', tokens.size)}${motionVars(tokens.motion)}color-scheme:light}
 @media (prefers-reduced-motion:reduce){:root{${reducedMotionVars(tokens.motion)}}}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){${colorVars(tokens.color.dark)}color-scheme:dark}}
 :root[data-theme="dark"]{${colorVars(tokens.color.dark)}color-scheme:dark}
 :root[data-theme="light"]{${colorVars(tokens.color.light)}color-scheme:light}
 `;
 
+// Breakpoints (0.14.0): a media or container query can't read a custom property, so a query in src/css that names one,
+// @media (max-width:var(--sheen-breakpoint-narrow)), gets the token's value here. A name tokens.json lacks stops the build.
+const camel = (s) => s.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+const breakpoints = (f, text) => text.replace(/@(?:media|container)[^{]*/g, (query) => query.replace(/var\(--sheen-breakpoint-([a-z-]+)\)/g, (_, name) => {
+  const px = tokens.breakpoint[camel(name)];
+  if (px == null) throw new Error(`${f}: no breakpoint token "${name}" in tokens/tokens.json`);
+  return px + 'px';
+}));
 const parts = readdirSync('src/css').filter((f) => f.endsWith('.css')).sort();
-const css = tokenCss + parts.map((f) => `/* ${f} */\n` + readFileSync('src/css/' + f, 'utf8')).join('\n');
+const css = tokenCss + parts.map((f) => `/* ${f} */\n` + breakpoints(f, readFileSync('src/css/' + f, 'utf8'))).join('\n');
 const minCss = css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{};,>])\s*/g, '$1').replace(/:\s+/g, ':').replace(/;}/g, '}').trim();
 const js = readFileSync('src/js/sheen.js', 'utf8');
 const minJs = js.replace(/^\s*\/\/.*$/gm, '').replace(/\n\s*\n/g, '\n').trim();

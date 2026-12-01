@@ -42,7 +42,7 @@
    does a browser without :has(). A closed drawer draws nothing: out of sight, no shadow, out of the Tab order.
    data-nav-open on the shell, set by the button (sheen.js or the elements), slides it in over a dim (its shadow and dim
    are with the side panel's, in 09-elements); it hides once it has slid out, after the snappy spring's own duration. */
-@media (max-width:760px){
+@media (max-width:var(--sheen-breakpoint-narrow)){
 .sheen-sidebar-shell{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
 .sheen-sidebar{border-inline-end:0;border-block-end:1px solid var(--sheen-separator);max-block-size:40vh}
 .sheen-sidebar-shell:has(.sheen-nav-button){grid-template-rows:minmax(0,1fr)}

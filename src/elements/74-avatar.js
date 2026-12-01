@@ -5,6 +5,10 @@
 //   else the name. size: "s" or "xs" (the stylesheet maps them to the size tokens); 40 without. With label it is an
 //   image with that name; without, screen readers skip it (the name sits beside it). It follows later changes to every
 //   attribute.
+//   (0.14.0) glyph="phone" shows that sheen glyph instead of the initials; tint="green" (a tint name, or "accent") sets the
+//   fill where the key would pick one, with or without a name; shape="square" (the stylesheet) makes it a tile:
+//   <sheen-avatar shape="square" size="s" glyph="phone" tint="green"></sheen-avatar>. A glyph or tint it doesn't know is
+//   left out, as if the attribute weren't there.
 
 // "Maria Santos" → "MS": the first code point of each of the first n words, in capitals.
 function avatarInitials(name, n) {
@@ -21,14 +25,16 @@ function avatarTint(key) {
 }
 
 class SheenAvatar extends HTMLElement {
-  static get observedAttributes() { return ['name', 'letters', 'tint-key', 'image', 'label']; }
+  static get observedAttributes() { return ['name', 'letters', 'tint-key', 'image', 'label', 'glyph', 'tint']; }
   connectedCallback() { this.render(); }
   attributeChangedCallback() { if (this.isConnected) this.render(); }
   render() {
     var self = this, name = (this.getAttribute('name') || '').trim(), key = (this.getAttribute('tint-key') || '').trim();
     var letters = parseInt(this.getAttribute('letters'), 10), label = this.getAttribute('label'), src = this.getAttribute('image') || '';
+    var tint = (this.getAttribute('tint') || '').trim(), mark = (this.getAttribute('glyph') || '').trim();
+    var fill = tint === 'accent' || TINTS.indexOf(tint) >= 0 ? tint : name ? avatarTint(key || name) : '';
     this.classList.add('sheen-avatar');
-    if (name) this.setAttribute('data-tint', avatarTint(key || name)); else this.removeAttribute('data-tint');
+    if (fill) this.setAttribute('data-tint', fill); else this.removeAttribute('data-tint');
     if (label) {
       this.setAttribute('role', 'img');
       this.setAttribute('aria-label', label);
@@ -53,7 +59,7 @@ class SheenAvatar extends HTMLElement {
       img.setAttribute('src', src);
       this.photo = img;
     }
-    var face = name ? h('span', { text: avatarInitials(name, letters > 0 ? letters : 2) }) : glyph('user-fill', 22);
+    var face = Object.prototype.hasOwnProperty.call(GLYPHS, mark) ? glyph(mark, 20) : name ? h('span', { text: avatarInitials(name, letters > 0 ? letters : 2) }) : glyph('user-fill', 22);
     if (this.photo) this.replaceChildren(face, this.photo); else this.replaceChildren(face);
   }
 }

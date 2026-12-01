@@ -1,5 +1,68 @@
 # Changelog
 
+## 0.14.0
+
+Thirteen parts that app pages had built by hand, as the app mockups draw them: a square avatar, breakpoint tokens and
+columns that fold, a table width, a large side panel, a bubble's time, a danger toast with Retry as a button, a spinner,
+a menu note, an alert's words, a tab whose page isn't there yet, where a dialog sits, and a second line. Every element
+and class of 0.13.0 keeps its markup. Two looks change: a toned alert's glyph, and a danger toast.
+
+### Avatar
+
+- `shape="square"` on `<sheen-avatar>`, or on any box with `.sheen-avatar`, makes a tile, as the mockups draw a glyph at
+  the start of a list row. Its corners are new radius tokens by size: `--sheen-radius-avatar-s` 8px at 30 (the mockups'
+  tile), `-m` 10px at 40, `-xs` 5px at 18. On a tint it takes that tint's fill flat, darkened as the circle's is, for the
+  same 4.5:1 under white. Its glyph is white and 60% of the box: 18 of 30, as in the mockups.
+- `glyph="phone"` shows a sheen glyph in place of the initials. `tint="green"` sets the fill where the key would pick
+  one, with or without a name. `tint="accent"` (or `data-tint="accent"` on the class) fills any avatar with the accent.
+  The element leaves out a glyph or a tint it doesn't know.
+
+### Layout
+
+- Breakpoint tokens: `breakpoint.narrow` 760 and `breakpoint.medium` 960, as `--sheen-breakpoint-*` on `:root`. A media
+  query can't read a custom property, so `build.mjs` writes the value into each media or container query of `src/css`
+  that names one, and stops on a name `tokens.json` lacks. The kit's own queries at 760px name the token now; `dist/`
+  has the same queries as before.
+- `.sheen-fold`: a grid with the page's columns from `--sheen-fold-cols`. Under the narrow breakpoint it folds to
+  `--sheen-fold-to` (one column unless the page names others); with `.sheen-fold-medium` it folds under the medium one.
+  The page sets the two properties and writes no media query.
+- `--sheen-width-table` (the new `width.table` token, 960px): the width under which a list's table scrolls inside its
+  card. List pages wrote it as `calc(var(--sheen-width-readable) * 4 / 3)`.
+- `.sheen-subline`: a second line under a cell's words with no avatar beside them, in the look of
+  `.sheen-avatar-name small` (block, secondary, 12px).
+
+### Panels, dialogs and menus
+
+- `<sheen-side-panel class="sheen-large">`: 880px (`--sheen-size-panel-large`, twice the wide panel), for a form beside
+  its preview. The window still caps it.
+- `.sheen-dialog.sheen-place-top` puts a dialog 14% down the window, where the mockups place the shortcuts sheet under
+  the header. `.sheen-place-center` brings a confirm back to the middle, as the mockups draw the confirm of a page's own
+  step.
+- A menu item's `note`: a few words at the end of the label's line ("Soon"), in the hint's look. The item stays one line
+  tall, so a small menu of seven such items is 264px and fits; seven hints needed 368px of a 320px menu.
+
+### Feedback
+
+- A danger toast draws a 1.5px edge of the danger colour at 60% just inside its own edge (`--sheen-size-toast-edge`), on
+  a layer of its own, so the glass keeps its shadows. In a top toaster its action (Retry) is a small button; the other
+  tones keep the link.
+- `.sheen-spinner`: a 16px ring of 2px in the words' colour with its end quarter open, turning once in 0.8s, and still
+  with less motion. In a busy button it goes before the words, the button's own 8px away, and
+  `.sheen-button[aria-busy="true"]` shows the progress pointer.
+- `.sheen-alert-words`: a `<b>` title over a `<span>` text, 15 and 13px (`--sheen-size-alert-title`, `-text`), and a
+  `<small>` note at 12.5px in the secondary colour, between the glyph and a button. `.sheen-alert.sheen-center` puts the
+  glyph and the button in the middle of the words' height.
+- A bubble's time: a `<small>` child of a `.sheen-msg`, after the words, sits on its own line at 11px and 70%
+  (`--sheen-size-msg-time`), and full white in a sent bubble.
+- `.sheen-view-tab[aria-disabled="true"]`: a tab whose page isn't there yet keeps the resting look, with no hover fill
+  and no pointer, and holds its hidden words inside its own box.
+
+### Look changes
+
+- A toned alert's glyph, a direct svg or `sheen-glyph` child, takes its tone's colour (warning, danger or success), as
+  the mockups draw it. The Blade alert's icon is such a child. It took the text colour before.
+- A danger toast gets the edge above, and at the top its action turns from a link into a small button.
+
 ## 0.13.0
 
 A small status pill, a search of its own width, and saved views as chips beside the search, as the app mockups draw them

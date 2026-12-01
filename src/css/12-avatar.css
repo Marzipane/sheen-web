@@ -28,3 +28,15 @@
 .sheen-avatar-name{display:inline-flex;align-items:center;gap:var(--sheen-space-s)}
 .sheen-avatar-name b{white-space:nowrap}
 .sheen-avatar-name small{display:block;color:var(--sheen-text-secondary);font-size:var(--sheen-size-avatar-note-text)}
+/* 0.14.0 a square avatar: shape="square" (on the element or on a box with the class) makes a tile, as the app mockups draw
+   a glyph at the start of a list row. Its corners are radius tokens by size: 8 at 30 (size="s", the mockups' tile), 10 at
+   40, 5 at 18. On a tint it takes that tint's fill flat, as the mockups draw it, darkened as the circle's is for the same
+   4.5:1 under white; a glyph on it (the element's glyph attribute, or an svg child) is white and 60% of the box, the
+   mockups' 18 of 30. data-tint="accent" (tint="accent" on the element) fills any avatar with the accent instead. */
+.sheen-avatar[shape="square"]{border-radius:var(--sheen-radius-avatar-m)}
+.sheen-avatar[shape="square"][size="s"]{border-radius:var(--sheen-radius-avatar-s)}
+.sheen-avatar[shape="square"][size="xs"]{border-radius:var(--sheen-radius-avatar-xs)}
+.sheen-avatar[shape="square"][data-tint]{background:var(--sheen-avatar-fill)}
+.sheen-avatar[shape="square"]>svg{inline-size:60%;block-size:60%}
+.sheen-avatar[data-tint]>svg{color:var(--sheen-on-accent)}
+.sheen-avatar[data-tint="accent"]{--sheen-avatar-fill:var(--sheen-accent)}
