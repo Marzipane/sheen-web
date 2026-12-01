@@ -1,8 +1,9 @@
 <!doctype html>
 <!-- 0.14.0 the parts app pages built by hand until now, as the app mockups draw them: square avatars, columns that fold,
      a table as wide as --sheen-width-table with a second line in its cells, chat bubbles with their time, alerts with a
-     title and text, a tab that isn't there yet, a busy button with its spinner. ?open=menu opens a small menu of seven
-     items whose six notes keep them one line tall, with a failed toast (Retry) and a done toast (Undo) at the top;
+     title and text (the small one as the offline banner), a tab that isn't there yet, a busy button with its spinner.
+     ?open=menu opens a small menu of seven items whose six notes keep them one line tall, with a failed toast (Retry)
+     and a done toast (Undo) at the top;
      ?open=keys the shortcuts sheet 14% down; ?open=confirm a confirm in the middle; ?open=panel the large side panel.
      ?dir=rtl&theme=dark for Arabic dark, with Arabic words. -->
 <html lang="en" dir="ltr">
@@ -42,7 +43,7 @@
 
   <div class="sheen-fold two" data-size="fold-two">
     <section class="card">
-      <div class="sheen-alert sheen-warning" data-size="alert-offline">
+      <div class="sheen-alert sheen-warning sheen-small" data-size="alert-offline">
         <sheen-glyph name="wifi" aria-hidden="true"></sheen-glyph>
         <span class="sheen-alert-words"><b data-ar="أنت غير متصل">You're offline</b><small data-ar="الصفوف المعروضة محفوظة 10:42">The rows on screen were saved at 10:42</small></span>
       </div>
@@ -57,10 +58,10 @@
       </nav>
       <p><button type="button" class="sheen-button sheen-glass-prominent sheen-small" aria-busy="true" disabled data-size="busy"><span class="sheen-spinner" aria-hidden="true" data-size="spinner"></span><span data-ar="جارٍ العمل…">Working…</span></button></p>
     </section>
-    <section class="card sheen-chat" data-size="chat">
+    <section class="card"><div class="sheen-chat" data-size="chat">
       <div class="sheen-msg sheen-msg-ai" data-size="msg"><span data-ar="الرابط جاهز للإرسال.">The link is ready to send.</span><small data-size="msg-time" data-ar="الآن">Now</small></div>
       <div class="sheen-msg sheen-msg-user"><span data-ar="أرسله الآن">Send it now</span><small data-size="msg-time-user" data-ar="10:42">10:42</small></div>
-    </section>
+    </div></section>
   </div>
 
   <div class="sheen-table-wrap sheen-table-card">
@@ -107,7 +108,7 @@
     for (const el of document.querySelectorAll('[data-ar]')) el.textContent = el.dataset.ar;
   }
   const words = ar
-    ? { open: 'فتح', soon: 'قريبًا', items: ['استرداد', 'إعادة إرسال الإيصال', 'نزاع', 'إلغاء', 'تصدير', 'نسخ المرجع'], failed: 'تعذّر حفظ الحدود', retry: 'أعد المحاولة', done: 'تم الحفظ', undo: 'تراجع' }
+    ? { open: 'فتح', soon: 'لم تُبنَ بعد', items: ['استرداد', 'إعادة إرسال الإيصال', 'نزاع', 'إلغاء', 'تصدير', 'نسخ المرجع'], failed: 'تعذّر حفظ الحدود', retry: 'أعد المحاولة', done: 'تم الحفظ', undo: 'تراجع' }
     : { open: 'Open', soon: 'Not built yet', items: ['Refund', 'Resend receipt', 'Dispute', 'Void', 'Export', 'Copy reference'], failed: "Couldn't save the limits", retry: 'Retry', done: 'Saved', undo: 'Undo' };
   const menu = document.getElementById('menu');
   menu.items = [{ id: 'open', label: words.open }].concat(words.items.map((label, i) => ({ id: 'i' + i, label, disabled: true, note: words.soon })));

@@ -31,7 +31,7 @@ test('tokens: every new size is a token on :root, set once', () => {
     radius: { avatarXs: 5, avatarS: 8, avatarM: 10 },
     width: { table: 960 },
     breakpoint: { narrow: 760, medium: 960 },
-    size: { panelLarge: 880, msgTime: 11, spinner: 16, spinnerStroke: 2, toastEdge: 1.5, alertTitle: 15, alertText: 13, alertNote: 12.5 },
+    size: { panelLarge: 880, msgTime: 11, spinner: 16, spinnerStroke: 2, toastEdge: 1.5, alertTitle: 15, alertText: 13, alertNote: 12.5, alertTitleSmall: 14 },
   };
   for (const [group, set] of Object.entries(want)) {
     for (const [k, v] of Object.entries(set)) {
@@ -41,6 +41,14 @@ test('tokens: every new size is a token on :root, set once', () => {
       assert.equal(css.split(name + ':').length - 1, 1, `${name} is set once`);
     }
   }
+  // two web-only groups in their own units: the room above a top dialog (vh) and a spinner's turn (ms); motion stays Flutter's
+  for (const [name, value] of [['--sheen-place-dialog-top', '14vh'], ['--sheen-time-spinner-turn', '800ms']]) {
+    assert.ok(root.includes(`${name}:${value};`), name);
+    assert.equal(css.split(name + ':').length - 1, 1, `${name} is set once`);
+  }
+  assert.equal(tokens.place.dialogTop, 14);
+  assert.equal(tokens.time.spinnerTurn, 800);
+  assert.equal(tokens.motion.durationsMs.spinnerTurn, undefined, 'not in the motion group, which CI compares with Flutter sheen');
   // the table width is the one the list pages wrote as readable * 4 / 3
   assert.equal(tokens.width.table, tokens.width.readable * 4 / 3);
 });
@@ -162,7 +170,7 @@ test('toast at the top: a danger toast’s action is a small button, the other t
 
 test('spinner: 16px, a 2px ring in the words’ colour, open at its end; turning only for full motion', () => {
   has('.sheen-spinner{display:inline-block;flex:none;box-sizing:border-box;inline-size:var(--sheen-size-spinner);block-size:var(--sheen-size-spinner);border:var(--sheen-size-spinner-stroke) solid currentColor;border-inline-end-color:transparent;border-radius:50%}');
-  has('@media (prefers-reduced-motion:no-preference){.sheen-spinner{animation:sheen-spinner .8s linear infinite}}');
+  has('@media (prefers-reduced-motion:no-preference){.sheen-spinner{animation:sheen-spinner var(--sheen-time-spinner-turn) linear infinite}}');
   has('@keyframes sheen-spinner{to{transform:rotate(360deg)}}');
   // a busy button shows progress, after the rule that gives a disabled one not-allowed
   assert.ok(at('.sheen-button[aria-busy="true"]{cursor:progress}') > at('.sheen-button[disabled],.sheen-button[aria-disabled="true"]{'));
@@ -198,13 +206,21 @@ test('alert words: a 15px title over 13px text and a secondary 12.5px note; the 
   has('.sheen-alert-words{display:flex;flex-direction:column;flex:1;min-inline-size:0;font-size:var(--sheen-size-alert-text);line-height:1.3}');
   has('.sheen-alert-words>b{font-size:var(--sheen-size-alert-title)}');
   has('.sheen-alert-words>small{font-size:var(--sheen-size-alert-note);color:var(--sheen-text-secondary)}');
-  for (const tone of ['warning', 'danger', 'success']) has(`.sheen-alert.sheen-${tone}>:is(svg,sheen-glyph){color:var(--sheen-${tone})}`);
+  for (const tone of ['warning', 'danger', 'success']) has(`.sheen-alert.sheen-${tone}>:is(svg,sheen-glyph):first-child{color:var(--sheen-${tone})}`);
   has('.sheen-alert.sheen-center{align-items:center}');
   const d = doc(`<div class="sheen-alert sheen-warning"><svg id="glyph"></svg><span class="sheen-alert-words"><b>Offline</b><small>Saved 10:42</small></span>
-    <button class="sheen-button"><svg id="inner"></svg></button></div>`);
-  const sel = '.sheen-alert.sheen-warning>:is(svg,sheen-glyph)';
+    <svg id="second"></svg><button class="sheen-button"><svg id="inner"></svg></button></div>`);
+  const sel = '.sheen-alert.sheen-warning>:is(svg,sheen-glyph):first-child';
   assert.equal(d.getElementById('glyph').matches(sel), true);
+  assert.equal(d.getElementById('second').matches(sel), false, 'only the glyph that leads the alert');
   assert.equal(d.getElementById('inner').matches(sel), false, "a button's glyph keeps its own colour");
+});
+
+test('small alert: the offline banner, a 14px title and the glyph 2px down to sit level with it', () => {
+  has('.sheen-alert.sheen-small .sheen-alert-words>b{font-size:var(--sheen-size-alert-title-small)}');
+  has('.sheen-alert.sheen-small>:is(svg,sheen-glyph):first-child{margin-block-start:calc(var(--sheen-space-xs) / 2)}');
+  assert.equal(tokens.space.xs / 2, 2);
+  assert.ok(at('.sheen-alert.sheen-small .sheen-alert-words>b{') > at('.sheen-alert-words>b{'), 'after the 15px title');
 });
 
 test('a tab not there yet: aria-disabled keeps the resting look, no hover, no pointer, its hidden words inside it', () => {
@@ -215,8 +231,10 @@ test('a tab not there yet: aria-disabled keeps the resting look, no hover, no po
 });
 
 test('where a dialog sits: 14% down with .sheen-place-top; a confirm back in the middle with .sheen-place-center', () => {
-  has('.sheen-dialog.sheen-place-top{margin-block-start:14vh;max-block-size:calc(100dvh - 14vh - var(--sheen-space-l))}');
-  const center = at('.sheen-dialog.sheen-place-center,.sheen-dialog.sheen-small.sheen-confirm.sheen-place-center{margin-block:auto;max-block-size:calc(100dvh - 48px)}');
+  has('.sheen-dialog.sheen-place-top{margin-block-start:var(--sheen-place-dialog-top);max-block-size:calc(100dvh - var(--sheen-place-dialog-top) - var(--sheen-space-l))}');
+  const center = at('.sheen-dialog.sheen-place-center,.sheen-dialog.sheen-small.sheen-confirm.sheen-place-center{margin-block:auto;max-block-size:calc(100dvh - 2 * var(--sheen-space-xxl))}');
+  assert.equal(tokens.space.xxl * 2, 48, "the dialog's own 48px");
+  has('.sheen-dialog{border:0;padding:0;border-radius:var(--sheen-radius-card);inline-size:min(640px,calc(100vw - 32px));max-block-size:calc(100dvh - 48px);');
   assert.ok(center > at('.sheen-dialog.sheen-small.sheen-confirm{'), 'after the confirm rule');
   const d = doc(`<dialog class="sheen-dialog sheen-small sheen-confirm sheen-place-center" id="confirm"></dialog>
     <dialog class="sheen-dialog sheen-small sheen-place-top" id="keys"></dialog><dialog class="sheen-dialog sheen-small" id="plain"></dialog>`);

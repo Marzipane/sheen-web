@@ -97,7 +97,7 @@ Without Laravel, use the CSS and script from a tag through jsDelivr:
 | text fields, steppers | `<x-sheen::field>`, `<x-sheen::stepper>`, `<x-sheen::check>` | forms |
 | a choice from a list | `<x-sheen::picker>` | a currency, a country: a glass list with search, never the browser's own dropdown |
 | a few choices at once | `<x-sheen::chip-choice>` | a document's kind, a child's age: chips that are native radios |
-| `SheenBadge`, steps, alerts | `<x-sheen::pill>` (`tone`: `success`, `warning`, `danger`, `info` from 0.11.0; `class="sheen-small"` for 22px from 0.13.0, as every pill in a `.sheen-table.sheen-small` is), `<x-sheen::steps>`, `<x-sheen::alert>` (0.14.0: a `.sheen-alert-words` slot holds a `<b>` title over a `<span>` text and a `<small>` note; a toned alert's glyph takes its tone; `.sheen-center` puts the glyph and a button in the middle), `<x-sheen::tabs>` | states |
+| `SheenBadge`, steps, alerts | `<x-sheen::pill>` (`tone`: `success`, `warning`, `danger`, `info` from 0.11.0; `class="sheen-small"` for 22px from 0.13.0, as every pill in a `.sheen-table.sheen-small` is), `<x-sheen::steps>`, `<x-sheen::alert>` (0.14.0: a `.sheen-alert-words` slot holds a `<b>` title over a `<span>` text and a `<small>` note; a toned alert's first-child glyph takes its tone; `.sheen-center` puts the glyph and a button in the middle; `.sheen-small` is the offline banner, a 14px title), `<x-sheen::tabs>` | states |
 
 Each component's file starts with a comment that documents its attributes.
 
@@ -394,7 +394,7 @@ size `--sheen-size-app-bar` (60px; web only). From 0.8.0, web only too: `--sheen
 between two boxes the kit lays out, so none sits flush against another; every kit layout gap between boxes is at least
 this much, and changing the token moves them all. `--sheen-size-field` (38px) and `--sheen-size-control` (36px) are the
 dense field and the find row's control, shared by the select, the date fields and the affix; the other app parts' sizes
-are `--sheen-size-<part>` from tokens.json. From 0.14.0: `--sheen-width-table` (960px), the width under which a list's table scrolls inside its card; `--sheen-breakpoint-narrow` (760px) and `--sheen-breakpoint-medium` (960px), the widths a layout folds at. A media query can't read a custom property, so build.mjs writes the value into each query of `src/css` that names one; the properties on `:root` are for scripts. The avatar tints are `--sheen-tint-blue`, `-red`, `-green`, `-orange`,
+are `--sheen-size-<part>` from tokens.json. From 0.14.0: `--sheen-width-table` (960px), the width under which a list's table scrolls inside its card; `--sheen-breakpoint-narrow` (760px) and `--sheen-breakpoint-medium` (960px), the widths a layout folds at; `--sheen-place-dialog-top` (14vh), the room above a dialog placed at the top; `--sheen-time-spinner-turn` (800ms), a spinner's turn. A media query can't read a custom property, so build.mjs writes the value into each query of `src/css` that names one; the properties on `:root` are for scripts. The avatar tints are `--sheen-tint-blue`, `-red`, `-green`, `-orange`,
 `-purple`, `-teal`, `-violet` and `-gray` (Flutter sheen's `SheenTint`, the same in both themes). Motion springs are `--sheen-motion-*` (duration and easing), each with
 its duration alone as `--sheen-motion-*-duration` (0.7.1), for a delay that waits out a transition. A top toaster under the app bar takes
 `--sheen-toaster-top: calc(var(--sheen-size-app-bar) + var(--sheen-space-m))`. Change the accent by

@@ -35,9 +35,9 @@ and class of 0.13.0 keeps its markup. Two looks change: a toned alert's glyph, a
 
 - `<sheen-side-panel class="sheen-large">`: 880px (`--sheen-size-panel-large`, twice the wide panel), for a form beside
   its preview. The window still caps it.
-- `.sheen-dialog.sheen-place-top` puts a dialog 14% down the window, where the mockups place the shortcuts sheet under
-  the header. `.sheen-place-center` brings a confirm back to the middle, as the mockups draw the confirm of a page's own
-  step.
+- `.sheen-dialog.sheen-place-top` puts a dialog 14% down the window (the new `place.dialogTop` token,
+  `--sheen-place-dialog-top`), where the mockups place the shortcuts sheet under the header. `.sheen-place-center`
+  brings a confirm back to the middle, as the mockups draw the confirm of a page's own step.
 - A menu item's `note`: a few words at the end of the label's line ("Soon"), in the hint's look. The item stays one line
   tall, so a small menu of seven such items is 264px and fits; seven hints needed 368px of a 320px menu.
 
@@ -47,11 +47,13 @@ and class of 0.13.0 keeps its markup. Two looks change: a toned alert's glyph, a
   a layer of its own, so the glass keeps its shadows. In a top toaster its action (Retry) is a small button; the other
   tones keep the link.
 - `.sheen-spinner`: a 16px ring of 2px in the words' colour with its end quarter open, turning once in 0.8s, and still
-  with less motion. In a busy button it goes before the words, the button's own 8px away, and
-  `.sheen-button[aria-busy="true"]` shows the progress pointer.
+  with less motion. The turn is the new web-only `time.spinnerTurn` token (`--sheen-time-spinner-turn`, 800ms), apart
+  from the motion group, which stays Flutter sheen's. In a busy button it goes before the words, the button's own 8px
+  away, and `.sheen-button[aria-busy="true"]` shows the progress pointer.
 - `.sheen-alert-words`: a `<b>` title over a `<span>` text, 15 and 13px (`--sheen-size-alert-title`, `-text`), and a
   `<small>` note at 12.5px in the secondary colour, between the glyph and a button. `.sheen-alert.sheen-center` puts the
-  glyph and the button in the middle of the words' height.
+  glyph and the button in the middle of the words' height. `.sheen-alert.sheen-small` is the mockups' offline banner: a
+  14px title (`--sheen-size-alert-title-small`), and the glyph 2px down, level with the title.
 - A bubble's time: a `<small>` child of a `.sheen-msg`, after the words, sits on its own line at 11px and 70%
   (`--sheen-size-msg-time`), and full white in a sent bubble.
 - `.sheen-view-tab[aria-disabled="true"]`: a tab whose page isn't there yet keeps the resting look, with no hover fill
@@ -59,8 +61,8 @@ and class of 0.13.0 keeps its markup. Two looks change: a toned alert's glyph, a
 
 ### Look changes
 
-- A toned alert's glyph, a direct svg or `sheen-glyph` child, takes its tone's colour (warning, danger or success), as
-  the mockups draw it. The Blade alert's icon is such a child. It took the text colour before.
+- A toned alert's glyph, an svg or `sheen-glyph` as its first child, takes its tone's colour (warning, danger or
+  success), as the mockups draw it. The Blade alert's icon is such a child. It took the text colour before.
 - A danger toast gets the edge above, and at the top its action turns from a link into a small button.
 
 ## 0.13.0
