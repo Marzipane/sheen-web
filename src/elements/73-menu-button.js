@@ -5,10 +5,11 @@
 //   icon="star" puts a glyph before the label, chevron a chevron after it, compact keeps only the icon in a narrow list kit.
 //   align="end" (0.12.0) lines the menu up with the button's end edge instead of its start edge, as a bar's or a head's
 //   menu at the end of its row does; it still takes the other edge where the screen has no room.
-//   menu.items = [{id, label, disabled, hint, shortcut, danger, glyph, accent}], plus {separator: true} and {heading: 'Words'}
-//   between them. hint is a second line (why an item is off, who can do it); shortcut shows at the end; glyph before the
-//   label. Up and Down move and skip disabled items, separators and headings, Enter picks, Esc
-//   closes; focus goes back to the button. A press outside or focus leaving closes it and leaves focus where it went.
+//   menu.items = [{id, label, disabled, hint, note, shortcut, danger, glyph, accent}], plus {separator: true} and
+//   {heading: 'Words'} between them. hint is a second line (why an item is off, who can do it); note (0.14.0) is a few
+//   words at the end of the label's own line ("Soon"), so the item stays one line tall and a long menu of them still fits;
+//   shortcut shows at the end; glyph before the label. Up and Down move and skip disabled items, separators and
+//   headings, Enter picks, Esc closes; focus goes back to the button. A press outside or focus leaving closes it and leaves focus where it went.
 //   It stays on screen and above everything around it: it opens in the top layer (popover), so no scrolling box, glass
 //   (backdrop-filter) box or sticky cell can cut it off, shift it or paint over it; where the popover API is missing it is
 //   placed fixed instead. It sits under its button, lines up with the button's other edge near the screen edge, opens
@@ -83,13 +84,14 @@ class SheenMenuButton extends HTMLElement {
       if (item.separator) { self.menu.appendChild(h('div', { role: 'separator', class: 'sheen-menu-separator' })); return; }
       if (item.heading) { self.menu.appendChild(h('div', { role: 'presentation', class: 'sheen-menu-heading', text: item.heading })); return; }
       var row = h('button', { type: 'button', role: 'menuitem', tabindex: '-1', class: 'sheen-menu-item' + (item.danger ? ' sheen-danger' : '') + (item.accent ? ' sheen-accent' : ''), 'aria-disabled': item.disabled ? 'true' : null, 'aria-keyshortcuts': item.shortcut || null, 'data-id': item.id, onclick: function () { if (!item.disabled) self.pick(item); } });
-      // A plain item is its label alone; a glyph goes before it, a hint (why it is off, who can) under it, a shortcut at
-      // the end.
-      if (item.hint || item.shortcut || item.glyph) {
+      // A plain item is its label alone; a glyph goes before it, a hint (why it is off, who can) under it, a note and a
+      // shortcut at the end of its line.
+      if (item.hint || item.note || item.shortcut || item.glyph) {
         if (item.glyph) row.appendChild(glyph(item.glyph, 16));
         var words = h('span', { class: 'sheen-menu-words' }, h('span', { text: item.label }));
         if (item.hint) words.appendChild(h('small', { class: 'sheen-menu-hint', text: item.hint }));
         row.appendChild(words);
+        if (item.note) row.appendChild(h('small', { class: 'sheen-menu-note', text: item.note }));
         if (item.shortcut) row.appendChild(h('kbd', { class: 'sheen-kbd', text: item.shortcut }));
       } else row.textContent = item.label;
       self.menu.appendChild(row);

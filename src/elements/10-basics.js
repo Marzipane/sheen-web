@@ -115,7 +115,9 @@ class SheenToaster extends HTMLElement {
   mount(item) {
     var self = this, o = item.opts, tone = o.tone || 'info', top = this.getAttribute('position') === 'top';
     // A glyph (0.7.0) replaces the tone's dot. At the top, as Flutter sheen's toast: the action is a link, a press on the
-    // toast closes it, and its close button shows only while it has keyboard focus. Esc on any toast closes it.
+    // toast closes it, and its close button shows only while it has keyboard focus. Esc on any toast closes it. A danger
+    // toast's action (Retry) is a small button there too (0.14.0), as the app mockups draw a step that failed.
+    var link = top && tone !== 'danger';
     var mark = o.glyph ? glyph(o.glyph, 18) : h('span', { class: 'sheen-toast-dot', 'aria-hidden': 'true' });
     if (o.glyph) mark.classList.add('sheen-toast-glyph');
     var node = h('div', { class: 'sheen-toast sheen-glass sheen-toast-' + tone, id: item.id, role: tone === 'danger' ? 'alert' : 'status' },
@@ -123,7 +125,7 @@ class SheenToaster extends HTMLElement {
       h('div', { class: 'sheen-toast-text' },
         o.title ? h('b', { text: o.title }) : null,
         o.message ? h('span', { class: 'sheen-secondary', text: o.message }) : null),
-      o.action ? h('button', { type: 'button', class: top ? 'sheen-link-button' : 'sheen-button sheen-small', text: o.action.label,
+      o.action ? h('button', { type: 'button', class: link ? 'sheen-link-button' : 'sheen-button sheen-small', text: o.action.label,
         onclick: function () { try { o.action.onClick(); } finally { self.dismiss(item.id); } } }) : null,
       h('button', { type: 'button', class: 'sheen-icon-button sheen-toast-close' + (top ? ' sheen-focus-only' : ''), 'aria-label': this.getAttribute('close-label') || '',
         onclick: function () { self.dismiss(item.id); } }, glyph('close', 18)));

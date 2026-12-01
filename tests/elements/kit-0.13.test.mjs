@@ -4,7 +4,6 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
-import { page } from './setup.mjs';
 
 const read = (p) => readFileSync(new URL('../../' + p, import.meta.url), 'utf8');
 const css = read('dist/sheen.css').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{};:,])\s*/g, '$1');
@@ -102,8 +101,4 @@ test('view chips in a find row: they take what the search leaves and may shrink 
   assert.equal(d.getElementById('out').matches(sel), false);
 });
 
-test('0.13.0: the version, in package.json, the elements and the elements page', () => {
-  assert.equal(JSON.parse(read('package.json')).version, '0.13.0');
-  assert.equal(page('').sheenElements.version, '0.13.0');
-  assert.match(read('docs/elements.html'), /sheen elements <span class="sheen-footnote sheen-secondary">0\.13\.0<\/span>/);
-});
+// The version check moved to kit-0.14.test.mjs with 0.14.0.

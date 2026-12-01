@@ -42,6 +42,16 @@
 @media (max-width:720px){.sheen-grid{grid-template-columns:minmax(0,1fr)}
 .sheen-grid.sheen-scroll-s{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1 * clamp(16px,4.45vw,64px));padding-inline:clamp(16px,4.45vw,64px);scrollbar-width:none}
 .sheen-grid.sheen-scroll-s>*{flex:0 0 78%;scroll-snap-align:start}}
+/* columns that fold (0.14.0): a grid whose columns the page gives in --sheen-fold-cols. Under the narrow breakpoint
+   (--sheen-breakpoint-narrow, 760) it takes --sheen-fold-to, one column unless the page names another; with
+   .sheen-fold-medium it folds under the medium one (960) already. The page sets the two properties and no media query of
+   its own, and leaves grid-template-columns to this rule. */
+.sheen-fold{display:grid;grid-template-columns:var(--sheen-fold-cols,minmax(0,1fr))}
+@media (max-width:var(--sheen-breakpoint-medium)){.sheen-fold.sheen-fold-medium{grid-template-columns:var(--sheen-fold-to,minmax(0,1fr))}}
+@media (max-width:var(--sheen-breakpoint-narrow)){.sheen-fold{grid-template-columns:var(--sheen-fold-to,minmax(0,1fr))}}
+/* a second line (0.14.0): the line .sheen-avatar-name draws under a name, for words with no avatar beside them, such as a
+   table cell's place over its device */
+.sheen-subline{display:block;color:var(--sheen-text-secondary);font-size:var(--sheen-size-avatar-note-text)}
 .sheen-skeleton{background:linear-gradient(90deg,var(--sheen-track),var(--sheen-surface-muted),var(--sheen-track));background-size:200% 100%;border-radius:12px;animation:sheen-shimmer 1.4s linear infinite}
 @keyframes sheen-shimmer{to{background-position:-200% 0}}
 [dir="rtl"] .sheen-flip-rtl svg{transform:scaleX(-1)}

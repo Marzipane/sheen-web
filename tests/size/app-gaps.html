@@ -1,0 +1,127 @@
+<!doctype html>
+<!-- 0.14.0 the parts app pages built by hand until now, as the app mockups draw them: square avatars, columns that fold,
+     a table as wide as --sheen-width-table with a second line in its cells, chat bubbles with their time, alerts with a
+     title and text (the small one as the offline banner), a tab that isn't there yet, a busy button with its spinner.
+     ?open=menu opens a small menu of seven items whose six notes keep them one line tall, with a failed toast (Retry)
+     and a done toast (Undo) at the top;
+     ?open=keys the shortcuts sheet 14% down; ?open=confirm a confirm in the middle; ?open=panel the large side panel.
+     ?dir=rtl&theme=dark for Arabic dark, with Arabic words. -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>App gaps</title>
+<link rel="stylesheet" href="../../dist/sheen.css">
+<script src="../../dist/sheen-elements.js"></script>
+<style>
+  body { margin: 0; background: var(--sheen-background); font-family: system-ui, sans-serif; }
+  main { display: grid; gap: 16px; padding: 24px; }
+  .card { background: var(--sheen-surface); border-radius: 18px; padding: 16px; display: grid; gap: 12px; align-content: start; }
+  .tiles { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .two { --sheen-fold-cols: minmax(0, 1fr) 360px; gap: 16px; }
+  .four { --sheen-fold-cols: repeat(4, minmax(0, 1fr)); --sheen-fold-to: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .table { min-inline-size: var(--sheen-width-table); }
+</style>
+</head>
+<body class="sheen">
+<main>
+  <section class="card" data-size="tiles">
+    <div class="tiles">
+      <sheen-avatar shape="square" size="s" glyph="phone" tint="green" data-size="tile-s"></sheen-avatar>
+      <sheen-avatar shape="square" size="s" glyph="wifi" tint="accent" data-size="tile-accent"></sheen-avatar>
+      <sheen-avatar shape="square" glyph="car" tint="purple" data-size="tile-m"></sheen-avatar>
+      <sheen-avatar shape="square" size="xs" glyph="key" tint="orange" data-size="tile-xs"></sheen-avatar>
+      <span class="sheen-avatar" shape="square" size="s" data-tint="red" data-size="tile-class"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg></span>
+      <span class="sheen-avatar-name"><sheen-avatar name="Maria Santos" size="s"></sheen-avatar><span><b data-ar="مريم سانتوس">Maria Santos</b><small data-ar="فريق الصباح">Morning team</small></span></span>
+    </div>
+  </section>
+
+  <div class="sheen-fold sheen-fold-medium four" data-size="fold-four">
+    <div class="card" data-ar="١٢ مفتوحة">12 open</div><div class="card" data-ar="٣ متأخرة">3 late</div>
+    <div class="card" data-ar="٩٨٪ في الموعد">98% on time</div><div class="card" data-ar="٤ اليوم">4 today</div>
+  </div>
+
+  <div class="sheen-fold two" data-size="fold-two">
+    <section class="card">
+      <div class="sheen-alert sheen-warning sheen-small" data-size="alert-offline">
+        <sheen-glyph name="wifi" aria-hidden="true"></sheen-glyph>
+        <span class="sheen-alert-words"><b data-ar="أنت غير متصل">You're offline</b><small data-ar="الصفوف المعروضة محفوظة 10:42">The rows on screen were saved at 10:42</small></span>
+      </div>
+      <div class="sheen-alert sheen-danger sheen-center" data-size="alert-danger">
+        <sheen-glyph name="alert" aria-hidden="true"></sheen-glyph>
+        <span class="sheen-alert-words"><b data-ar="تعذّر الحفظ">Couldn't save</b><span data-ar="لم يصل التغيير. حاول مرة أخرى.">The change didn't reach the server. Try again.</span></span>
+        <button type="button" class="sheen-button sheen-small" data-ar="أعد المحاولة">Retry</button>
+      </div>
+      <nav class="sheen-view-tabs sheen-page-tabs" aria-label="Pages" data-size="tabs">
+        <a class="sheen-view-tab" href="#" aria-current="page" data-ar="الأسباب">Reasons</a>
+        <a class="sheen-view-tab" aria-disabled="true" data-size="tab-off"><span data-ar="القواعد">Rules</span><span class="sheen-visually-hidden" data-ar="لم تُبنَ بعد">Not built yet</span></a>
+      </nav>
+      <p><button type="button" class="sheen-button sheen-glass-prominent sheen-small" aria-busy="true" disabled data-size="busy"><span class="sheen-spinner" aria-hidden="true" data-size="spinner"></span><span data-ar="جارٍ العمل…">Working…</span></button></p>
+    </section>
+    <section class="card"><div class="sheen-chat" data-size="chat">
+      <div class="sheen-msg sheen-msg-ai" data-size="msg"><span data-ar="الرابط جاهز للإرسال.">The link is ready to send.</span><small data-size="msg-time" data-ar="الآن">Now</small></div>
+      <div class="sheen-msg sheen-msg-user"><span data-ar="أرسله الآن">Send it now</span><small data-size="msg-time-user" data-ar="10:42">10:42</small></div>
+    </div></section>
+  </div>
+
+  <div class="sheen-table-wrap sheen-table-card">
+    <table class="sheen-table sheen-small table" data-size="table">
+      <thead><tr><th scope="col" data-ar="الموقع">Where</th><th scope="col" data-ar="الحالة">Status</th><th scope="col" data-ar="الإجراء">Actions</th></tr></thead>
+      <tbody>
+        <tr><td><bdi data-ar="دبي مارينا">Dubai Marina</bdi><small class="sheen-subline" data-size="subline" data-ar="كروم على ماك">Chrome on Mac</small></td><td><span class="sheen-pill sheen-success" data-ar="ناجح">Signed in</span></td>
+          <td><sheen-menu-button class="sheen-small" glyph="more" label="More" align="end" id="menu"></sheen-menu-button></td></tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<sheen-toaster position="top" close-label="Close"></sheen-toaster>
+
+<dialog class="sheen-dialog sheen-small sheen-place-top" aria-labelledby="keys-title" id="keys" data-size="keys">
+  <div class="sheen-dialog-head"><h2 id="keys-title" data-ar="اختصارات لوحة المفاتيح">Keyboard shortcuts</h2></div>
+  <div class="sheen-dialog-body">
+    <div class="sheen-shortcuts sheen-small">
+      <ul><li class="sheen-shortcuts-head" data-ar="عام">Anywhere</li><li><span class="sheen-keys"><kbd class="sheen-kbd">?</kbd></span><span data-ar="هذه القائمة">This list</span></li><li><span class="sheen-keys"><kbd class="sheen-kbd">/</kbd></span><span data-ar="البحث">Search</span></li></ul>
+      <ul><li class="sheen-shortcuts-head" data-ar="القوائم">Lists</li><li><span class="sheen-keys"><kbd class="sheen-kbd">J</kbd><kbd class="sheen-kbd">K</kbd></span><span data-ar="التنقل بين الصفوف">Move between rows</span></li></ul>
+      <ul><li class="sheen-shortcuts-head" data-ar="السجل">A record</li><li><span class="sheen-keys"><kbd class="sheen-kbd">E</kbd></span><span data-ar="تعديل">Edit</span></li></ul>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="sheen-dialog sheen-small sheen-confirm sheen-place-center" aria-labelledby="confirm-title" id="confirm" data-size="confirm">
+  <div class="sheen-dialog-head"><h2 id="confirm-title" data-ar="إيقاف الحساب؟">Lock the account?</h2></div>
+  <div class="sheen-dialog-body"><p data-ar="لن يتمكن من تسجيل الدخول حتى تفتحه.">They can't sign in until you open it again.</p></div>
+  <div class="sheen-dialog-foot"><button type="button" class="sheen-button sheen-small" data-ar="ليس الآن">Not now</button><button type="button" class="sheen-button sheen-small sheen-danger" data-ar="إيقاف">Lock</button></div>
+</dialog>
+
+<sheen-side-panel class="sheen-large sheen-headed" heading="Payment link" close-label="Close" id="panel" data-size="panel" hidden>
+  <p data-ar="رابط ومعاينته جنبًا إلى جنب.">A form beside its preview.</p>
+</sheen-side-panel>
+
+<script>
+  const q = new URLSearchParams(location.search);
+  const ar = q.get('dir') === 'rtl';
+  if (q.get('theme')) document.documentElement.setAttribute('data-theme', q.get('theme'));
+  if (ar) {
+    document.documentElement.setAttribute('dir', 'rtl');
+    document.documentElement.setAttribute('lang', 'ar');
+    for (const el of document.querySelectorAll('[data-ar]')) el.textContent = el.dataset.ar;
+  }
+  const words = ar
+    ? { open: 'فتح', soon: 'لم تُبنَ بعد', items: ['استرداد', 'إعادة إرسال الإيصال', 'نزاع', 'إلغاء', 'تصدير', 'نسخ المرجع'], failed: 'تعذّر حفظ الحدود', retry: 'أعد المحاولة', done: 'تم الحفظ', undo: 'تراجع' }
+    : { open: 'Open', soon: 'Not built yet', items: ['Refund', 'Resend receipt', 'Dispute', 'Void', 'Export', 'Copy reference'], failed: "Couldn't save the limits", retry: 'Retry', done: 'Saved', undo: 'Undo' };
+  const menu = document.getElementById('menu');
+  menu.items = [{ id: 'open', label: words.open }].concat(words.items.map((label, i) => ({ id: 'i' + i, label, disabled: true, note: words.soon })));
+  const open = q.get('open');
+  if (open === 'menu') {
+    const toaster = document.querySelector('sheen-toaster');
+    toaster.show({ title: words.failed, tone: 'danger', glyph: 'alert', timeout: 0, action: { label: words.retry, onClick() {} } });
+    toaster.show({ title: words.done, tone: 'success', glyph: 'check-circle-fill', timeout: 0, action: { label: words.undo, onClick() {} } });
+    menu.open();
+  }
+  if (open === 'keys') document.getElementById('keys').showModal();
+  if (open === 'confirm') document.getElementById('confirm').showModal();
+  if (open === 'panel') { const p = document.getElementById('panel'); if (p.open) p.open(); else p.hidden = false; }
+</script>
+</body>
+</html>

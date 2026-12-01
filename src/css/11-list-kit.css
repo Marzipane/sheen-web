@@ -143,7 +143,7 @@ th[aria-sort="ascending"],th[aria-sort="descending"]{color:var(--sheen-text)}
 @media (prefers-reduced-motion:reduce){.sheen-bulk-spin{animation:none}}
 
 /* narrow: tabs scroll, the views and Filters controls keep only their glyph, chips scroll with the count pinned */
-@container (max-width:760px){
+@container (max-width:var(--sheen-breakpoint-narrow)){
   .sheen-control.sheen-compact-glyph>span:not(.sheen-control-count),.sheen-find .sheen-kbd{display:none}
   .sheen-control.sheen-compact-glyph{padding-inline:0;inline-size:36px;justify-content:center}
   .sheen-control.sheen-compact-glyph>.sheen-control-chevron{display:none}

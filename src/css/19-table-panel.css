@@ -7,6 +7,10 @@
    content and the 440px width, since this rule comes after the sheen-small one. At no specificity, as sheen-small: an
    app's class rule on the panel or an inline --sheen-panel-size wins over it. */
 :where(sheen-side-panel.sheen-wide){--sheen-panel-size:var(--sheen-size-panel-wide)}
+/* class="sheen-large" on a side panel (0.14.0): twice the wide one, 880px (--sheen-size-panel-large), for a panel that
+   holds a form beside its preview or a long trace. The window's width still caps it, and at no specificity, as the other
+   sizes, an app's class rule or an inline --sheen-panel-size wins over it. */
+:where(sheen-side-panel.sheen-large){--sheen-panel-size:var(--sheen-size-panel-large)}
 
 /* class="sheen-end" on a th or td: its words and a sort button sit at the end edge (the right, the left in Arabic), the
    way a number column lines up; with sheen-num its digits line up too */

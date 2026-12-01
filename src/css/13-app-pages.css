@@ -35,6 +35,11 @@ sheen-lookup:has(>.sheen-select-trigger:focus-visible),sheen-select:has(>.sheen-
 .sheen-page-tabs .sheen-view-tab{margin-block-end:0;padding-inline:24px;color:var(--sheen-text-secondary)}
 .sheen-page-tabs .sheen-view-tab:hover{color:var(--sheen-text)}
 .sheen-page-tabs .sheen-view-tab[aria-current="page"]{color:var(--sheen-text-secondary)}
+/* a view or page tab whose page isn't there yet (0.14.0): aria-disabled="true" keeps the resting tab's look with no hover
+   fill and no pointer, and holds the words that say why (a .sheen-visually-hidden child) inside its own box, so a
+   scrolling tab row clips them with it */
+.sheen-view-tab[aria-disabled="true"]{position:relative;cursor:default}
+.sheen-view-tab[aria-disabled="true"]:hover{color:var(--sheen-text-secondary);background:none}
 .sheen-page-title{margin:0;font-size:26px;font-weight:700;letter-spacing:-.02em}
 /* an app page's header: the crumbs at 12.5px, the 26px title and a 14px secondary
    line with room for a pill beside it, then the actions at the end edge on the bottom line. The mockups set no narrow
@@ -89,6 +94,12 @@ sheen-toaster[position="top"]{inset-block:var(--sheen-toaster-top,20px) auto;ins
 .sheen-toast-danger .sheen-toast-glyph{color:var(--sheen-danger)}
 sheen-toaster[position="top"] .sheen-toast{padding-block:12px;padding-inline:14px;gap:10px;border-radius:18px;cursor:default}
 sheen-toaster[position="top"] .sheen-toast-text{font-size:14.5px;font-weight:600}
+/* a danger toast (0.14.0): an edge of the danger colour at 60% just inside its own edge, as the mockups draw a step that
+   failed; at the top its action (Retry) is a small button, where the other tones keep the link (the element). The edge
+   is a shadow on a layer of its own, so the toast keeps the glass's shadows and the edge keeps its 1.5px, which a border
+   or an outline would round to whole pixels. */
+.sheen-toast.sheen-toast-danger{position:relative}
+.sheen-toast.sheen-toast-danger::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 var(--sheen-size-toast-edge) color-mix(in srgb,var(--sheen-danger) 60%,transparent)}
 @media (prefers-reduced-motion: no-preference){sheen-toaster[position="top"] .sheen-toast{animation-name:sheen-toast-down}}
 @keyframes sheen-toast-down{from{opacity:0;transform:translateY(-12px)}}
 /* small buttons in the list kit, the Filters footer and a list message are 34px (the app mockups' find row and panel) */
