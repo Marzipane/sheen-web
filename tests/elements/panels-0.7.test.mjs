@@ -90,7 +90,8 @@ test('side panel: a modal panel removed from the page takes its dim along', () =
 });
 
 test('side panel: width, heading row and dim are in the built CSS', () => {
-  assert.match(css, /sheen-side-panel\.sheen-glass\{[^}]*inline-size:min\(var\(--sheen-panel-size,440px\),100vw\)/);
+  assert.match(css, /sheen-side-panel\.sheen-glass\{[^}]*inline-size:min\(var\(--sheen-panel-size,var\(--sheen-size-panel\)\),100vw\)/);
+  assert.match(css, /--sheen-size-panel:440px;/);
   assert.match(css, /\.sheen-panel-dim\{position:fixed;inset:0;z-index:899;background:rgba\(0,0,0,\.18\)/);
   for (const part of ['.sheen-panel-top{', '.sheen-panel-title{', 'sheen-side-panel.sheen-headed{padding:0}', 'sheen-side-panel.sheen-headed .sheen-panel-close{', 'sheen-side-panel.sheen-headed .sheen-panel-body{']) assert.ok(css.includes(part), part);
 });

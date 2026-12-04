@@ -141,12 +141,13 @@ sheen-tour[hidden]{display:none}
 
 sheen-hover-card.sheen-glass{display:block;position:fixed;z-index:1000;inline-size:min(320px,calc(100vw - 24px));max-block-size:calc(100vh - 24px);overflow:auto;box-sizing:border-box;padding:14px;border-radius:16px}
 sheen-hover-card.sheen-glass[hidden]{display:none}
-sheen-side-panel.sheen-glass{position:fixed;inset-block:0;inset-inline-end:0;z-index:900;display:flex;flex-direction:column;inline-size:min(var(--sheen-panel-size,440px),100vw);padding:16px;overflow:auto}
+sheen-side-panel.sheen-glass{position:fixed;inset-block:0;inset-inline-end:0;z-index:900;display:flex;flex-direction:column;inline-size:min(var(--sheen-panel-size,var(--sheen-size-panel)),100vw);padding:16px;overflow:auto}
 sheen-side-panel.sheen-glass[hidden]{display:none}
 /* class="sheen-small" is the 400px panel of an app's filters and editors (0.7.0), at no specificity: an app's class rule
    on the panel or an inline --sheen-panel-size wins over it; a value set on an ancestor does not, since this rule sets it
-   on the panel itself. Menu buttons inside it take the dense size, as inside any .sheen-small box. */
-:where(sheen-side-panel.sheen-small){--sheen-panel-size:400px}
+   on the panel itself. Menu buttons inside it take the dense size, as inside any .sheen-small box. The 440 and 400px are
+   the size tokens --sheen-size-panel and --sheen-size-panel-small from 0.15.0, which a top toaster reads as well. */
+:where(sheen-side-panel.sheen-small){--sheen-panel-size:var(--sheen-size-panel-small)}
 sheen-side-panel.sheen-glass:focus:not(:focus-visible){outline:none}
 .sheen-panel-close{align-self:flex-end}
 .sheen-panel-body{flex:1;min-block-size:0}

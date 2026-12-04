@@ -24,7 +24,8 @@ test('sheen.js and sheen.min.js load in Node, where there is no document', () =>
 });
 
 test('the 400px side panel is the sheen-small class at no specificity, so an app\'s own --sheen-panel-size always wins', () => {
-  has(':where(sheen-side-panel.sheen-small){--sheen-panel-size:400px}');
+  has(':where(sheen-side-panel.sheen-small){--sheen-panel-size:var(--sheen-size-panel-small)}');
+  assert.ok(min.includes('--sheen-size-panel-small:400px;'), '400px from its token (0.15.0)');
   assert.ok(!min.includes('[size="small"]'), 'no size attribute');
   assert.match(read('dist/sheen-elements.js'), /class="sheen-small" makes it 400px wide/);
 });

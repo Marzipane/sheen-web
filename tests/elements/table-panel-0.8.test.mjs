@@ -25,7 +25,8 @@ test('side panel: sheen-wide gives the 440px panel from its token, at no specifi
   // with both classes the later rule wins: the panel is 440px and keeps the dense content of sheen-small
   assert.ok(css.indexOf(':where(sheen-side-panel.sheen-wide)') > css.indexOf(':where(sheen-side-panel.sheen-small)'));
   // the panel still reads its width from --sheen-panel-size, so an app's class rule or inline value wins over both
-  assert.match(css, /sheen-side-panel\.sheen-glass\{[^}]*inline-size:min\(var\(--sheen-panel-size,440px\),100vw\)/);
+  assert.match(css, /sheen-side-panel\.sheen-glass\{[^}]*inline-size:min\(var\(--sheen-panel-size,var\(--sheen-size-panel\)\),100vw\)/);
+  assert.match(root, /--sheen-size-panel:440px;/);
   assert.ok(min.includes(':where(sheen-side-panel.sheen-wide){--sheen-panel-size:var(--sheen-size-panel-wide)}'));
 });
 

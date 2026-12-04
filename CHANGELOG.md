@@ -1,5 +1,40 @@
 # Changelog
 
+## 0.15.0
+
+A top toaster moves beside an open side panel, so a toast no longer covers the panel's heading. Every element and class
+of 0.14.0 keeps its markup, and a page without an open panel looks the same.
+
+### Panels and toasts
+
+- New size tokens for the side panel: `--sheen-size-panel` (440px, the default width) and `--sheen-size-panel-small`
+  (400px, `class="sheen-small"`). The panel reads them where it had the two numbers, so its widths stay the same, and an
+  app's own `--sheen-panel-size` still wins as before.
+- While a `<sheen-side-panel>` is open, a `<sheen-toaster position="top">` sits at the panel's start edge. Its inline end
+  is the panel's width from that panel's own token (`--sheen-size-panel`, `-small`, `-wide`, `-large`) plus the toaster's
+  `--sheen-toaster-end`. With two panels open it goes beside the wider one. When the last panel closes, the toaster is
+  back on its end edge for the next toast.
+- The panel's `hidden` attribute alone moves it, through `:has()` in CSS: `open()`, `close()`, Esc and a page that sets
+  `hidden` all count. Nothing goes on the toaster or the page, and the rules sit at the toaster's own specificity, so an
+  app's rule on the toaster still wins.
+- Logical sides only: in Arabic the panel opens on the left and the toast sits at its right edge.
+- No room beside the panel (the window is narrower than the panel, the toast and the gaps): the toast keeps its width
+  and slides toward the start edge, stopping `--sheen-space-l` (16px) from it. It stays whole on screen, the page gets
+  no sideways scroll, and it covers the panel's start edge only by what the window lacks. At 1280 wide with a large
+  panel that is the panel's 16px padding; at 600 or 360 wide the toast lies over the panel's heading, as before 0.15.0.
+- A panel sized by an app's own `--sheen-panel-size` counts as its class's size. Use `sheen-small`, `sheen-wide` or
+  `sheen-large` for a toast that clears it exactly.
+
+### Tests
+
+- `tests/elements/toaster-0.15.test.mjs`: the tokens, the rules, every set of open panels in both directions, Esc and
+  `hidden`, and the placement worked out at nine window widths from 2560 to 320. The version check moved there from
+  `kit-0.14.test.mjs`.
+- The 0.7, 0.8 and 0.14 tests that pinned 440px and 400px in the panel's rules read the tokens now, and each one checks
+  the token's value.
+- `tests/size/toaster-beside.html` draws a page with each panel size open and a toast at the top, in English and Arabic,
+  light and dark, for measuring in a browser.
+
 ## 0.14.0
 
 Thirteen parts that app pages had built by hand, as the app mockups draw them: a square avatar, breakpoint tokens and
