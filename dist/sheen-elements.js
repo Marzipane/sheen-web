@@ -11,7 +11,7 @@ var TINTS = ["blue","red","green","orange","purple","teal","violet","gray"];
 // - takes all of its words from attributes (already translated); it never renders text of its own;
 // - mirrors for dir="rtl" (positions use inset-inline-start, keys follow the reading direction);
 // - follows light/dark through the sheen tokens and stops motion under prefers-reduced-motion.
-var VERSION = '0.14.0';
+var VERSION = '0.15.0';
 
 function define(tag, cls) {
   if (!window.customElements.get(tag)) window.customElements.define(tag, cls);
@@ -354,6 +354,7 @@ define('sheen-drop-zone', SheenDropZone);
 //                 action: {label, onClick}}) → id;  toaster.dismiss(id).
 //   sheenElements.toast(options) uses the first <sheen-toaster> on the page (and adds one if there is none).
 //   Pointer over a toast or focus inside it pauses its timer. At most max are shown; the rest wait their turn.
+//   position="top" moves to the start edge of an open <sheen-side-panel> and back when it closes (0.15.0, CSS only).
 class SheenToaster extends HTMLElement {
   connectedCallback() {
     var self = this;
@@ -1533,6 +1534,7 @@ define('sheen-hover-card', SheenHoverCard);
 //   outside comes back in (0.7.0). Hidden by its attribute, it takes its dim away too; moved while open, it keeps one.
 //   --sheen-panel-size sets its width (440px by default); class="sheen-small" makes it 400px wide, for filters and editors;
 //   class="sheen-large" 880px (0.14.0), for a form beside its preview.
+//   While it is open, a <sheen-toaster position="top"> sits at its start edge, from its size token (0.15.0, CSS only).
 //   Fires "sheen-panel-close".
 class SheenSidePanel extends HTMLElement {
   connectedCallback() {

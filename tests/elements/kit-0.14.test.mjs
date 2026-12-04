@@ -133,7 +133,7 @@ test('large side panel: 880 from its token, at no specificity, after the wide on
   assert.ok(large > at(':where(sheen-side-panel.sheen-wide){'));
   assert.equal(tokens.size.panelLarge, tokens.size.panelWide * 2);
   // the panel still caps it at the window's width
-  has('inline-size:min(var(--sheen-panel-size,440px),100vw)');
+  has('inline-size:min(var(--sheen-panel-size,var(--sheen-size-panel)),100vw)');
 });
 
 test("bubble time: a small under the words, 11px at 70%; full white in a sent bubble", () => {
@@ -243,10 +243,4 @@ test('where a dialog sits: 14% down with .sheen-place-top; a confirm back in the
   assert.equal(confirm.matches('.sheen-dialog.sheen-small.sheen-confirm.sheen-place-center'), true);
   assert.equal(d.getElementById('keys').matches('.sheen-dialog.sheen-place-top'), true);
   assert.equal(d.getElementById('plain').matches('.sheen-dialog.sheen-place-top,.sheen-dialog.sheen-place-center'), false);
-});
-
-test('0.14.0: the version, in package.json, the elements and the elements page', () => {
-  assert.equal(JSON.parse(read('package.json')).version, '0.14.0');
-  assert.equal(page('').sheenElements.version, '0.14.0');
-  assert.match(read('docs/elements.html'), /sheen elements <span class="sheen-footnote sheen-secondary">0\.14\.0<\/span>/);
 });

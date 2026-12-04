@@ -1,0 +1,66 @@
+<!doctype html>
+<!-- 0.15.0 a top toaster beside an open side panel. An app bar, a page under it, a top toaster under the bar at the end
+     edge (--sheen-toaster-top and --sheen-toaster-end as an app shell sets them) and one side panel of each size, each
+     with a heading and a line under it. ?open=default|small|wide|large opens that panel (several, comma-separated);
+     without it every panel stays closed. A toast stays up in every case. ?dir=rtl&theme=dark for Arabic dark, with
+     Arabic words. -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toaster beside a panel</title>
+<link rel="stylesheet" href="../../dist/sheen.css">
+<script src="../../dist/sheen-elements.js"></script>
+<style>
+  html, body { margin: 0; block-size: 100%; overflow: hidden; }
+  body { background: var(--sheen-background); }
+  header { block-size: var(--sheen-size-app-bar); display: flex; align-items: center; padding-inline: var(--sheen-space-xxl); background: var(--sheen-surface); }
+  main { padding: var(--sheen-space-xxl); display: grid; gap: var(--sheen-space-m); }
+  .card { background: var(--sheen-surface); border-radius: var(--sheen-radius-card); padding: var(--sheen-space-l); }
+  sheen-toaster { --sheen-toaster-top: calc(var(--sheen-size-app-bar) + var(--sheen-space-m)); --sheen-toaster-end: var(--sheen-space-xxl); }
+  .sub { margin: 0; padding-inline: var(--sheen-space-l); }
+</style>
+</head>
+<body class="sheen">
+<header><b data-ar="الصفحة">Page</b></header>
+<main>
+  <h1 class="sheen-title" data-ar="القائمة">List</h1>
+  <div class="card" data-ar="صفوف الصفحة تحت اللوحة.">The page's rows under the panel.</div>
+  <div class="card" data-ar="صف آخر.">Another row.</div>
+</main>
+
+<sheen-side-panel id="default" heading="Details" close-label="Close" data-ar="التفاصيل" data-size="panel-default">
+  <p class="sub sheen-secondary" data-size="sub-default" data-ar="سطر تحت العنوان · ١٠:٤١ م">A line under the heading · 10:41 PM</p>
+</sheen-side-panel>
+<sheen-side-panel id="small" class="sheen-small" heading="Filters" close-label="Close" data-ar="عوامل التصفية" data-size="panel-small">
+  <p class="sub sheen-secondary" data-size="sub-small" data-ar="سطر تحت العنوان · ١٠:٤١ م">A line under the heading · 10:41 PM</p>
+</sheen-side-panel>
+<sheen-side-panel id="wide" class="sheen-wide" heading="History" close-label="Close" data-ar="السجل" data-size="panel-wide">
+  <p class="sub sheen-secondary" data-size="sub-wide" data-ar="سطر تحت العنوان · ١٠:٤١ م">A line under the heading · 10:41 PM</p>
+</sheen-side-panel>
+<sheen-side-panel id="large" class="sheen-large" heading="Form and preview" close-label="Close" data-ar="النموذج والمعاينة" data-size="panel-large">
+  <p class="sub sheen-secondary" data-size="sub-large" data-ar="سطر تحت العنوان · ١٠:٤١ م">A line under the heading · 10:41 PM</p>
+</sheen-side-panel>
+
+<sheen-toaster position="top" close-label="Close" data-size="toaster"></sheen-toaster>
+
+<script>
+  const q = new URLSearchParams(location.search);
+  const ar = q.get('dir') === 'rtl';
+  if (q.get('theme')) document.documentElement.setAttribute('data-theme', q.get('theme'));
+  if (ar) {
+    document.documentElement.setAttribute('dir', 'rtl');
+    document.documentElement.setAttribute('lang', 'ar');
+    for (const el of document.querySelectorAll('[data-ar]')) {
+      if (el.tagName === 'SHEEN-SIDE-PANEL') { el.setAttribute('heading', el.dataset.ar); el.setAttribute('close-label', 'إغلاق'); }
+      else el.textContent = el.dataset.ar;
+    }
+  }
+  for (const id of (q.get('open') || '').split(',').filter(Boolean)) document.getElementById(id).open();
+  document.querySelector('sheen-toaster').show({
+    title: ar ? 'تمت الموافقة · الملف جاهز' : 'Approved · the file is ready',
+    tone: 'success', glyph: 'check-circle-fill', timeout: 0,
+  });
+</script>
+</body>
+</html>

@@ -7,6 +7,7 @@
 //   outside comes back in (0.7.0). Hidden by its attribute, it takes its dim away too; moved while open, it keeps one.
 //   --sheen-panel-size sets its width (440px by default); class="sheen-small" makes it 400px wide, for filters and editors;
 //   class="sheen-large" 880px (0.14.0), for a form beside its preview.
+//   While it is open, a <sheen-toaster position="top"> sits at its start edge, from its size token (0.15.0, CSS only).
 //   Fires "sheen-panel-close".
 class SheenSidePanel extends HTMLElement {
   connectedCallback() {

@@ -1,0 +1,18 @@
+/* 0.15.0 a top toaster beside an open side panel. Both sit on the end edge, so a toast used to land on the panel's
+   heading. While a <sheen-side-panel> is open, a top toaster moves to the panel's start edge: its inline end is the open
+   panel's width plus the toaster's own end gap (--sheen-toaster-end). The width is the panel's own size token, one rule
+   per size, each matching only a panel of exactly that size (the panel's class rules: sheen-large over sheen-wide over
+   sheen-small). With two panels open, the toaster takes the wider one through max(), whatever the tokens hold.
+   Logical sides only, so in Arabic the toast sits at the right edge of a panel open on the left. A panel's hidden
+   attribute alone moves it: nothing on the toaster or the page switches it, and when the last panel closes the rule
+   stops matching and the toaster is back on its end edge for the next toast.
+   No room beside the panel (the window is narrower than the panel, a toast and the gaps): the toast keeps its width and
+   slides toward the start edge, never closer to it than --sheen-space-l, so it stays whole on screen and the page gets
+   no sideways scroll. It then covers the panel's start edge by what the window lacks.
+   A panel sized only by an app's own --sheen-panel-size counts as its class's size. At the toaster's own specificity
+   (the :has part sits in :where), so an app's rule on the toaster still wins. */
+:where(:root:has(sheen-side-panel.sheen-glass.sheen-small:not([hidden],.sheen-wide,.sheen-large))) sheen-toaster[position="top"]{--sheen-toaster-beside-small:var(--sheen-size-panel-small)}
+:where(:root:has(sheen-side-panel.sheen-glass:not([hidden],.sheen-small,.sheen-wide,.sheen-large))) sheen-toaster[position="top"]{--sheen-toaster-beside-default:var(--sheen-size-panel)}
+:where(:root:has(sheen-side-panel.sheen-glass.sheen-wide:not([hidden],.sheen-large))) sheen-toaster[position="top"]{--sheen-toaster-beside-wide:var(--sheen-size-panel-wide)}
+:where(:root:has(sheen-side-panel.sheen-glass.sheen-large:not([hidden]))) sheen-toaster[position="top"]{--sheen-toaster-beside-large:var(--sheen-size-panel-large)}
+:where(:root:has(sheen-side-panel.sheen-glass:not([hidden]))) sheen-toaster[position="top"]{inset-inline-end:min(calc(max(var(--sheen-toaster-beside-small,0px),var(--sheen-toaster-beside-default,0px),var(--sheen-toaster-beside-wide,0px),var(--sheen-toaster-beside-large,0px)) + var(--sheen-toaster-end,20px)),max(var(--sheen-space-l),calc(100vw - var(--sheen-toaster-size,400px) - var(--sheen-space-l))))}

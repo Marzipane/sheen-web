@@ -89,6 +89,7 @@ define('sheen-drop-zone', SheenDropZone);
 //                 action: {label, onClick}}) → id;  toaster.dismiss(id).
 //   sheenElements.toast(options) uses the first <sheen-toaster> on the page (and adds one if there is none).
 //   Pointer over a toast or focus inside it pauses its timer. At most max are shown; the rest wait their turn.
+//   position="top" moves to the start edge of an open <sheen-side-panel> and back when it closes (0.15.0, CSS only).
 class SheenToaster extends HTMLElement {
   connectedCallback() {
     var self = this;

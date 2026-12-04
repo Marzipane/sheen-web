@@ -84,8 +84,10 @@ test('the demo page speaks in neutral sample words', () => {
 });
 
 test('a side panel takes class="sheen-small" for the 400px filter and edit panels, so an app sets no width; 440px stays the default', () => {
-  has(':where(sheen-side-panel.sheen-small){--sheen-panel-size:400px}');
-  assert.match(min, /sheen-side-panel\.sheen-glass\{[^}]*inline-size:min\(var\(--sheen-panel-size,440px\),100vw\)/);
+  has(':where(sheen-side-panel.sheen-small){--sheen-panel-size:var(--sheen-size-panel-small)}');
+  assert.ok(min.includes('--sheen-size-panel-small:400px;'), '400px from its token (0.15.0)');
+  assert.match(min, /sheen-side-panel\.sheen-glass\{[^}]*inline-size:min\(var\(--sheen-panel-size,var\(--sheen-size-panel\)\),100vw\)/);
+  assert.ok(min.includes('--sheen-size-panel:440px;'), '440px from its token (0.15.0)');
   assert.match(read('dist/sheen-elements.js'), /class="sheen-small" makes it 400px wide/);
 });
 
