@@ -1,5 +1,75 @@
 # Changelog
 
+## 0.16.0
+
+Loading looks like Flutter's shimmer package, key caps join with a plus, Ctrl K works on any layout and in any field,
+and the menu button gains country flags and a checked choice for a language or theme picker. Markup from 0.15.0 keeps
+working; a busy table and a skeleton look different (below).
+
+### Shimmer
+
+- New tokens: `--sheen-shimmer` and `--sheen-shimmer-highlight` in both themes (light #E6E6E2 and #F8F8F6, dark
+  #212734 and #343B4B), `--sheen-time-shimmer` (1500ms, one period of Flutter's shimmer package) and
+  `--sheen-size-skeleton-line` (14px). The colours are web-only: Flutter sheen's track and muted surface sit too close
+  for the band to show on a card.
+- `.sheen-skeleton`, `.sheen-skeleton-line`, `.sheen-skeleton-block` and `.sheen-skeleton-circle` paint rounded bars
+  in `--sheen-shimmer`. One light band sweeps across all of them from the start edge to the end edge, right to left in
+  Arabic. The band hangs on the window (`background-attachment: fixed`), so the bars of a card or a table light up
+  together, as the shimmer package does. Up to 0.15.0 each bar ran its own faint gradient, and the page read as still
+  grey blocks.
+- A `.sheen-skeleton` that holds lines, blocks or circles paints nothing now: it frames them. Up to 0.15.0 it drew one
+  grey block and hid the lines inside it.
+- A busy table (`aria-busy="true"`) keeps its head, its cells' sizes and their lines. Each cell hides its words and
+  draws one bar where they start, centred on the row; the width changes from column to column and from row to row. A
+  cell with a checkbox keeps the box, and a row's sticky end cell (`.sheen-pin-end`) stays empty. Up to 0.15.0 every
+  cell, the head's too, turned into one solid block that breathed; the `sheen-busy` keyframes are gone.
+- `--sheen-cell-padding-inline` repeats each table size's start padding (10px, 14px in `sheen-small`, the tight
+  token in `sheen-tight`), so a bar starts where the words do.
+- With less motion (`prefers-reduced-motion`) the band and the sweep stop; the bars stay.
+
+### Keys
+
+- `class="sheen-keys sheen-plus"` puts a plus between its caps: G then H reads "G + H", Ctrl K reads "Ctrl + K". The
+  plus sits outside the caps in the tertiary text colour. A plain `.sheen-keys` keeps its caps apart, for keys that
+  each work alone (↑ ↓), and now centres them on one line.
+- `<sheen-command-palette>` and `<sheen-menu-button>`: an item's `shortcut` takes a list, `["G", "H"]`, drawn as one
+  `.sheen-keys.sheen-plus` group at the end of the row. A string stays one cap. In the menu, `aria-keyshortcuts` reads
+  `G+H`.
+- The palette's `hotkey` listens on the way down (capture), so a field or a page handler that stops the key can't keep
+  Ctrl K from it, and the browser's own Ctrl K search never opens. It reads the K by its place on the keyboard
+  (`KeyK`): an Arabic or a Russian layout opens the palette too, and Ctrl Shift K or Ctrl Alt K stay other shortcuts. A
+  keyboard that sends no place falls back on the key code and the letter.
+- `sheenElements.isCommandKey(event)` runs that same test, for a page that makes its palette on the first press and has
+  to stop that press itself.
+
+### Flags and pickers
+
+- `class="sheen-flag sheen-flag-<code>"` draws a country's flag from an ISO 3166-1 alpha-2 code: `--sheen-size-flag`
+  (20px) wide, three quarters of that tall, `--sheen-radius-flag` (3px) corners and a hairline ring. The drawings are
+  SVG files in `glyphs/flags` (`gb` and `ae` so far); build.mjs writes each one into `dist/sheen.css` as an image, since
+  Windows draws no emoji flags. A flag never mirrors in Arabic.
+- `<sheen-menu-button flag="gb">` draws an icon button with that flag; `label` is its name, as with `glyph`.
+- Menu items take `flag` (a flag before the label, in place of a glyph) and `checked`. An item with `checked` is a
+  `menuitemradio`; the current one (`checked: true`) has `aria-checked="true"` and ends in a check in the accent text
+  colour. Up and Down move over these items as over the others.
+- A `moon` glyph for the dark theme, drawn as the stroke icons are, beside Flutter sheen's `sun`.
+
+### Motion
+
+- `scripts/sync-motion.mjs` brings in Flutter sheen's two new motion values, `--sheen-motion-pulse` (1400ms) and
+  `--sheen-motion-ease-in-out`, so `check-flutter.mjs` passes against Flutter sheen's main again.
+
+### Tests
+
+- `tests/elements/kit-0.16.test.mjs`: the tokens in both themes, the shimmer and its frame rule, Arabic and less
+  motion, the busy table's bars and their widths, the padding the bars start on, the plus between caps, list shortcuts
+  in the palette and the menu, Ctrl K and ⌘K from a field, past a handler that stops the key, on Arabic and Russian
+  layouts and with no key place, `isCommandKey`, both flags, the flag button, checked items and the moon. The version
+  check moved there from `toaster-0.15.test.mjs`.
+- The 0.7 tests that pinned the busy table's solid cells and `.sheen-keys` now check the 0.16.0 rules.
+- `tests/size/shimmer.html` draws skeletons, a busy table, key caps and a header with the theme and flag buttons, in
+  English and Arabic, light and dark, for a look in a browser.
+
 ## 0.15.0
 
 A top toaster moves beside an open side panel, so a toast no longer covers the panel's heading. Every element and class

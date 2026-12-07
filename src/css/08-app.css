@@ -83,7 +83,7 @@
 .sheen-empty-title{font-size:19px;font-weight:700;color:var(--sheen-text);margin:0}
 .sheen-empty p{margin:0;max-inline-size:46ch}
 .sheen-empty-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:max(var(--sheen-space-min),8px);margin-block-start:6px}
-.sheen-skeleton-line{block-size:14px;border-radius:7px;margin-block:6px}
+.sheen-skeleton-line{block-size:var(--sheen-size-skeleton-line);border-radius:calc(var(--sheen-size-skeleton-line) / 2);margin-block:6px}
 .sheen-skeleton-line.sheen-short{inline-size:40%}
 .sheen-skeleton-block{block-size:var(--sheen-skeleton-h,120px);border-radius:16px}
 .sheen-skeleton-circle{inline-size:44px;block-size:44px;border-radius:50%}

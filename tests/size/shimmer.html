@@ -1,0 +1,93 @@
+<!doctype html>
+<!-- 0.16.0 loading, key caps and the picker parts. An app bar with a search that names Ctrl + K, a help button, a theme
+     button (a sun in light, a moon in dark) and a language button with a flag whose menu lists two languages with their
+     flags, the current one checked. Under it a card of skeleton lines in a frame, a busy table of eight rows (a tick
+     column and a row menu cell among them) and a list of key caps joined by a plus. ?dir=rtl&theme=dark for Arabic dark,
+     with Arabic words; ?menu=1 opens the language menu. -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shimmer, keys and flags</title>
+<link rel="stylesheet" href="../../dist/sheen.css">
+<script src="../../dist/sheen-elements.js"></script>
+<style>
+  html, body { margin: 0; }
+  body { background: var(--sheen-background); color: var(--sheen-text); }
+  header { block-size: var(--sheen-size-app-bar); display: flex; align-items: center; gap: var(--sheen-space-s); padding-inline: var(--sheen-space-xxl); background: var(--sheen-surface); border-block-end: 1px solid var(--sheen-separator); }
+  main { padding: var(--sheen-space-xxl); display: grid; gap: var(--sheen-space-l); }
+  .card { background: var(--sheen-surface); border-radius: var(--sheen-radius-card); padding: var(--sheen-space-l); }
+  .row { display: flex; align-items: center; gap: var(--sheen-space-m); }
+  .row > div { flex: 1; }
+</style>
+</head>
+<body class="sheen">
+<header>
+  <button type="button" class="sheen-search-trigger" data-size="search">
+    <sheen-glyph name="search" size="18"></sheen-glyph>
+    <span data-ar="بحث">Search</span>
+    <span class="sheen-keys sheen-plus" aria-hidden="true"><kbd class="sheen-kbd" data-ar="Ctrl">Ctrl</kbd><kbd class="sheen-kbd">K</kbd></span>
+  </button>
+  <span class="sheen-grow"></span>
+  <button type="button" class="sheen-icon-button sheen-compact" aria-label="Help" data-label-ar="المساعدة" data-size="help"><sheen-glyph name="help" size="18"></sheen-glyph></button>
+  <button type="button" class="sheen-icon-button sheen-compact" aria-label="Dark theme" data-label-ar="الوضع الداكن" aria-pressed="false" data-size="theme"><sheen-glyph name="sun" size="18"></sheen-glyph></button>
+  <sheen-menu-button class="sheen-compact" align="end" flag="gb" label="Language: English" data-label-ar="اللغة: العربية" data-size="language"></sheen-menu-button>
+</header>
+<main>
+  <div class="card" aria-busy="true" aria-label="Loading" data-size="card">
+    <div class="row">
+      <span class="sheen-skeleton sheen-skeleton-circle"></span>
+      <div class="sheen-skeleton">
+        <div class="sheen-skeleton-line"></div>
+        <div class="sheen-skeleton-line sheen-short"></div>
+      </div>
+    </div>
+  </div>
+  <div class="sheen-table-wrap sheen-table-card" data-size="table">
+    <table class="sheen-table sheen-small sheen-wrap" aria-busy="true" aria-label="Loading">
+      <thead><tr>
+        <th><input type="checkbox" aria-label="All"></th>
+        <th data-ar="الاسم">Name</th><th data-ar="الحالة">Status</th><th data-ar="المنطقة">Zone</th>
+        <th data-ar="الطاقم">Crew</th><th data-ar="آخر تحديث">Updated</th><th class="sheen-pin-end"></th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <div class="card" data-size="keys">
+    <ul class="sheen-shortcuts sheen-small" style="display:block">
+      <li><span class="sheen-keys sheen-plus"><kbd class="sheen-kbd">G</kbd><kbd class="sheen-kbd">B</kbd></span> <span data-ar="الحجوزات">Bookings</span></li>
+      <li><span class="sheen-keys"><kbd class="sheen-kbd">↑</kbd><kbd class="sheen-kbd">↓</kbd></span> <span data-ar="التنقل">Move</span></li>
+    </ul>
+  </div>
+</main>
+<script>
+  const q = new URLSearchParams(location.search);
+  const ar = q.get('dir') === 'rtl';
+  const dark = q.get('theme') === 'dark';
+  if (q.get('theme')) document.documentElement.setAttribute('data-theme', q.get('theme'));
+  const rows = document.getElementById('rows');
+  for (let i = 0; i < 8; i++) {
+    rows.insertAdjacentHTML('beforeend', '<tr><td><input type="checkbox" tabindex="-1" aria-hidden="true"></td>'
+      + '<td>&nbsp;<br>&nbsp;</td>'.repeat(5) + '<td class="sheen-pin-end"></td></tr>');
+  }
+  if (dark) {
+    const theme = document.querySelector('[data-size="theme"]');
+    theme.setAttribute('aria-pressed', 'true');
+    theme.firstElementChild.setAttribute('name', 'moon');
+  }
+  const lang = document.querySelector('[data-size="language"]');
+  if (ar) {
+    document.documentElement.setAttribute('dir', 'rtl');
+    document.documentElement.setAttribute('lang', 'ar');
+    for (const el of document.querySelectorAll('[data-ar]')) el.textContent = el.dataset.ar;
+    for (const el of document.querySelectorAll('[data-label-ar]')) el.setAttribute(el.tagName === 'SHEEN-MENU-BUTTON' ? 'label' : 'aria-label', el.dataset.labelAr);
+    lang.setAttribute('flag', 'ae');
+  }
+  lang.items = [
+    { id: 'en', label: 'English', flag: 'gb', checked: !ar },
+    { id: 'ar', label: 'العربية', flag: 'ae', checked: ar },
+  ];
+  if (q.get('menu')) lang.open();
+</script>
+</body>
+</html>

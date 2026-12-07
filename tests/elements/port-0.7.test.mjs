@@ -58,9 +58,10 @@ test('small cells stay on one line up to 260px with an ellipsis; .sheen-wrap wra
   has('.sheen-table.sheen-small input[type="checkbox"]:where(:not([role="switch"],.sheen-switch input)){inline-size:16px;block-size:16px;accent-color:var(--sheen-accent)}');
 });
 
-test('mk-loading: a busy table\'s cells lose their lines; their checkboxes stay', () => {
-  has('.sheen-table[aria-busy="true"]:is(th,td){color:transparent;background:var(--sheen-track);border-color:transparent;border-radius:7px}');
-  has('.sheen-table[aria-busy="true"]:is(th,td)>:not(input){visibility:hidden}');
+// 0.16.0: the cells keep their lines and each draws a shimmer bar where its words were (kit-0.16.test.mjs)
+test('mk-loading: a busy table\'s cells hide their words; their checkboxes stay', () => {
+  has('.sheen-table[aria-busy="true"] td>:not(input){visibility:hidden}');
+  has('.sheen-table[aria-busy="true"] td:not(.sheen-pin-end,:has(>input)){position:relative}');
 });
 
 test('the Filters panel title tracks -.022em; the dim is black at 18%', () => {

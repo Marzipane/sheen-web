@@ -2,6 +2,8 @@
 //   sheenElements.glyph(name, size?, label?) → <svg>    sheenElements.glyphNames() → [names]
 //   sheenElements.toast({title, message, tone, timeout, action}) → id   (uses or adds a <sheen-toaster>)
 //   sheenElements.fmtTime(seconds, precise?) → "1:05"
+//   sheenElements.isCommandKey(keydownEvent) → true for Ctrl K or ⌘K, by the key's place, as the palette's hotkey reads
+//   it (0.16.0): a page that makes its palette on the first press calls preventDefault() on that press itself.
 //   sheenElements.paintRange(input) sets --sheen-range-fill from the value; every <input class="sheen-range"> on the
 //   page is painted this way on its own (when added and on each input), so the filled part follows the thumb.
 function paintRange(r) {
@@ -29,6 +31,7 @@ window.sheenElements = {
   glyphNames: function () { return Object.keys(GLYPHS).sort(); },
   fmtTime: fmtTime,
   paintRange: paintRange,
+  isCommandKey: isCommandKey,
   toast: function (opts) {
     var t = document.querySelector('sheen-toaster');
     if (!t) { t = document.createElement('sheen-toaster'); document.body.appendChild(t); }

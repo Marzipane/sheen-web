@@ -1,0 +1,53 @@
+/* 26-shimmer.css (0.16.0): loading as Flutter's shimmer package draws it. Rounded bars in --sheen-shimmer, and one light
+   band in --sheen-shimmer-highlight that sweeps across all of them at once, from the start edge to the end edge (right to
+   left in Arabic), once every --sheen-time-shimmer. The band hangs on the window (background-attachment: fixed), so
+   bars side by side, in a table or in a card, show the same band at the same moment. With less motion the band is gone
+   and the bars stay still.
+
+   Bars: .sheen-skeleton (a block, 12px corners), .sheen-skeleton-line (a line of text, --sheen-size-skeleton-line tall,
+   round ends), .sheen-skeleton-block and .sheen-skeleton-circle, and the bars of a busy table below. A .sheen-skeleton that
+   holds lines, blocks or circles is only their frame: it paints nothing, so the shapes inside read as the content to come.
+   Up to 0.15.0 such a frame was one grey block with the lines invisible inside it. */
+:is(.sheen-skeleton,.sheen-skeleton-line,.sheen-skeleton-block,.sheen-skeleton-circle),
+.sheen-table[aria-busy="true"] td:not(.sheen-pin-end,:has(>input))::after{
+  --sheen-shimmer-angle:100deg;
+  background-color:var(--sheen-shimmer);
+  background-image:linear-gradient(var(--sheen-shimmer-angle),transparent 35%,var(--sheen-shimmer-highlight) 50%,transparent 65%);
+  background-size:100vw 100vh;
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+  animation:sheen-shimmer var(--sheen-time-shimmer) linear infinite
+}
+[dir="rtl"] :is(.sheen-skeleton,.sheen-skeleton-line,.sheen-skeleton-block,.sheen-skeleton-circle),
+[dir="rtl"] .sheen-table[aria-busy="true"] td:not(.sheen-pin-end,:has(>input))::after{--sheen-shimmer-angle:260deg;animation-direction:reverse}
+@keyframes sheen-shimmer{from{background-position:-100vw 0}to{background-position:100vw 0}}
+.sheen-skeleton:has(>:is(.sheen-skeleton-line,.sheen-skeleton-block,.sheen-skeleton-circle)){background:none;border-radius:0;animation:none}
+
+/* a busy table: the head stays as it is, and each cell keeps its size and its lines. Its words hide, and one bar takes
+   their place: on the cell's start padding, centred on the row, as wide as --sheen-skeleton-share of the cell. The share
+   changes from column to column and from row to row, so the rows read as text to come. A cell with a checkbox keeps the
+   box, and a row's sticky end cell (its ••• menu) stays empty. --sheen-cell-padding-inline repeats the cells' start
+   padding of each table size, for the bar. A busy table over rows already on screen (a list that loads again) draws the
+   same bars in those rows' cells. */
+.sheen-table{--sheen-cell-padding-inline:10px}
+.sheen-table.sheen-small{--sheen-cell-padding-inline:14px}
+.sheen-table.sheen-small.sheen-tight{--sheen-cell-padding-inline:var(--sheen-size-table-tight-padding)}
+.sheen-table[aria-busy="true"] td{color:transparent}
+/* the bars sit on the row's middle, so a tick cell's box does too, in a wrapping table (top-aligned cells) as well */
+.sheen-table[aria-busy="true"] td,.sheen-table.sheen-small.sheen-wrap[aria-busy="true"] td{vertical-align:middle}
+.sheen-table[aria-busy="true"] td>:not(input){visibility:hidden}
+.sheen-table[aria-busy="true"] td:not(.sheen-pin-end,:has(>input)){position:relative}
+.sheen-table[aria-busy="true"] td:not(.sheen-pin-end,:has(>input))::after{content:"";position:absolute;inset-inline-start:var(--sheen-cell-padding-inline);inset-block:0;margin-block:auto;inline-size:var(--sheen-skeleton-share);max-inline-size:calc(100% - 2 * var(--sheen-cell-padding-inline));block-size:var(--sheen-size-skeleton-line);border-radius:calc(var(--sheen-size-skeleton-line) / 2)}
+.sheen-table[aria-busy="true"] td:nth-child(4n+1){--sheen-skeleton-share:72%}
+.sheen-table[aria-busy="true"] td:nth-child(4n+2){--sheen-skeleton-share:48%}
+.sheen-table[aria-busy="true"] td:nth-child(4n+3){--sheen-skeleton-share:64%}
+.sheen-table[aria-busy="true"] td:nth-child(4n){--sheen-skeleton-share:40%}
+.sheen-table[aria-busy="true"] tr:nth-child(even) td:nth-child(4n+1){--sheen-skeleton-share:56%}
+.sheen-table[aria-busy="true"] tr:nth-child(even) td:nth-child(4n+2){--sheen-skeleton-share:66%}
+.sheen-table[aria-busy="true"] tr:nth-child(even) td:nth-child(4n+3){--sheen-skeleton-share:44%}
+.sheen-table[aria-busy="true"] tr:nth-child(even) td:nth-child(4n){--sheen-skeleton-share:58%}
+
+@media (prefers-reduced-motion:reduce){
+  :is(.sheen-skeleton,.sheen-skeleton-line,.sheen-skeleton-block,.sheen-skeleton-circle),
+  .sheen-table[aria-busy="true"] td:not(.sheen-pin-end,:has(>input))::after{background-image:none;animation:none}
+}

@@ -3,7 +3,7 @@
 // - takes all of its words from attributes (already translated); it never renders text of its own;
 // - mirrors for dir="rtl" (positions use inset-inline-start, keys follow the reading direction);
 // - follows light/dark through the sheen tokens and stops motion under prefers-reduced-motion.
-var VERSION = '0.15.0';
+var VERSION = '0.16.0';
 
 function define(tag, cls) {
   if (!window.customElements.get(tag)) window.customElements.define(tag, cls);
@@ -48,6 +48,34 @@ function glyph(name, size, label) {
   if (label) { svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', label); }
   else svg.setAttribute('aria-hidden', 'true');
   return svg;
+}
+
+// A shortcut as key caps (0.16.0). A string is one cap ("Enter", "?"). A list is keys pressed together or one after the
+// other, each in its own cap with a plus between them: ["G", "H"] reads "G + H" (.sheen-keys.sheen-plus).
+function keyCaps(shortcut) {
+  if (!Array.isArray(shortcut)) return h('kbd', { class: 'sheen-kbd', text: shortcut });
+  var group = h('span', { class: 'sheen-keys sheen-plus' });
+  shortcut.forEach(function (k) { group.appendChild(h('kbd', { class: 'sheen-kbd', text: k })); });
+  return group;
+}
+
+// A shortcut as aria-keyshortcuts reads it (0.16.0): a list joins its keys with "+".
+function keyNames(shortcut) {
+  return Array.isArray(shortcut) ? shortcut.join('+') : shortcut;
+}
+
+// A country's flag (0.16.0): the .sheen-flag image of an ISO 3166-1 alpha-2 code ("gb", "ae"), decorative.
+function flag(code) {
+  return h('span', { class: 'sheen-flag sheen-flag-' + String(code).toLowerCase(), 'aria-hidden': 'true' });
+}
+
+// Ctrl K, or ⌘K on a Mac (0.16.0): the key by its place on the keyboard (KeyK), so an Arabic or Russian layout counts too.
+// A keyboard that sends no place (some remote desktops and virtual keyboards) falls back on the key code and the letter.
+// Shift and Alt make it another shortcut.
+function isCommandKey(e) {
+  if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey) return false;
+  if (e.code && e.code !== 'Unidentified') return e.code === 'KeyK';
+  return e.keyCode === 75 || e.key === 'k' || e.key === 'K';
 }
 
 // An SVG element with its attributes (0.11.0).

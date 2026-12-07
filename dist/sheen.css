@@ -1,9 +1,9 @@
 /* sheen-web tokens, generated from tokens/tokens.json (Flutter sheen 0.3.6) */
-:root{--sheen-background:#FAFAF8;--sheen-surface:#FFFFFF;--sheen-surface-muted:#F2F2EF;--sheen-track:#E6E6E2;--sheen-separator:#10131817;--sheen-text:#101318;--sheen-text-secondary:#555B66;--sheen-text-tertiary:#6A707B;--sheen-accent:#0A5FE0;--sheen-on-accent:#FFFFFF;--sheen-accent-text:#0A5FE0;--sheen-success:#0B7A3E;--sheen-warning:#8F5200;--sheen-danger:#C62828;--sheen-rating:#F5B83D;--sheen-sheet:#FFFFFF;--sheen-deal-fill:#C62828;--sheen-tonal:#1013180D;--sheen-tint-blue:#1F6FEB;--sheen-tint-red:#E5484D;--sheen-tint-green:#30A46C;--sheen-tint-orange:#F76B15;--sheen-tint-purple:#6E56CF;--sheen-tint-teal:#0090A8;--sheen-tint-violet:#8E4EC6;--sheen-tint-gray:#6A707B;--sheen-space-xs:4px;--sheen-space-s:8px;--sheen-space-m:12px;--sheen-space-l:16px;--sheen-space-xl:20px;--sheen-space-xxl:24px;--sheen-space-xxxl:32px;--sheen-space-hit:44px;--sheen-space-min:8px;--sheen-radius-card:24px;--sheen-radius-photo:20px;--sheen-radius-sheet:38px;--sheen-radius-field:14px;--sheen-radius-group:20px;--sheen-radius-find:12px;--sheen-radius-avatar-xs:5px;--sheen-radius-avatar-s:8px;--sheen-radius-avatar-m:10px;--sheen-width-readable:720px;--sheen-width-table:960px;--sheen-width-wide:1080px;--sheen-width-page:1440px;--sheen-breakpoint-narrow:760px;--sheen-breakpoint-medium:960px;--sheen-place-dialog-top:14vh;--sheen-time-spinner-turn:800ms;--sheen-size-app-bar:60px;--sheen-size-field:38px;--sheen-size-control:36px;--sheen-size-find:300px;--sheen-size-find-text:14px;--sheen-size-avatar-xs:18px;--sheen-size-avatar-s:30px;--sheen-size-avatar-m:40px;--sheen-size-avatar-xs-text:9px;--sheen-size-avatar-s-text:12px;--sheen-size-avatar-m-text:15px;--sheen-size-avatar-note-text:12px;--sheen-size-button-xsmall:32px;--sheen-size-confirm:440px;--sheen-size-confirm-button:34px;--sheen-size-pill-small:22px;--sheen-size-pill-small-text:12px;--sheen-size-select-chip:24px;--sheen-size-select-clear:24px;--sheen-size-panel:440px;--sheen-size-panel-small:400px;--sheen-size-panel-wide:440px;--sheen-size-panel-large:880px;--sheen-size-msg-time:11px;--sheen-size-spinner:16px;--sheen-size-spinner-stroke:2px;--sheen-size-toast-edge:1.5px;--sheen-size-alert-title:15px;--sheen-size-alert-text:13px;--sheen-size-alert-title-small:14px;--sheen-size-alert-note:12.5px;--sheen-size-icon-button-compact:30px;--sheen-size-icon-button-compact-radius:9px;--sheen-size-icon-button-compact-glyph:18px;--sheen-size-table-tight-padding:9px;--sheen-size-date-pop-min:260px;--sheen-size-date-pop-max:360px;--sheen-size-date-range-pop:540px;--sheen-size-date-presets:168px;--sheen-size-date-end:42px;--sheen-size-calendar-day:30px;--sheen-size-calendar-button:24px;--sheen-size-scope-segment:30px;--sheen-size-scope-row:30px;--sheen-size-scope-chip:26px;--sheen-size-scope-list:260px;--sheen-size-chart:180px;--sheen-motion-press:337ms linear(0, 0.029, 0.099, 0.189, 0.286, 0.381, 0.471, 0.553, 0.625, 0.688, 0.742, 0.787, 0.826, 0.858, 0.884, 0.906, 0.924, 0.939, 0.951, 0.961, 0.968, 0.975, 0.98, 0.984, 0.987, 0.99, 0.992, 0.994, 0.995, 0.996, 0.997, 0.997, 1);--sheen-motion-press-duration:337ms;--sheen-motion-snappy:385ms linear(0, 0.028, 0.095, 0.186, 0.287, 0.389, 0.487, 0.578, 0.658, 0.728, 0.788, 0.838, 0.878, 0.911, 0.937, 0.957, 0.972, 0.984, 0.992, 0.998, 1.002, 1.004, 1.006, 1.006, 1.006, 1.006, 1.006, 1.005, 1.004, 1.004, 1.003, 1.002, 1);--sheen-motion-snappy-duration:385ms;--sheen-motion-smooth:607ms linear(0, 0.029, 0.099, 0.189, 0.286, 0.382, 0.472, 0.553, 0.625, 0.688, 0.742, 0.788, 0.826, 0.858, 0.885, 0.906, 0.924, 0.939, 0.951, 0.961, 0.968, 0.975, 0.98, 0.984, 0.987, 0.99, 0.992, 0.994, 0.995, 0.996, 0.997, 0.997, 1);--sheen-motion-smooth-duration:607ms;--sheen-motion-gentle:809ms linear(0, 0.029, 0.099, 0.189, 0.286, 0.382, 0.471, 0.553, 0.625, 0.688, 0.742, 0.787, 0.826, 0.858, 0.884, 0.906, 0.924, 0.939, 0.951, 0.961, 0.968, 0.975, 0.98, 0.984, 0.987, 0.99, 0.992, 0.994, 0.995, 0.996, 0.997, 0.997, 1);--sheen-motion-gentle-duration:809ms;--sheen-motion-celebrate:729ms linear(0, 0.036, 0.124, 0.242, 0.372, 0.501, 0.621, 0.727, 0.816, 0.888, 0.944, 0.985, 1.014, 1.032, 1.042, 1.046, 1.045, 1.042, 1.037, 1.031, 1.025, 1.019, 1.014, 1.01, 1.006, 1.003, 1.001, 1, 0.999, 0.998, 0.998, 0.998, 1);--sheen-motion-celebrate-duration:729ms;--sheen-motion-fade-in:180ms;--sheen-motion-fade-out:120ms;--sheen-motion-reduced-fade:150ms;--sheen-motion-press-down:120ms;--sheen-motion-stagger:30ms;--sheen-motion-ease-out:cubic-bezier(0.2, 0, 0, 1);--sheen-motion-ease-in:cubic-bezier(0.4, 0, 1, 1);--sheen-motion-press-scale:0.97;color-scheme:light}
+:root{--sheen-background:#FAFAF8;--sheen-surface:#FFFFFF;--sheen-surface-muted:#F2F2EF;--sheen-track:#E6E6E2;--sheen-separator:#10131817;--sheen-text:#101318;--sheen-text-secondary:#555B66;--sheen-text-tertiary:#6A707B;--sheen-accent:#0A5FE0;--sheen-on-accent:#FFFFFF;--sheen-accent-text:#0A5FE0;--sheen-success:#0B7A3E;--sheen-warning:#8F5200;--sheen-danger:#C62828;--sheen-rating:#F5B83D;--sheen-sheet:#FFFFFF;--sheen-deal-fill:#C62828;--sheen-tonal:#1013180D;--sheen-shimmer:#E6E6E2;--sheen-shimmer-highlight:#F8F8F6;--sheen-tint-blue:#1F6FEB;--sheen-tint-red:#E5484D;--sheen-tint-green:#30A46C;--sheen-tint-orange:#F76B15;--sheen-tint-purple:#6E56CF;--sheen-tint-teal:#0090A8;--sheen-tint-violet:#8E4EC6;--sheen-tint-gray:#6A707B;--sheen-space-xs:4px;--sheen-space-s:8px;--sheen-space-m:12px;--sheen-space-l:16px;--sheen-space-xl:20px;--sheen-space-xxl:24px;--sheen-space-xxxl:32px;--sheen-space-hit:44px;--sheen-space-min:8px;--sheen-radius-card:24px;--sheen-radius-photo:20px;--sheen-radius-sheet:38px;--sheen-radius-field:14px;--sheen-radius-group:20px;--sheen-radius-find:12px;--sheen-radius-avatar-xs:5px;--sheen-radius-avatar-s:8px;--sheen-radius-avatar-m:10px;--sheen-radius-flag:3px;--sheen-width-readable:720px;--sheen-width-table:960px;--sheen-width-wide:1080px;--sheen-width-page:1440px;--sheen-breakpoint-narrow:760px;--sheen-breakpoint-medium:960px;--sheen-place-dialog-top:14vh;--sheen-time-spinner-turn:800ms;--sheen-time-shimmer:1500ms;--sheen-size-app-bar:60px;--sheen-size-field:38px;--sheen-size-control:36px;--sheen-size-find:300px;--sheen-size-find-text:14px;--sheen-size-avatar-xs:18px;--sheen-size-avatar-s:30px;--sheen-size-avatar-m:40px;--sheen-size-avatar-xs-text:9px;--sheen-size-avatar-s-text:12px;--sheen-size-avatar-m-text:15px;--sheen-size-avatar-note-text:12px;--sheen-size-button-xsmall:32px;--sheen-size-confirm:440px;--sheen-size-confirm-button:34px;--sheen-size-pill-small:22px;--sheen-size-pill-small-text:12px;--sheen-size-select-chip:24px;--sheen-size-select-clear:24px;--sheen-size-panel:440px;--sheen-size-panel-small:400px;--sheen-size-panel-wide:440px;--sheen-size-panel-large:880px;--sheen-size-msg-time:11px;--sheen-size-spinner:16px;--sheen-size-spinner-stroke:2px;--sheen-size-toast-edge:1.5px;--sheen-size-alert-title:15px;--sheen-size-alert-text:13px;--sheen-size-alert-title-small:14px;--sheen-size-alert-note:12.5px;--sheen-size-icon-button-compact:30px;--sheen-size-icon-button-compact-radius:9px;--sheen-size-icon-button-compact-glyph:18px;--sheen-size-table-tight-padding:9px;--sheen-size-date-pop-min:260px;--sheen-size-date-pop-max:360px;--sheen-size-date-range-pop:540px;--sheen-size-date-presets:168px;--sheen-size-date-end:42px;--sheen-size-calendar-day:30px;--sheen-size-calendar-button:24px;--sheen-size-scope-segment:30px;--sheen-size-scope-row:30px;--sheen-size-scope-chip:26px;--sheen-size-scope-list:260px;--sheen-size-chart:180px;--sheen-size-skeleton-line:14px;--sheen-size-flag:20px;--sheen-motion-press:337ms linear(0, 0.029, 0.099, 0.189, 0.286, 0.381, 0.471, 0.553, 0.625, 0.688, 0.742, 0.787, 0.826, 0.858, 0.884, 0.906, 0.924, 0.939, 0.951, 0.961, 0.968, 0.975, 0.98, 0.984, 0.987, 0.99, 0.992, 0.994, 0.995, 0.996, 0.997, 0.997, 1);--sheen-motion-press-duration:337ms;--sheen-motion-snappy:385ms linear(0, 0.028, 0.095, 0.186, 0.287, 0.389, 0.487, 0.578, 0.658, 0.728, 0.788, 0.838, 0.878, 0.911, 0.937, 0.957, 0.972, 0.984, 0.992, 0.998, 1.002, 1.004, 1.006, 1.006, 1.006, 1.006, 1.006, 1.005, 1.004, 1.004, 1.003, 1.002, 1);--sheen-motion-snappy-duration:385ms;--sheen-motion-smooth:607ms linear(0, 0.029, 0.099, 0.189, 0.286, 0.382, 0.472, 0.553, 0.625, 0.688, 0.742, 0.788, 0.826, 0.858, 0.885, 0.906, 0.924, 0.939, 0.951, 0.961, 0.968, 0.975, 0.98, 0.984, 0.987, 0.99, 0.992, 0.994, 0.995, 0.996, 0.997, 0.997, 1);--sheen-motion-smooth-duration:607ms;--sheen-motion-gentle:809ms linear(0, 0.029, 0.099, 0.189, 0.286, 0.382, 0.471, 0.553, 0.625, 0.688, 0.742, 0.787, 0.826, 0.858, 0.884, 0.906, 0.924, 0.939, 0.951, 0.961, 0.968, 0.975, 0.98, 0.984, 0.987, 0.99, 0.992, 0.994, 0.995, 0.996, 0.997, 0.997, 1);--sheen-motion-gentle-duration:809ms;--sheen-motion-celebrate:729ms linear(0, 0.036, 0.124, 0.242, 0.372, 0.501, 0.621, 0.727, 0.816, 0.888, 0.944, 0.985, 1.014, 1.032, 1.042, 1.046, 1.045, 1.042, 1.037, 1.031, 1.025, 1.019, 1.014, 1.01, 1.006, 1.003, 1.001, 1, 0.999, 0.998, 0.998, 0.998, 1);--sheen-motion-celebrate-duration:729ms;--sheen-motion-fade-in:180ms;--sheen-motion-fade-out:120ms;--sheen-motion-reduced-fade:150ms;--sheen-motion-press-down:120ms;--sheen-motion-stagger:30ms;--sheen-motion-pulse:1400ms;--sheen-motion-ease-out:cubic-bezier(0.2, 0, 0, 1);--sheen-motion-ease-in:cubic-bezier(0.4, 0, 1, 1);--sheen-motion-ease-in-out:cubic-bezier(0.42, 0, 0.58, 1);--sheen-motion-press-scale:0.97;color-scheme:light}
 @media (prefers-reduced-motion:reduce){:root{--sheen-motion-press:150ms linear;--sheen-motion-press-duration:150ms;--sheen-motion-snappy:150ms linear;--sheen-motion-snappy-duration:150ms;--sheen-motion-smooth:150ms linear;--sheen-motion-smooth-duration:150ms;--sheen-motion-gentle:150ms linear;--sheen-motion-gentle-duration:150ms;--sheen-motion-celebrate:150ms linear;--sheen-motion-celebrate-duration:150ms;--sheen-motion-press-scale:1;}}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--sheen-background:#05070B;--sheen-surface:#0E1219;--sheen-surface-muted:#161B24;--sheen-track:#212734;--sheen-separator:#FFFFFF17;--sheen-text:#F5F6F8;--sheen-text-secondary:#A9B0BD;--sheen-text-tertiary:#868E9D;--sheen-accent:#1F6FEB;--sheen-on-accent:#FFFFFF;--sheen-accent-text:#6AA8FF;--sheen-success:#5EE08F;--sheen-warning:#FFC266;--sheen-danger:#FF7A7A;--sheen-rating:#F5B83D;--sheen-sheet:#10141B;--sheen-deal-fill:#D93036;--sheen-tonal:#FFFFFF14;color-scheme:dark}}
-:root[data-theme="dark"]{--sheen-background:#05070B;--sheen-surface:#0E1219;--sheen-surface-muted:#161B24;--sheen-track:#212734;--sheen-separator:#FFFFFF17;--sheen-text:#F5F6F8;--sheen-text-secondary:#A9B0BD;--sheen-text-tertiary:#868E9D;--sheen-accent:#1F6FEB;--sheen-on-accent:#FFFFFF;--sheen-accent-text:#6AA8FF;--sheen-success:#5EE08F;--sheen-warning:#FFC266;--sheen-danger:#FF7A7A;--sheen-rating:#F5B83D;--sheen-sheet:#10141B;--sheen-deal-fill:#D93036;--sheen-tonal:#FFFFFF14;color-scheme:dark}
-:root[data-theme="light"]{--sheen-background:#FAFAF8;--sheen-surface:#FFFFFF;--sheen-surface-muted:#F2F2EF;--sheen-track:#E6E6E2;--sheen-separator:#10131817;--sheen-text:#101318;--sheen-text-secondary:#555B66;--sheen-text-tertiary:#6A707B;--sheen-accent:#0A5FE0;--sheen-on-accent:#FFFFFF;--sheen-accent-text:#0A5FE0;--sheen-success:#0B7A3E;--sheen-warning:#8F5200;--sheen-danger:#C62828;--sheen-rating:#F5B83D;--sheen-sheet:#FFFFFF;--sheen-deal-fill:#C62828;--sheen-tonal:#1013180D;color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--sheen-background:#05070B;--sheen-surface:#0E1219;--sheen-surface-muted:#161B24;--sheen-track:#212734;--sheen-separator:#FFFFFF17;--sheen-text:#F5F6F8;--sheen-text-secondary:#A9B0BD;--sheen-text-tertiary:#868E9D;--sheen-accent:#1F6FEB;--sheen-on-accent:#FFFFFF;--sheen-accent-text:#6AA8FF;--sheen-success:#5EE08F;--sheen-warning:#FFC266;--sheen-danger:#FF7A7A;--sheen-rating:#F5B83D;--sheen-sheet:#10141B;--sheen-deal-fill:#D93036;--sheen-tonal:#FFFFFF14;--sheen-shimmer:#212734;--sheen-shimmer-highlight:#343B4B;color-scheme:dark}}
+:root[data-theme="dark"]{--sheen-background:#05070B;--sheen-surface:#0E1219;--sheen-surface-muted:#161B24;--sheen-track:#212734;--sheen-separator:#FFFFFF17;--sheen-text:#F5F6F8;--sheen-text-secondary:#A9B0BD;--sheen-text-tertiary:#868E9D;--sheen-accent:#1F6FEB;--sheen-on-accent:#FFFFFF;--sheen-accent-text:#6AA8FF;--sheen-success:#5EE08F;--sheen-warning:#FFC266;--sheen-danger:#FF7A7A;--sheen-rating:#F5B83D;--sheen-sheet:#10141B;--sheen-deal-fill:#D93036;--sheen-tonal:#FFFFFF14;--sheen-shimmer:#212734;--sheen-shimmer-highlight:#343B4B;color-scheme:dark}
+:root[data-theme="light"]{--sheen-background:#FAFAF8;--sheen-surface:#FFFFFF;--sheen-surface-muted:#F2F2EF;--sheen-track:#E6E6E2;--sheen-separator:#10131817;--sheen-text:#101318;--sheen-text-secondary:#555B66;--sheen-text-tertiary:#6A707B;--sheen-accent:#0A5FE0;--sheen-on-accent:#FFFFFF;--sheen-accent-text:#0A5FE0;--sheen-success:#0B7A3E;--sheen-warning:#8F5200;--sheen-danger:#C62828;--sheen-rating:#F5B83D;--sheen-sheet:#FFFFFF;--sheen-deal-fill:#C62828;--sheen-tonal:#1013180D;--sheen-shimmer:#E6E6E2;--sheen-shimmer-highlight:#F8F8F6;color-scheme:light}
 /* 01-base.css */
 /* Type, page and surfaces. Logical properties only, so dir="rtl" mirrors everything. */
 .sheen{background:var(--sheen-background);color:var(--sheen-text);font:17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"SF Arabic","Noto Sans Arabic",system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -59,8 +59,8 @@
 /* a second line (0.14.0): the line .sheen-avatar-name draws under a name, for words with no avatar beside them, such as a
    table cell's place over its device */
 .sheen-subline{display:block;color:var(--sheen-text-secondary);font-size:var(--sheen-size-avatar-note-text)}
-.sheen-skeleton{background:linear-gradient(90deg,var(--sheen-track),var(--sheen-surface-muted),var(--sheen-track));background-size:200% 100%;border-radius:12px;animation:sheen-shimmer 1.4s linear infinite}
-@keyframes sheen-shimmer{to{background-position:-200% 0}}
+/* a loading placeholder's corners; 26-shimmer.css paints it (0.16.0) */
+.sheen-skeleton{border-radius:12px}
 [dir="rtl"] .sheen-flip-rtl svg{transform:scaleX(-1)}
 
 /* 02-glass.css */
@@ -454,7 +454,7 @@
 .sheen-empty-title{font-size:19px;font-weight:700;color:var(--sheen-text);margin:0}
 .sheen-empty p{margin:0;max-inline-size:46ch}
 .sheen-empty-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:max(var(--sheen-space-min),8px);margin-block-start:6px}
-.sheen-skeleton-line{block-size:14px;border-radius:7px;margin-block:6px}
+.sheen-skeleton-line{block-size:var(--sheen-size-skeleton-line);border-radius:calc(var(--sheen-size-skeleton-line) / 2);margin-block:6px}
 .sheen-skeleton-line.sheen-short{inline-size:40%}
 .sheen-skeleton-block{block-size:var(--sheen-skeleton-h,120px);border-radius:16px}
 .sheen-skeleton-circle{inline-size:44px;block-size:44px;border-radius:50%}
@@ -1115,12 +1115,9 @@ sheen-side-panel.sheen-headed .sheen-panel-body>:is(.sheen-filter-footer,.sheen-
 sheen-side-panel.sheen-headed .sheen-panel-body:has(>.sheen-filter-footer){padding-block-end:0}
 
 /* small tables: 16px checkboxes in the accent, though not a switch (0.8.0: role="switch" or the kit's .sheen-switch keeps
-   its own size; :where keeps the 0.7 specificity); a busy table (aria-busy) is one solid placeholder block that breathes */
+   its own size; :where keeps the 0.7 specificity). A busy table (aria-busy) draws shimmer bars in its cells: 26-shimmer.css
+   (0.16.0; up to 0.15.0 every cell was one solid block that breathed) */
 .sheen-table.sheen-small input[type="checkbox"]:where(:not([role="switch"],.sheen-switch input)){inline-size:16px;block-size:16px;accent-color:var(--sheen-accent)}
-.sheen-table[aria-busy="true"] :is(th,td){color:transparent;background:var(--sheen-track);border-color:transparent;border-radius:7px}
-.sheen-table[aria-busy="true"] :is(th,td)>:not(input){visibility:hidden}
-@media (prefers-reduced-motion: no-preference){.sheen-table[aria-busy="true"]{animation:sheen-busy 1.4s ease-in-out infinite}}
-@keyframes sheen-busy{50%{opacity:.55}}
 
 /* the status block (Flutter sheen's SheenStatusScreen) for a page that is empty, failed, offline or closed to you:
    a glyph in a 72px circle of its tone, a title, words at most 34 characters wide, up to two actions stacked */
@@ -1257,7 +1254,13 @@ sheen-command-palette.sheen-small .sheen-cmd-row[aria-selected="true"]{backgroun
 .sheen-shortcuts.sheen-small ul{display:grid;grid-template-columns:max-content 1fr;column-gap:10px;row-gap:8px;align-items:center;align-content:start;margin:0;padding:0;list-style:none;font-size:13px}
 .sheen-shortcuts.sheen-small li{display:contents}
 .sheen-shortcuts.sheen-small li.sheen-shortcuts-head{display:block;grid-column:1/-1;padding:8px 10px 4px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sheen-text-tertiary)}
-.sheen-keys{display:inline-flex;gap:3px}
+.sheen-keys{display:inline-flex;align-items:center;gap:3px}
+/* keys pressed together or one after the other (0.16.0): class="sheen-keys sheen-plus" puts a plus between its caps, so
+   G then H reads "G + H" and Ctrl K reads "Ctrl + K". A plain .sheen-keys lists caps that each work alone, as ↑ ↓. The plus
+   sits in the gap, outside the caps, in the tertiary text colour. */
+.sheen-keys.sheen-plus{gap:calc(var(--sheen-space-s) + 2 * var(--sheen-space-xs))}
+.sheen-keys.sheen-plus>.sheen-kbd{position:relative}
+.sheen-keys.sheen-plus>.sheen-kbd+.sheen-kbd::before{content:"+";position:absolute;inset-block:0;inset-inline-end:calc(100% + var(--sheen-space-xs));display:flex;align-items:center;justify-content:center;inline-size:var(--sheen-space-s);color:var(--sheen-text-tertiary);font-weight:400}
 .sheen-shortcuts-note{margin:0;font-size:12px;color:var(--sheen-text-tertiary)}
 @media (max-width:760px){.sheen-shortcuts.sheen-small{grid-template-columns:1fr}}
 /* forced colors drop the dense field's inset edge and paint the chevron's mask in the page colour: the field takes a real
@@ -1633,3 +1636,76 @@ sheen-chart[hidden]{display:none}
 :where(:root:has(sheen-side-panel.sheen-glass.sheen-wide:not([hidden],.sheen-large))) sheen-toaster[position="top"]{--sheen-toaster-beside-wide:var(--sheen-size-panel-wide)}
 :where(:root:has(sheen-side-panel.sheen-glass.sheen-large:not([hidden]))) sheen-toaster[position="top"]{--sheen-toaster-beside-large:var(--sheen-size-panel-large)}
 :where(:root:has(sheen-side-panel.sheen-glass:not([hidden]))) sheen-toaster[position="top"]{inset-inline-end:min(calc(max(var(--sheen-toaster-beside-small,0px),var(--sheen-toaster-beside-default,0px),var(--sheen-toaster-beside-wide,0px),var(--sheen-toaster-beside-large,0px)) + var(--sheen-toaster-end,20px)),max(var(--sheen-space-l),calc(100vw - var(--sheen-toaster-size,400px) - var(--sheen-space-l))))}
+
+/* 26-shimmer.css */
+/* 26-shimmer.css (0.16.0): loading as Flutter's shimmer package draws it. Rounded bars in --sheen-shimmer, and one light
+   band in --sheen-shimmer-highlight that sweeps across all of them at once, from the start edge to the end edge (right to
+   left in Arabic), once every --sheen-time-shimmer. The band hangs on the window (background-attachment: fixed), so
+   bars side by side, in a table or in a card, show the same band at the same moment. With less motion the band is gone
+   and the bars stay still.
+
+   Bars: .sheen-skeleton (a block, 12px corners), .sheen-skeleton-line (a line of text, --sheen-size-skeleton-line tall,
+   round ends), .sheen-skeleton-block and .sheen-skeleton-circle, and the bars of a busy table below. A .sheen-skeleton that
+   holds lines, blocks or circles is only their frame: it paints nothing, so the shapes inside read as the content to come.
+   Up to 0.15.0 such a frame was one grey block with the lines invisible inside it. */
+:is(.sheen-skeleton,.sheen-skeleton-line,.sheen-skeleton-block,.sheen-skeleton-circle),
+.sheen-table[aria-busy="true"] td:not(.sheen-pin-end,:has(>input))::after{
+  --sheen-shimmer-angle:100deg;
+  background-color:var(--sheen-shimmer);
+  background-image:linear-gradient(var(--sheen-shimmer-angle),transparent 35%,var(--sheen-shimmer-highlight) 50%,transparent 65%);
+  background-size:100vw 100vh;
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+  animation:sheen-shimmer var(--sheen-time-shimmer) linear infinite
+}
+[dir="rtl"] :is(.sheen-skeleton,.sheen-skeleton-line,.sheen-skeleton-block,.sheen-skeleton-circle),
+[dir="rtl"] .sheen-table[aria-busy="true"] td:not(.sheen-pin-end,:has(>input))::after{--sheen-shimmer-angle:260deg;animation-direction:reverse}
+@keyframes sheen-shimmer{from{background-position:-100vw 0}to{background-position:100vw 0}}
+.sheen-skeleton:has(>:is(.sheen-skeleton-line,.sheen-skeleton-block,.sheen-skeleton-circle)){background:none;border-radius:0;animation:none}
+
+/* a busy table: the head stays as it is, and each cell keeps its size and its lines. Its words hide, and one bar takes
+   their place: on the cell's start padding, centred on the row, as wide as --sheen-skeleton-share of the cell. The share
+   changes from column to column and from row to row, so the rows read as text to come. A cell with a checkbox keeps the
+   box, and a row's sticky end cell (its ••• menu) stays empty. --sheen-cell-padding-inline repeats the cells' start
+   padding of each table size, for the bar. A busy table over rows already on screen (a list that loads again) draws the
+   same bars in those rows' cells. */
+.sheen-table{--sheen-cell-padding-inline:10px}
+.sheen-table.sheen-small{--sheen-cell-padding-inline:14px}
+.sheen-table.sheen-small.sheen-tight{--sheen-cell-padding-inline:var(--sheen-size-table-tight-padding)}
+.sheen-table[aria-busy="true"] td{color:transparent}
+/* the bars sit on the row's middle, so a tick cell's box does too, in a wrapping table (top-aligned cells) as well */
+.sheen-table[aria-busy="true"] td,.sheen-table.sheen-small.sheen-wrap[aria-busy="true"] td{vertical-align:middle}
+.sheen-table[aria-busy="true"] td>:not(input){visibility:hidden}
+.sheen-table[aria-busy="true"] td:not(.sheen-pin-end,:has(>input)){position:relative}
+.sheen-table[aria-busy="true"] td:not(.sheen-pin-end,:has(>input))::after{content:"";position:absolute;inset-inline-start:var(--sheen-cell-padding-inline);inset-block:0;margin-block:auto;inline-size:var(--sheen-skeleton-share);max-inline-size:calc(100% - 2 * var(--sheen-cell-padding-inline));block-size:var(--sheen-size-skeleton-line);border-radius:calc(var(--sheen-size-skeleton-line) / 2)}
+.sheen-table[aria-busy="true"] td:nth-child(4n+1){--sheen-skeleton-share:72%}
+.sheen-table[aria-busy="true"] td:nth-child(4n+2){--sheen-skeleton-share:48%}
+.sheen-table[aria-busy="true"] td:nth-child(4n+3){--sheen-skeleton-share:64%}
+.sheen-table[aria-busy="true"] td:nth-child(4n){--sheen-skeleton-share:40%}
+.sheen-table[aria-busy="true"] tr:nth-child(even) td:nth-child(4n+1){--sheen-skeleton-share:56%}
+.sheen-table[aria-busy="true"] tr:nth-child(even) td:nth-child(4n+2){--sheen-skeleton-share:66%}
+.sheen-table[aria-busy="true"] tr:nth-child(even) td:nth-child(4n+3){--sheen-skeleton-share:44%}
+.sheen-table[aria-busy="true"] tr:nth-child(even) td:nth-child(4n){--sheen-skeleton-share:58%}
+
+@media (prefers-reduced-motion:reduce){
+  :is(.sheen-skeleton,.sheen-skeleton-line,.sheen-skeleton-block,.sheen-skeleton-circle),
+  .sheen-table[aria-busy="true"] td:not(.sheen-pin-end,:has(>input))::after{background-image:none;animation:none}
+}
+
+/* 27-flag.css */
+/* 27-flag.css (0.16.0): a country flag beside words, as a language picker shows one, and the parts a picker menu adds.
+
+   class="sheen-flag sheen-flag-<code>", the code an ISO 3166-1 alpha-2 code in lower case (gb, ae): --sheen-size-flag
+   wide, three quarters of that tall, corners --sheen-radius-flag, a hairline ring so a white stripe shows on a white
+   surface. The drawings are the SVG files in glyphs/flags; build.mjs writes each one into this stylesheet as an image
+   (the .sheen-flag-<code> rules at its end), since Windows draws no emoji flags. A flag never mirrors in a right-to-left
+   page, and it is decorative: the words beside it name the language or the country. */
+.sheen-flag{display:inline-block;flex:none;vertical-align:middle;inline-size:var(--sheen-size-flag);block-size:calc(var(--sheen-size-flag) * 3 / 4);border-radius:var(--sheen-radius-flag);background:center/cover no-repeat;box-shadow:inset 0 0 0 1px var(--sheen-separator)}
+/* a menu item that is one choice of several (checked, menuitemradio): the current one ends in a check in the accent text
+   colour; a shortcut of several keys ends the line as one group */
+.sheen-menu-item>.sheen-menu-check{flex:none;inline-size:16px;block-size:16px;color:var(--sheen-accent-text)}
+.sheen-menu-item>.sheen-keys{flex:none;margin-inline-start:auto}
+
+/* flags, from glyphs/flags (build.mjs) */
+.sheen-flag-ae{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 480'%3E%3Cpath fill='%2300732F' d='M0 0h640v160H0z'/%3E%3Cpath fill='%23FFFFFF' d='M0 160h640v160H0z'/%3E%3Cpath fill='%23000000' d='M0 320h640v160H0z'/%3E%3Cpath fill='%23FF0000' d='M0 0h160v480H0z'/%3E%3C/svg%3E")}
+.sheen-flag-gb{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 480'%3E%3Cpath fill='%23012169' d='M0 0h640v480H0z'/%3E%3Cpath stroke='%23FFFFFF' stroke-width='96' d='M0 0l640 480M640 0L0 480'/%3E%3Cpath stroke='%23C8102E' stroke-width='32' d='M310.4 252.8l-400-300M329.6 227.2l400 300M310.4 227.2l400-300M329.6 252.8l-400 300'/%3E%3Cpath stroke='%23FFFFFF' stroke-width='160' d='M320 0v480M0 240h640'/%3E%3Cpath stroke='%23C8102E' stroke-width='96' d='M320 0v480M0 240h640'/%3E%3C/svg%3E")}

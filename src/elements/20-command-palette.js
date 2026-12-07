@@ -8,7 +8,12 @@
 //   disabled; an item with hideUntilTyped shows only once something is typed).
 //   palette.open(text?) / palette.close() / palette.value.
 //   With submit-label, a first row runs what was typed as free text ("@q" is the text) and fires "sheen-submit"
-//   {text}; picking an item fires "sheen-select" {item, text}. With hotkey, ⌘K / Ctrl+K opens it anywhere.
+//   {text}; picking an item fires "sheen-select" {item, text}. With hotkey, ⌘K / Ctrl+K opens and closes it anywhere, a
+//   text field too: the palette listens before the page does (capture), finds the K by its place on the keyboard, so an
+//   Arabic or Russian layout works, and keeps the browser's own Ctrl+K search from opening (0.16.0). A page that makes its
+//   palette later, on the first press, catches that press itself with sheenElements.isCommandKey(event).
+//   An item's shortcut is one cap ("?") or a list of keys pressed together or one after the other, ["G", "H"], drawn as
+//   "G + H" (0.16.0).
 //   Put extra content (a plan preview, sample prompts) in palette.aside: it is shown under the list.
 class SheenCommandPalette extends HTMLElement {
   connectedCallback() {
@@ -31,12 +36,12 @@ class SheenCommandPalette extends HTMLElement {
     this.dialog.addEventListener('click', function (e) { if (e.target === self.dialog) self.close(); });
     this.dialog.addEventListener('close', function () { emit(self, 'sheen-close', {}); });
     this.onHotkey = function (e) {
-      if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); self.dialog.open ? self.close() : self.open(); }
+      if (isCommandKey(e)) { e.preventDefault(); self.dialog.open ? self.close() : self.open(); }
     };
-    if (this.hasAttribute('hotkey')) document.addEventListener('keydown', this.onHotkey);
+    if (this.hasAttribute('hotkey')) document.addEventListener('keydown', this.onHotkey, true);
     this.render();
   }
-  disconnectedCallback() { document.removeEventListener('keydown', this.onHotkey); }
+  disconnectedCallback() { document.removeEventListener('keydown', this.onHotkey, true); }
   // Frameworks set attributes after the element is on the page: follow them.
   static get observedAttributes() { return ['label', 'placeholder', 'empty']; }
   attributeChangedCallback(name, was, now) {
@@ -96,7 +101,7 @@ class SheenCommandPalette extends HTMLElement {
         h('span', { class: 'sheen-cmd-label' }, h('span', { text: r.label }),
           r.disabled && r.reason ? h('small', { class: 'sheen-tertiary', text: r.reason })
             : r.hint ? h('small', { class: 'sheen-secondary', text: r.hint }) : null),
-        r.shortcut ? h('kbd', { class: 'sheen-kbd', text: r.shortcut }) : null);
+        r.shortcut ? keyCaps(r.shortcut) : null);
       // The row under the pointer is in view already, so hovering it never scrolls the list.
       row.addEventListener('pointermove', function () { if (self.active !== i) { self.active = i; self.highlight(); } });
       row.addEventListener('click', function () { self.active = i; self.pick(); });

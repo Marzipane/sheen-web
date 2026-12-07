@@ -52,6 +52,6 @@
 /* a second line (0.14.0): the line .sheen-avatar-name draws under a name, for words with no avatar beside them, such as a
    table cell's place over its device */
 .sheen-subline{display:block;color:var(--sheen-text-secondary);font-size:var(--sheen-size-avatar-note-text)}
-.sheen-skeleton{background:linear-gradient(90deg,var(--sheen-track),var(--sheen-surface-muted),var(--sheen-track));background-size:200% 100%;border-radius:12px;animation:sheen-shimmer 1.4s linear infinite}
-@keyframes sheen-shimmer{to{background-position:-200% 0}}
+/* a loading placeholder's corners; 26-shimmer.css paints it (0.16.0) */
+.sheen-skeleton{border-radius:12px}
 [dir="rtl"] .sheen-flip-rtl svg{transform:scaleX(-1)}
