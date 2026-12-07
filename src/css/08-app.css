@@ -86,7 +86,10 @@
 .sheen-skeleton-line{block-size:var(--sheen-size-skeleton-line);border-radius:calc(var(--sheen-size-skeleton-line) / 2);margin-block:6px}
 .sheen-skeleton-line.sheen-short{inline-size:40%}
 .sheen-skeleton-block{block-size:var(--sheen-skeleton-h,120px);border-radius:16px}
-.sheen-skeleton-circle{inline-size:44px;block-size:44px;border-radius:50%}
+.sheen-skeleton-circle{inline-size:var(--sheen-size-avatar-m);block-size:var(--sheen-size-avatar-m);border-radius:50%;flex:none}
+/* an avatar to come, as big as the avatar: size M without a class, .sheen-small as size="s", .sheen-xsmall as size="xs" (0.16.0; 44px before) */
+.sheen-skeleton-circle.sheen-small{inline-size:var(--sheen-size-avatar-s);block-size:var(--sheen-size-avatar-s)}
+.sheen-skeleton-circle.sheen-xsmall{inline-size:var(--sheen-size-avatar-xs);block-size:var(--sheen-size-avatar-xs)}
 
 /* stat tiles, tables, badges, linear progress, toolbars, swatches */
 /* the stat tile, as the app mockups draw it (0.10.0): a surface card with no frame (a soft shadow in the light theme), a
@@ -106,7 +109,7 @@
 .sheen-table th{text-align:start;font-size:12.5px;font-weight:600;color:var(--sheen-text-secondary);padding:8px 10px;border-block-end:1px solid var(--sheen-separator)}
 .sheen-table td{padding:10px;border-block-end:1px solid var(--sheen-separator);vertical-align:middle}
 .sheen-table-wrap{overflow-x:auto;position:relative}
-.sheen-badge{display:inline-flex;align-items:center;gap:6px;block-size:26px;padding-inline:10px;border-radius:13px;font-size:12.5px;font-weight:700;white-space:nowrap;background:var(--sheen-tonal);color:var(--sheen-text-secondary)}
+.sheen-badge{display:inline-flex;align-items:center;gap:6px;block-size:var(--sheen-size-pill);padding-inline:10px;border-radius:calc(var(--sheen-size-pill) / 2);font-size:12.5px;font-weight:700;white-space:nowrap;background:var(--sheen-tonal);color:var(--sheen-text-secondary)}
 .sheen-badge::before{content:"";inline-size:7px;block-size:7px;border-radius:50%;background:currentColor}
 .sheen-badge.sheen-ok{color:color-mix(in srgb,var(--sheen-success) 80%,var(--sheen-text));background:color-mix(in srgb,var(--sheen-success) 14%,transparent)}
 .sheen-badge.sheen-warn{color:color-mix(in srgb,var(--sheen-warning) 80%,var(--sheen-text));background:color-mix(in srgb,var(--sheen-warning) 14%,transparent)}

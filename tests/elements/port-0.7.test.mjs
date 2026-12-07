@@ -55,13 +55,14 @@ test('small cells stay on one line up to 260px with an ellipsis; .sheen-wrap wra
   has('.sheen-table.sheen-small.sheen-wrap:is(th,td){white-space:normal}');
   has('.sheen-table.sheen-small.sheen-wrap td{max-inline-size:none;vertical-align:top;overflow-wrap:break-word}');
   // 0.8.0: a switch in a small table keeps its own size
-  has('.sheen-table.sheen-small input[type="checkbox"]:where(:not([role="switch"],.sheen-switch input)){inline-size:16px;block-size:16px;accent-color:var(--sheen-accent)}');
+  has('.sheen-table.sheen-small input[type="checkbox"]:where(:not([role="switch"],.sheen-switch input)){inline-size:var(--sheen-size-check);block-size:var(--sheen-size-check);accent-color:var(--sheen-accent)}');
 });
 
-// 0.16.0: the cells keep their lines and each draws a shimmer bar where its words were (kit-0.16.test.mjs)
-test('mk-loading: a busy table\'s cells hide their words; their checkboxes stay', () => {
-  has('.sheen-table[aria-busy="true"] td>:not(input){visibility:hidden}');
-  has('.sheen-table[aria-busy="true"] td:not(.sheen-pin-end,:has(>input)){position:relative}');
+// 0.16.0: the cells keep their lines and each draws a shimmer shape where its content was (kit-0.16.test.mjs); a box
+// hides behind a square where it stood, so no box in a loading row stays live
+test('mk-loading: a busy table\'s cells hide their words and their checkboxes', () => {
+  has('.sheen-table[aria-busy="true"] td>*{visibility:hidden}');
+  has('.sheen-table[aria-busy="true"] td:not(.sheen-pin-end,[data-skeleton="none"]){position:relative}');
 });
 
 test('the Filters panel title tracks -.022em; the dim is black at 18%', () => {

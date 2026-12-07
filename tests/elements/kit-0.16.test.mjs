@@ -18,8 +18,19 @@ const decls = (selector) => {
   return css.slice(from, css.indexOf('}', from));
 };
 
-const BARS = ':is(.sheen-skeleton,.sheen-skeleton-line,.sheen-skeleton-block,.sheen-skeleton-circle)';
-const CELL_BAR = '.sheen-table[aria-busy="true"] td:not(.sheen-pin-end,:has(>input))::after';
+const SHAPES = ':is(.sheen-skeleton,.sheen-skeleton-line,.sheen-skeleton-block,.sheen-skeleton-circle,.sheen-skeleton-pill,.sheen-skeleton-check,.sheen-skeleton-number,.sheen-skeleton-image)';
+const BUSY = '.sheen-table[aria-busy="true"] td';
+const CELL_SHAPE = BUSY + ':not(.sheen-pin-end,[data-skeleton="none"])::after';
+// a busy cell's kind: its column option (data-skeleton), else what the cell holds
+const KIND = {
+  badge: ':is([data-skeleton="badge"],:not([data-skeleton]):has(.sheen-pill,.sheen-badge))',
+  number: ':is([data-skeleton="number"],:not([data-skeleton]).sheen-num)',
+  check: ':is([data-skeleton="check"],:not([data-skeleton]):has(input[type="checkbox"]))',
+  image: ':is([data-skeleton="image"],:not([data-skeleton]):has(img))',
+  avatar: ':is([data-skeleton="avatar"],:not([data-skeleton]):has(.sheen-avatar))',
+};
+const FACE = BUSY + KIND.avatar + '::before';
+const PAINTED = SHAPES + ',' + CELL_SHAPE + ',' + FACE;
 
 test('tokens: the shimmer colours in both themes, one sweep, the bar height, the flag size and corners', () => {
   assert.equal(tokens.color.light.shimmer, '#E6E6E2');
@@ -42,8 +53,19 @@ test('tokens: the shimmer colours in both themes, one sweep, the bar height, the
   for (const t of ['light', 'dark']) assert.ok(lum(tokens.color[t].shimmerHighlight) > lum(tokens.color[t].shimmer), t);
 });
 
-test('the shimmer: bars in the shimmer colour, one band fixed to the window that sweeps from the start edge, every sweep token', () => {
-  const paint = decls(BARS + ',' + CELL_BAR);
+test('tokens: a pill\'s height, a checkbox\'s size and corners, and how wide a loading pill and number are', () => {
+  assert.equal(tokens.size.pill, 26);
+  assert.equal(tokens.size.check, 16);
+  assert.equal(tokens.radius.check, 4);
+  assert.equal(tokens.size.skeletonPill, 64);
+  assert.equal(tokens.size.skeletonNumber, 40);
+  const root = css.match(/:root\{[^}]*\}/)[0];
+  for (const v of ['--sheen-size-pill:26px', '--sheen-size-check:16px', '--sheen-radius-check:4px',
+    '--sheen-size-skeleton-pill:64px', '--sheen-size-skeleton-number:40px']) assert.ok(root.includes(v), v);
+});
+
+test('the shimmer: shapes in the shimmer colour, one band fixed to the window that sweeps from the start edge, every sweep token', () => {
+  const paint = decls(PAINTED);
   for (const d of ['--sheen-shimmer-angle:100deg', 'background-color:var(--sheen-shimmer)',
     'background-image:linear-gradient(var(--sheen-shimmer-angle),transparent 35%,var(--sheen-shimmer-highlight) 50%,transparent 65%)',
     'background-size:100vw 100vh', 'background-repeat:no-repeat', 'background-attachment:fixed',
@@ -51,39 +73,68 @@ test('the shimmer: bars in the shimmer colour, one band fixed to the window that
   has('@keyframes sheen-shimmer{from{background-position:-100vw 0}to{background-position:100vw 0}}');
   // Arabic: the band leans the other way and sweeps from the right
   // (the normalizer drops the space before ":is("; the stylesheet keeps the descendant combinator)
-  has('[dir="rtl"]' + BARS + ',[dir="rtl"] ' + CELL_BAR + '{--sheen-shimmer-angle:260deg;animation-direction:reverse}');
-  // less motion: no band, no sweep; the bars stay in the shimmer colour
-  has('@media (prefers-reduced-motion:reduce){' + BARS + ',' + CELL_BAR + '{background-image:none;animation:none}}');
+  has('[dir="rtl"]' + SHAPES + ',[dir="rtl"] ' + CELL_SHAPE + ',[dir="rtl"] ' + FACE + '{--sheen-shimmer-angle:260deg;animation-direction:reverse}');
+  // less motion: no band, no sweep; the shapes stay in the shimmer colour
+  has('@media (prefers-reduced-motion:reduce){' + PAINTED + '{background-image:none;animation:none}}');
   // the old shimmer (a 1.4s gradient between the track and the muted surface) is gone
   assert.ok(!css.includes('animation:sheen-shimmer 1.4s'));
   assert.ok(!css.includes('background-position:-200% 0'));
 });
 
-test('a .sheen-skeleton that holds lines, blocks or circles is their frame and paints nothing', () => {
-  has('.sheen-skeleton:has(>:is(.sheen-skeleton-line,.sheen-skeleton-block,.sheen-skeleton-circle)){background:none;border-radius:0;animation:none}');
+test('a .sheen-skeleton that holds shapes, at any depth, is their frame and paints nothing', () => {
+  has('.sheen-skeleton:has(:is(.sheen-skeleton-line,.sheen-skeleton-block,.sheen-skeleton-circle,.sheen-skeleton-pill,.sheen-skeleton-check,.sheen-skeleton-number,.sheen-skeleton-image)){background:none;border-radius:0;animation:none}');
   // the frame rule comes after the paint, and outranks it: two classes against one
-  assert.ok(css.indexOf('.sheen-skeleton:has(') > css.indexOf(BARS + ',' + CELL_BAR + '{'));
+  assert.ok(css.indexOf('.sheen-skeleton:has(') > css.indexOf(PAINTED + '{'));
   // the corners stay where they were: 12px for a block, round ends for a line from the bar height
   has('.sheen-skeleton{border-radius:12px}');
   has('.sheen-skeleton-line{block-size:var(--sheen-size-skeleton-line);border-radius:calc(var(--sheen-size-skeleton-line) / 2);margin-block:6px}');
+  const w = page('<div class="sheen-skeleton"><div class="row"><span class="sheen-skeleton-pill"></span></div></div><div class="sheen-skeleton"></div>');
+  const [frame, block] = w.document.querySelectorAll('.sheen-skeleton');
+  const framing = ':is(.sheen-skeleton-line,.sheen-skeleton-block,.sheen-skeleton-circle,.sheen-skeleton-pill,.sheen-skeleton-check,.sheen-skeleton-number,.sheen-skeleton-image)';
+  assert.ok(frame.matches('.sheen-skeleton:has(' + framing + ')'), 'a pill two levels down');
+  assert.ok(!block.matches('.sheen-skeleton:has(' + framing + ')'), 'an empty skeleton stays a block');
 });
 
-test('a busy table: the head stays, each cell hides its words and draws one bar of a varied width; ticks and the end menu cell stay as they are', () => {
-  has('.sheen-table[aria-busy="true"] td{color:transparent}');
-  has('.sheen-table[aria-busy="true"] td>:not(input){visibility:hidden}');
-  has('.sheen-table[aria-busy="true"] td:not(.sheen-pin-end,:has(>input)){position:relative}');
-  // a tick's box on the bars' line: the wrapping table's top alignment (three classes) gives way to a four-class rule
+test('each shape takes its size from the part it stands for', () => {
+  // a pill or a badge: the pill height, and the small pill's in a small frame or table
+  has('.sheen-skeleton-pill{display:inline-block;flex:none;vertical-align:middle;inline-size:var(--sheen-size-skeleton-pill);block-size:var(--sheen-size-pill);border-radius:calc(var(--sheen-size-pill) / 2)}');
+  has(':is(.sheen-skeleton-pill.sheen-small,.sheen-small .sheen-skeleton-pill){block-size:var(--sheen-size-pill-small);border-radius:calc(var(--sheen-size-pill-small) / 2)}');
+  assert.match(css, /\.sheen-pill\{display:inline-flex;align-items:center;height:var\(--sheen-size-pill\);padding-inline:10px;border-radius:calc\(var\(--sheen-size-pill\) \/ 2\);/);
+  assert.match(css, /\.sheen-badge\{[^}]*block-size:var\(--sheen-size-pill\);[^}]*border-radius:calc\(var\(--sheen-size-pill\) \/ 2\);/);
+  // a checkbox: the small table's box
+  has('.sheen-skeleton-check{display:inline-block;flex:none;vertical-align:middle;inline-size:var(--sheen-size-check);block-size:var(--sheen-size-check);border-radius:var(--sheen-radius-check)}');
+  assert.match(css, /\.sheen-table\.sheen-small input\[type="checkbox"\]:where\(:not\(\[role="switch"\],\.sheen-switch input\)\)\{inline-size:var\(--sheen-size-check\);block-size:var\(--sheen-size-check\);/);
+  // a number: a short line at the end of its row
+  has('.sheen-skeleton-number{inline-size:var(--sheen-size-skeleton-number);block-size:var(--sheen-size-skeleton-line);border-radius:calc(var(--sheen-size-skeleton-line) / 2);margin-block:6px;margin-inline-start:auto}');
+  // a photo: the slot's width at the page's aspect, 4 / 3 unless it gives one
+  has('.sheen-skeleton-image{inline-size:100%;aspect-ratio:var(--sheen-skeleton-aspect,4 / 3);border-radius:var(--sheen-radius-photo)}');
+  // an avatar: the avatar's sizes, M without a class
+  has('.sheen-skeleton-circle{inline-size:var(--sheen-size-avatar-m);block-size:var(--sheen-size-avatar-m);border-radius:50%;flex:none}');
+  has('.sheen-skeleton-circle.sheen-small{inline-size:var(--sheen-size-avatar-s);block-size:var(--sheen-size-avatar-s)}');
+  has('.sheen-skeleton-circle.sheen-xsmall{inline-size:var(--sheen-size-avatar-xs);block-size:var(--sheen-size-avatar-xs)}');
+  assert.ok(!css.includes('.sheen-skeleton-circle{inline-size:44px'));
+});
+
+test('a busy table: the head stays, each cell hides what it holds, boxes too, and draws one shape on the row\'s middle', () => {
+  has(BUSY + '{color:transparent;--sheen-skeleton-indent:0px;--sheen-skeleton-start:calc(var(--sheen-cell-padding-inline) + var(--sheen-skeleton-indent));--sheen-skeleton-end:auto;--sheen-skeleton-width:var(--sheen-skeleton-share);--sheen-skeleton-height:var(--sheen-size-skeleton-line);--sheen-skeleton-radius:calc(var(--sheen-size-skeleton-line) / 2)}');
+  // no live box in a loading row: every child hides, a checkbox too
+  has(BUSY + '>*{visibility:hidden}');
+  assert.ok(!css.includes(BUSY + '>:not(input)'));
+  has(BUSY + ':not(.sheen-pin-end,[data-skeleton="none"]){position:relative}');
+  // the shapes on the row's middle: the wrapping table's top alignment (three classes) gives way to a four-class rule
   has('.sheen-table.sheen-small.sheen-wrap td{max-inline-size:none;vertical-align:top;');
-  has('.sheen-table[aria-busy="true"] td,.sheen-table.sheen-small.sheen-wrap[aria-busy="true"] td{vertical-align:middle}');
-  const bar = decls(CELL_BAR);
-  for (const d of ['content:""', 'position:absolute', 'inset-inline-start:var(--sheen-cell-padding-inline)', 'inset-block:0',
-    'margin-block:auto', 'inline-size:var(--sheen-skeleton-share)', 'max-inline-size:calc(100% - 2 * var(--sheen-cell-padding-inline))',
-    'block-size:var(--sheen-size-skeleton-line)', 'border-radius:calc(var(--sheen-size-skeleton-line) / 2)']) assert.ok(bar.includes(d), d);
-  // no transform on the bar: a transformed box loses its fixed background, and with it the shared band
-  assert.ok(!/transform|translate/.test(bar));
-  // no rule paints a cell of the head any more
+  has(BUSY + ',.sheen-table.sheen-small.sheen-wrap[aria-busy="true"] td{vertical-align:middle}');
+  const shape = decls(CELL_SHAPE);
+  for (const d of ['content:""', 'position:absolute', 'inset-inline-start:var(--sheen-skeleton-start)', 'inset-inline-end:var(--sheen-skeleton-end)',
+    'inset-block:0', 'margin-block:auto', 'inline-size:var(--sheen-skeleton-width)',
+    'max-inline-size:calc(100% - 2 * var(--sheen-cell-padding-inline) - var(--sheen-skeleton-indent))',
+    'block-size:var(--sheen-skeleton-height)', 'border-radius:var(--sheen-skeleton-radius)']) assert.ok(shape.includes(d), d);
+  // no transform on a shape: a transformed box loses its fixed background, and with it the shared band
+  assert.ok(!/transform|translate/.test(shape));
+  assert.ok(!/transform|translate/.test(decls(FACE)));
+  // no rule paints a cell of the head
   assert.ok(!/\.sheen-table\[aria-busy="true"\][^{}]*\bth\b[^{}]*\{/.test(css));
-  // four widths a row, other four on even rows: no two neighbours share one
+  // a text line's width: four shares a row, other four on even rows, no two neighbours alike
   const shares = [...css.matchAll(/\.sheen-table\[aria-busy="true"\] (tr:nth-child\(even\) )?td:nth-child\(([^)]*)\)\{--sheen-skeleton-share:(\d+)%\}/g)]
     .map(([, even, nth, pct]) => ({ even: !!even, nth, pct: Number(pct) }));
   assert.equal(shares.length, 8);
@@ -96,25 +147,64 @@ test('a busy table: the head stays, each cell hides its words and draws one bar 
     const [odd, even] = [false, true].map((e) => shares.find((s) => s.even === e && s.nth === nth).pct);
     assert.notEqual(odd, even, 'a column changes its width from row to row: ' + nth);
   }
+  // a pill's and a number's width: three steps over three rows, by a third at most
+  has('.sheen-table[aria-busy="true"] tr{--sheen-skeleton-vary:1}');
+  has('.sheen-table[aria-busy="true"] tr:nth-child(3n+2){--sheen-skeleton-vary:.75}');
+  has('.sheen-table[aria-busy="true"] tr:nth-child(3n){--sheen-skeleton-vary:1.25}');
 });
 
-test('the bar starts where the words start: --sheen-cell-padding-inline repeats each table size\'s cell padding', () => {
+test('a busy table: a shape per column kind, each the size of what the cell will hold', () => {
+  has(BUSY + KIND.badge + '{--sheen-skeleton-width:calc(var(--sheen-size-skeleton-pill) * var(--sheen-skeleton-vary));--sheen-skeleton-height:var(--sheen-table-pill);--sheen-skeleton-radius:calc(var(--sheen-table-pill) / 2)}');
+  has(BUSY + KIND.number + '{--sheen-skeleton-width:calc(var(--sheen-size-skeleton-number) * var(--sheen-skeleton-vary))}');
+  // a number column and a .sheen-end column keep the shape at the end
+  has(BUSY + ':is(.sheen-end,[data-skeleton="number"]){--sheen-skeleton-start:auto;--sheen-skeleton-end:var(--sheen-cell-padding-inline)}');
+  // a checkbox's square where the box stands: the cell's padding plus the browser's own margin
+  has(BUSY + KIND.check + '{--sheen-skeleton-indent:var(--sheen-space-xs);--sheen-skeleton-width:var(--sheen-size-check);--sheen-skeleton-height:var(--sheen-size-check);--sheen-skeleton-radius:var(--sheen-radius-check)}');
+  has(BUSY + KIND.image + '{--sheen-skeleton-width:calc(var(--sheen-table-avatar) * (var(--sheen-skeleton-aspect,4 / 3)));--sheen-skeleton-height:var(--sheen-table-avatar);--sheen-skeleton-radius:var(--sheen-radius-avatar-s)}');
+  // an avatar: a circle on the start padding, the name's line after it and the gap of an avatar and its name
+  has(BUSY + KIND.avatar + '{--sheen-skeleton-indent:calc(var(--sheen-table-avatar) + var(--sheen-space-s))}');
+  has('.sheen-avatar-name{display:inline-flex;align-items:center;gap:var(--sheen-space-s)}');
+  const face = decls(FACE);
+  for (const d of ['content:""', 'position:absolute', 'inset-inline-start:var(--sheen-cell-padding-inline)', 'inset-block:0', 'margin-block:auto',
+    'inline-size:var(--sheen-table-avatar)', 'block-size:var(--sheen-table-avatar)', 'border-radius:50%']) assert.ok(face.includes(d), d);
+  // the table's own pill and avatar sizes: the small pill in a small table
+  has('.sheen-table{--sheen-cell-padding-inline:10px;--sheen-table-pill:var(--sheen-size-pill);--sheen-table-avatar:var(--sheen-size-avatar-s)}');
+  has('.sheen-table.sheen-small{--sheen-cell-padding-inline:14px;--sheen-table-pill:var(--sheen-size-pill-small)}');
+  has(':is(.sheen-pill.sheen-small,.sheen-table.sheen-small .sheen-pill){block-size:var(--sheen-size-pill-small);');
+  // the kinds come after the plain cell, and each outranks it
+  for (const k of Object.values(KIND)) assert.ok(css.indexOf('}' + BUSY + k + '{') > css.indexOf('}' + BUSY + '{color:transparent'), k);
+});
+
+test('the shape starts where the words start: --sheen-cell-padding-inline repeats each table size\'s cell padding', () => {
   // the start padding of the plain, small and tight cells, as their own rules give it
   assert.match(css, /\.sheen-table td\{padding:10px;/);
   assert.match(css, /\.sheen-table\.sheen-small td\{padding:10px 14px;/);
   has('.sheen-table.sheen-small.sheen-tight:is(th,td):where(:not(.sheen-pin-end,:has(>.sheen-sort-button))){padding-inline:var(--sheen-size-table-tight-padding)}');
-  has('.sheen-table{--sheen-cell-padding-inline:10px}');
-  has('.sheen-table.sheen-small{--sheen-cell-padding-inline:14px}');
   has('.sheen-table.sheen-small.sheen-tight{--sheen-cell-padding-inline:var(--sheen-size-table-tight-padding)}');
 });
 
-test('a busy table in a page: the head keeps its words, a tick cell keeps its box and draws no bar', () => {
-  const w = page(`<table class="sheen-table sheen-small" aria-busy="true"><thead><tr><th><input type="checkbox"></th><th>Name</th>
-    <th>Status</th><th class="sheen-pin-end"></th></tr></thead><tbody><tr><td><input type="checkbox"></td><td>&nbsp;<br>&nbsp;</td>
-    <td>&nbsp;<br>&nbsp;</td><td class="sheen-pin-end"></td></tr></tbody></table>`);
-  const cells = [...w.document.querySelectorAll('tbody td')];
-  const barred = cells.map((c) => c.matches('.sheen-table[aria-busy="true"] td:not(.sheen-pin-end)') && !c.querySelector(':scope > input'));
-  assert.deepEqual(barred, [false, true, true, false]);
+test('a busy table in a page: each cell takes its kind from its column option, else from what it holds', () => {
+  const w = page(`<table class="sheen-table sheen-small" aria-busy="true"><thead><tr><th><input type="checkbox" disabled></th>
+    <th>Name</th><th>Status</th><th>Photo</th><th class="sheen-num sheen-end">Jobs</th><th>Note</th><th class="sheen-pin-end"></th></tr></thead>
+    <tbody><tr><td data-skeleton="check">&nbsp;</td><td data-skeleton="avatar">&nbsp;</td><td data-skeleton="badge">&nbsp;</td>
+    <td data-skeleton="image">&nbsp;</td><td data-skeleton="number">&nbsp;</td><td data-skeleton="none">&nbsp;</td><td class="sheen-pin-end"></td></tr>
+    <tr><td><span><input type="checkbox"></span></td><td><span class="sheen-avatar-name"><span class="sheen-avatar"></span><b>A</b></span></td>
+    <td><span class="sheen-pill">On</span></td><td><img alt=""></td><td class="sheen-num sheen-end">12</td><td>Words</td><td class="sheen-pin-end">…</td></tr>
+    <tr><td data-skeleton="text"><input type="checkbox"></td><td class="sheen-num">3</td><td class="sheen-end">Late</td><td></td><td></td><td></td><td></td></tr></tbody></table>`);
+  const kindOf = (td) => Object.keys(KIND).filter((k) => td.matches(BUSY + KIND[k]));
+  const shaped = (td) => td.matches(CELL_SHAPE.replace('::after', ''));
+  const atEnd = (td) => td.matches(BUSY + ':is(.sheen-end,[data-skeleton="number"])');
+  const [given, held, other] = [...w.document.querySelectorAll('tbody tr')].map((tr) => [...tr.children]);
+  // the column option
+  assert.deepEqual(given.map(kindOf), [['check'], ['avatar'], ['badge'], ['image'], ['number'], [], []]);
+  assert.deepEqual(given.map(shaped), [true, true, true, true, true, false, false], 'none and the row menu draw nothing');
+  assert.deepEqual(given.map(atEnd), [false, false, false, false, true, false, false]);
+  // what the cell holds, with no option
+  assert.deepEqual(held.map(kindOf), [['check'], ['avatar'], ['badge'], ['image'], ['number'], [], []]);
+  assert.deepEqual(held.map(atEnd), [false, false, false, false, true, false, false]);
+  // the option wins over the content; .sheen-num digits stay at the start without .sheen-end; .sheen-end text goes to the end
+  assert.deepEqual(other.slice(0, 3).map(kindOf), [[], ['number'], []]);
+  assert.deepEqual(other.slice(0, 3).map(atEnd), [false, false, true]);
 });
 
 test('key caps joined by a plus: .sheen-keys.sheen-plus, the plus outside the caps in the tertiary colour', () => {

@@ -12,20 +12,37 @@ working; a busy table and a skeleton look different (below).
   #212734 and #343B4B), `--sheen-time-shimmer` (1500ms, one period of Flutter's shimmer package) and
   `--sheen-size-skeleton-line` (14px). The colours are web-only: Flutter sheen's track and muted surface sit too close
   for the band to show on a card.
-- `.sheen-skeleton`, `.sheen-skeleton-line`, `.sheen-skeleton-block` and `.sheen-skeleton-circle` paint rounded bars
-  in `--sheen-shimmer`. One light band sweeps across all of them from the start edge to the end edge, right to left in
-  Arabic. The band hangs on the window (`background-attachment: fixed`), so the bars of a card or a table light up
-  together, as the shimmer package does. Up to 0.15.0 each bar ran its own faint gradient, and the page read as still
-  grey blocks.
-- A `.sheen-skeleton` that holds lines, blocks or circles paints nothing now: it frames them. Up to 0.15.0 it drew one
+- Shapes take the size of the part they stand for, each from that part's token. `.sheen-skeleton-pill` is a pill or a
+  badge: `--sheen-size-pill` (26px) tall, `--sheen-size-pill-small` in a `.sheen-small` frame, `--sheen-size-skeleton-pill`
+  (64px) wide. `.sheen-skeleton-check` is a checkbox's square, `--sheen-size-check` (16px) with `--sheen-radius-check`
+  (4px) corners. `.sheen-skeleton-number` is a line `--sheen-size-skeleton-number` (40px) wide that keeps to the end of
+  its row. `.sheen-skeleton-image` fills its slot's width at `--sheen-skeleton-aspect` (width / height, 4 / 3 unless the
+  page gives its photos' own) with `--sheen-radius-photo` corners. `.sheen-skeleton-circle` is an avatar: 40px
+  (`--sheen-size-avatar-m`), `.sheen-small` 30px and `.sheen-xsmall` 18px, as `<sheen-avatar>` sizes M, `s` and `xs`;
+  up to 0.15.0 it was 44px.
+- `.sheen-pill` and `.sheen-badge` read their height from the new `--sheen-size-pill`, and a small table's checkbox
+  reads `--sheen-size-check`, so a shape and its part keep one size. Both stay 26px and 16px.
+- Every shape paints in `--sheen-shimmer` and nothing around it: a white card or table stays white, with its lines.
+  One light band sweeps across all of them from the start edge to the end edge, right to left in Arabic. The band
+  hangs on the window (`background-attachment: fixed`), so the shapes of a card or a table light up together, as the
+  shimmer package does. Up to 0.15.0 each bar ran its own faint gradient, and the page read as still grey blocks.
+- A `.sheen-skeleton` that holds shapes, at any depth, paints nothing now: it frames them. Up to 0.15.0 it drew one
   grey block and hid the lines inside it.
-- A busy table (`aria-busy="true"`) keeps its head, its cells' sizes and their lines. Each cell hides its words and
-  draws one bar where they start, centred on the row; the width changes from column to column and from row to row. A
-  cell with a checkbox keeps the box, and a row's sticky end cell (`.sheen-pin-end`) stays empty. Up to 0.15.0 every
-  cell, the head's too, turned into one solid block that breathed; the `sheen-busy` keyframes are gone.
+- A busy table (`aria-busy="true"`) keeps its head, its cells' sizes and their lines. Each cell hides what it holds and
+  draws one shape, centred on the row, the shape of what the cell will hold. The kind is a column option on each cell,
+  `data-skeleton`: `text` (a line on the start padding whose width changes from column to column and from row to row),
+  `badge` (a pill as tall as the table's pills), `number` (a short line on the end padding), `avatar` (a circle as big
+  as `<sheen-avatar size="s">`, the name's line after it), `image` (a tile as tall as that avatar, at
+  `--sheen-skeleton-aspect`), `check` (a checkbox's square where the box stands) or `none`. A pill's and a number's
+  width changes from row to row too. Without the option, over rows already on screen, a cell takes its kind from what it
+  holds: a checkbox, a pill or a badge, an avatar, an image, `.sheen-num` digits, else text. A `.sheen-end` cell keeps
+  its shape at the end, and a row's sticky end cell (`.sheen-pin-end`) stays empty. Up to 0.15.0 every cell, the
+  head's too, turned into one solid block that breathed; the `sheen-busy` keyframes are gone.
+- No box in a busy row stays live: a row's checkbox hides behind its square. The head's box stays; give it `disabled`
+  until the rows come.
 - `--sheen-cell-padding-inline` repeats each table size's start padding (10px, 14px in `sheen-small`, the tight
-  token in `sheen-tight`), so a bar starts where the words do.
-- With less motion (`prefers-reduced-motion`) the band and the sweep stop; the bars stay.
+  token in `sheen-tight`), so a shape starts where the content does.
+- With less motion (`prefers-reduced-motion`) the band and the sweep stop; the shapes stay.
 
 ### Keys
 
@@ -64,13 +81,16 @@ working; a busy table and a skeleton look different (below).
 ### Tests
 
 - `tests/elements/kit-0.16.test.mjs`: the tokens in both themes, the shimmer and its frame rule, Arabic and less
-  motion, the busy table's bars and their widths, the padding the bars start on, the plus between caps, list shortcuts
+  motion, each shape's size from its part's token, the busy table's shapes per column kind, from the option and from
+  what a cell holds, their widths, the padding they start on, the plus between caps, list shortcuts
   in the palette and the menu, Ctrl K and ⌘K from a field, past a handler that stops the key, on Arabic and Russian
   layouts and with no key place, `isCommandKey`, both flags, the flag button, checked items and the moon. The version
   check moved there from `toaster-0.15.test.mjs`.
-- The 0.7 tests that pinned the busy table's solid cells and `.sheen-keys` now check the 0.16.0 rules.
-- `tests/size/shimmer.html` draws skeletons, a busy table, key caps and a header with the theme and flag buttons, in
-  English and Arabic, light and dark, for a look in a browser.
+- The 0.7 and 0.8 tests that pinned the busy table's solid cells, its live boxes, the 16px checkbox and `.sheen-keys`
+  now check the 0.16.0 rules.
+- `tests/size/shimmer.html` draws a card with a photo, a person's card, a table loading for the first time with a shape
+  per column, three rows on screen loading again (`?loaded=1` shows them as they are), key caps and a header with the
+  theme and flag buttons, in English and Arabic, light and dark, for a look in a browser.
 
 ## 0.15.0
 

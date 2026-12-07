@@ -1,9 +1,12 @@
 <!doctype html>
 <!-- 0.16.0 loading, key caps and the picker parts. An app bar with a search that names Ctrl + K, a help button, a theme
      button (a sun in light, a moon in dark) and a language button with a flag whose menu lists two languages with their
-     flags, the current one checked. Under it a card of skeleton lines in a frame, a busy table of eight rows (a tick
-     column and a row menu cell among them) and a list of key caps joined by a plus. ?dir=rtl&theme=dark for Arabic dark,
-     with Arabic words; ?menu=1 opens the language menu. -->
+     flags, the current one checked. Beside it, on the start side: a card with a photo, a title, a pill and two lines to
+     come; a person's card (avatar, two lines, a number); key caps joined by a plus. On the end side: a table that loads
+     for the first time, six rows with a shape per column (tick, avatar and name, text, badge, photo, number, text, the
+     row menu), and three rows already on screen that load again, each cell taking its shape from what it holds.
+     ?dir=rtl&theme=dark for Arabic dark, with Arabic words; ?menu=1 opens the language menu; ?loaded=1 draws the second
+     table's rows as they are, so the shapes can be held against the content. -->
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
@@ -15,10 +18,12 @@
   html, body { margin: 0; }
   body { background: var(--sheen-background); color: var(--sheen-text); }
   header { block-size: var(--sheen-size-app-bar); display: flex; align-items: center; gap: var(--sheen-space-s); padding-inline: var(--sheen-space-xxl); background: var(--sheen-surface); border-block-end: 1px solid var(--sheen-separator); }
-  main { padding: var(--sheen-space-xxl); display: grid; gap: var(--sheen-space-l); }
+  main { padding: var(--sheen-space-xxl); display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: var(--sheen-space-l); align-items: start; }
+  .side, .tables { display: grid; gap: var(--sheen-space-l); }
   .card { background: var(--sheen-surface); border-radius: var(--sheen-radius-card); padding: var(--sheen-space-l); }
   .row { display: flex; align-items: center; gap: var(--sheen-space-m); }
-  .row > div { flex: 1; }
+  .row > .grow { flex: 1; }
+  .photo { --sheen-skeleton-aspect: 16 / 9; }
 </style>
 </head>
 <body class="sheen">
@@ -34,30 +39,57 @@
   <sheen-menu-button class="sheen-compact" align="end" flag="gb" label="Language: English" data-label-ar="اللغة: العربية" data-size="language"></sheen-menu-button>
 </header>
 <main>
-  <div class="card" aria-busy="true" aria-label="Loading" data-size="card">
-    <div class="row">
-      <span class="sheen-skeleton sheen-skeleton-circle"></span>
+  <div class="side">
+    <div class="card photo" aria-busy="true" aria-label="Loading" data-size="photo-card">
       <div class="sheen-skeleton">
+        <div class="sheen-skeleton-image" data-size="image"></div>
+        <div class="row">
+          <div class="grow"><div class="sheen-skeleton-line"></div></div>
+          <span class="sheen-skeleton-pill sheen-small" data-size="pill"></span>
+        </div>
         <div class="sheen-skeleton-line"></div>
         <div class="sheen-skeleton-line sheen-short"></div>
       </div>
     </div>
+    <div class="card" aria-busy="true" aria-label="Loading" data-size="card">
+      <div class="sheen-skeleton row">
+        <span class="sheen-skeleton-circle" data-size="circle"></span>
+        <div class="grow">
+          <div class="sheen-skeleton-line"></div>
+          <div class="sheen-skeleton-line sheen-short"></div>
+        </div>
+        <span class="sheen-skeleton-check" data-size="check"></span>
+        <div class="sheen-skeleton-number" data-size="number"></div>
+      </div>
+    </div>
+    <div class="card" data-size="keys">
+      <ul class="sheen-shortcuts sheen-small" style="display:block">
+        <li><span class="sheen-keys sheen-plus"><kbd class="sheen-kbd">G</kbd><kbd class="sheen-kbd">B</kbd></span> <span data-ar="الحجوزات">Bookings</span></li>
+        <li><span class="sheen-keys"><kbd class="sheen-kbd">↑</kbd><kbd class="sheen-kbd">↓</kbd></span> <span data-ar="التنقل">Move</span></li>
+      </ul>
+    </div>
   </div>
-  <div class="sheen-table-wrap sheen-table-card" data-size="table">
-    <table class="sheen-table sheen-small sheen-wrap" aria-busy="true" aria-label="Loading">
-      <thead><tr>
-        <th><input type="checkbox" aria-label="All"></th>
-        <th data-ar="الاسم">Name</th><th data-ar="الحالة">Status</th><th data-ar="المنطقة">Zone</th>
-        <th data-ar="الطاقم">Crew</th><th data-ar="آخر تحديث">Updated</th><th class="sheen-pin-end"></th>
-      </tr></thead>
-      <tbody id="rows"></tbody>
-    </table>
-  </div>
-  <div class="card" data-size="keys">
-    <ul class="sheen-shortcuts sheen-small" style="display:block">
-      <li><span class="sheen-keys sheen-plus"><kbd class="sheen-kbd">G</kbd><kbd class="sheen-kbd">B</kbd></span> <span data-ar="الحجوزات">Bookings</span></li>
-      <li><span class="sheen-keys"><kbd class="sheen-kbd">↑</kbd><kbd class="sheen-kbd">↓</kbd></span> <span data-ar="التنقل">Move</span></li>
-    </ul>
+  <div class="tables">
+    <div class="sheen-table-wrap sheen-table-card" data-size="table">
+      <table class="sheen-table sheen-small sheen-wrap" aria-busy="true" aria-label="Loading">
+        <thead><tr>
+          <th><input type="checkbox" aria-label="All" disabled></th>
+          <th data-ar="الاسم">Name</th><th data-ar="المنطقة">Zone</th><th data-ar="الحالة">Status</th><th data-ar="الصورة">Photo</th>
+          <th class="sheen-num sheen-end" data-ar="المهام">Jobs</th><th data-ar="آخر تحديث">Updated</th><th class="sheen-pin-end"></th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="sheen-table-wrap sheen-table-card" data-size="again">
+      <table class="sheen-table sheen-small sheen-wrap" id="again" aria-busy="true" aria-label="Loading">
+        <thead><tr>
+          <th><input type="checkbox" aria-label="All" disabled></th>
+          <th data-ar="الاسم">Name</th><th data-ar="المنطقة">Zone</th><th data-ar="الحالة">Status</th><th data-ar="الصورة">Photo</th>
+          <th class="sheen-num sheen-end" data-ar="المهام">Jobs</th><th data-ar="آخر تحديث">Updated</th><th class="sheen-pin-end"></th>
+        </tr></thead>
+        <tbody id="onscreen"></tbody>
+      </table>
+    </div>
   </div>
 </main>
 <script>
@@ -65,10 +97,29 @@
   const ar = q.get('dir') === 'rtl';
   const dark = q.get('theme') === 'dark';
   if (q.get('theme')) document.documentElement.setAttribute('data-theme', q.get('theme'));
+  const kinds = ['check', 'avatar', 'text', 'badge', 'image', 'number', 'text'];
   const rows = document.getElementById('rows');
-  for (let i = 0; i < 8; i++) {
-    rows.insertAdjacentHTML('beforeend', '<tr><td><input type="checkbox" tabindex="-1" aria-hidden="true"></td>'
-      + '<td>&nbsp;<br>&nbsp;</td>'.repeat(5) + '<td class="sheen-pin-end"></td></tr>');
+  for (let i = 0; i < 6; i++) {
+    rows.insertAdjacentHTML('beforeend', '<tr>' + kinds.map((k) =>
+      '<td data-skeleton="' + k + '"' + (k === 'number' ? ' class="sheen-num sheen-end"' : '') + '>&nbsp;<br>&nbsp;</td>').join('')
+      + '<td class="sheen-pin-end"></td></tr>');
+  }
+  // three rows already on screen: no column option, each cell shows what it holds
+  const photo = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="40" height="30"><rect width="40" height="30" fill="#8E4EC6"/></svg>');
+  const people = [['Amal Haddad', 'Marina', 'Active', 'sheen-success', 12, '2 min'], ['Omar Saleh', 'Deira', 'Offline', 'sheen-danger', 3, '1 h'], ['Lena Park', 'Jumeirah', 'Active', 'sheen-success', 27, '5 h']];
+  const onscreen = document.getElementById('onscreen');
+  for (const [name, zone, status, tone, jobs, when] of people) {
+    onscreen.insertAdjacentHTML('beforeend', '<tr><td><input type="checkbox" aria-label="' + name + '"></td>'
+      + '<td><span class="sheen-avatar-name"><sheen-avatar size="s" name="' + name + '"></sheen-avatar><span><b>' + name + '</b><small>' + zone + '</small></span></span></td>'
+      + '<td>' + zone + '</td><td><span class="sheen-pill ' + tone + '">' + status + '</span></td>'
+      + '<td><img src="' + photo + '" alt="" width="40" height="30"></td>'
+      + '<td class="sheen-num sheen-end">' + jobs + '</td><td>' + when + '</td><td class="sheen-pin-end">•••</td></tr>');
+  }
+  if (q.get('loaded')) {
+    const again = document.getElementById('again');
+    again.removeAttribute('aria-busy');
+    again.removeAttribute('aria-label');
+    again.querySelector('th input').disabled = false;
   }
   if (dark) {
     const theme = document.querySelector('[data-size="theme"]');
