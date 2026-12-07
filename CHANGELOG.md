@@ -32,6 +32,8 @@ working; a busy table and a skeleton look different (below).
 - `class="sheen-keys sheen-plus"` puts a plus between its caps: G then H reads "G + H", Ctrl K reads "Ctrl + K". The
   plus sits outside the caps in the tertiary text colour. A plain `.sheen-keys` keeps its caps apart, for keys that
   each work alone (↑ ↓), and now centres them on one line.
+- In the app bar's `.sheen-search-trigger`, a `.sheen-keys` group keeps its own width at the end and stays on a narrow
+  window, as a single cap did. The search's words still stretch, and still hide there.
 - `<sheen-command-palette>` and `<sheen-menu-button>`: an item's `shortcut` takes a list, `["G", "H"]`, drawn as one
   `.sheen-keys.sheen-plus` group at the end of the row. A string stays one cap. In the menu, `aria-keyshortcuts` reads
   `G+H`.

@@ -128,6 +128,15 @@ test('key caps joined by a plus: .sheen-keys.sheen-plus, the plus outside the ca
   assert.ok(!css.includes('.sheen-keys.sheen-plus>.sheen-kbd::before'));
 });
 
+test('in the app bar\'s search, the keys keep their width and stay on a narrow window, as the single cap did', () => {
+  // the search stretches its words (every span) and hides them on a narrow window; the keys are a span now
+  has('.sheen-search-trigger span{flex:1;text-align:start}');
+  has('.sheen-search-trigger>.sheen-keys{flex:none;display:inline-flex}');
+  assert.ok(css.indexOf('.sheen-search-trigger>.sheen-keys{') > css.indexOf('.sheen-search-trigger span{flex:1'));
+  // two classes outrank the narrow rule's class and element
+  assert.match(css, /\.sheen-search-trigger span\{display:none\}/);
+});
+
 test('the palette: a shortcut of several keys is drawn as caps joined by a plus; one key is one cap as before', () => {
   const w = page('<sheen-command-palette class="sheen-small"></sheen-command-palette>');
   const p = w.document.querySelector('sheen-command-palette');

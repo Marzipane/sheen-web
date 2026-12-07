@@ -79,6 +79,8 @@ sheen-command-palette.sheen-small .sheen-cmd-row[aria-selected="true"]{backgroun
    sits in the gap, outside the caps, in the tertiary text colour. */
 .sheen-keys.sheen-plus{gap:calc(var(--sheen-space-s) + 2 * var(--sheen-space-xs))}
 .sheen-keys.sheen-plus>.sheen-kbd{position:relative}
+/* in the app bar's search the keys keep their own width at the end, and stay on a narrow window, as its single cap did */
+.sheen-search-trigger>.sheen-keys{flex:none;display:inline-flex}
 .sheen-keys.sheen-plus>.sheen-kbd+.sheen-kbd::before{content:"+";position:absolute;inset-block:0;inset-inline-end:calc(100% + var(--sheen-space-xs));display:flex;align-items:center;justify-content:center;inline-size:var(--sheen-space-s);color:var(--sheen-text-tertiary);font-weight:400}
 .sheen-shortcuts-note{margin:0;font-size:12px;color:var(--sheen-text-tertiary)}
 @media (max-width:var(--sheen-breakpoint-narrow)){.sheen-shortcuts.sheen-small{grid-template-columns:1fr}}
