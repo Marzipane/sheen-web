@@ -172,12 +172,12 @@ th[aria-sort="ascending"],th[aria-sort="descending"]{color:var(--sheen-text)}
 :root[data-theme="light"] .sheen-table-card{box-shadow:0 1px 2px rgba(16,20,30,.05),0 4px 14px rgba(16,20,30,.05)}
 @media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .sheen-table-card{box-shadow:0 1px 2px rgba(16,20,30,.05),0 4px 14px rgba(16,20,30,.05)}}
 .sheen-table.sheen-small{font-size:13.5px}
-.sheen-table.sheen-small th{font-size:12px;padding:10px 14px;background:color-mix(in srgb,var(--sheen-track) 35%,var(--sheen-surface));border-block-end:0;white-space:nowrap}
-.sheen-table.sheen-small td{padding:10px 14px;border-block-end:0;border-block-start:1px solid var(--sheen-separator);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-inline-size:260px}
+.sheen-table.sheen-small th{font-size:12px;padding:10px var(--sheen-size-table-small-padding);background:color-mix(in srgb,var(--sheen-track) 35%,var(--sheen-surface));border-block-end:0;white-space:nowrap}
+.sheen-table.sheen-small td{padding:10px var(--sheen-size-table-small-padding);border-block-end:0;border-block-start:1px solid var(--sheen-separator);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-inline-size:260px}
 /* .sheen-wrap: a table of long sentences wraps its headers and cells at spaces and lines them up at the top */
 .sheen-table.sheen-small.sheen-wrap :is(th,td){white-space:normal}
 .sheen-table.sheen-small.sheen-wrap td{max-inline-size:none;vertical-align:top;overflow-wrap:break-word}
-.sheen-table.sheen-small .sheen-sort-button{padding:10px 14px}
+.sheen-table.sheen-small .sheen-sort-button{padding:10px var(--sheen-size-table-small-padding)}
 /* a sortable header leaves all its padding to its button, here too: the cell padding above would add 3px to the row
    and the sides to the column */
 .sheen-table.sheen-small th:has(>.sheen-sort-button){padding:0}

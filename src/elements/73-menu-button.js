@@ -5,10 +5,15 @@
 //   icon="star" puts a glyph before the label, chevron a chevron after it, compact keeps only the icon in a narrow list kit.
 //   align="end" (0.12.0) lines the menu up with the button's end edge instead of its start edge, as a bar's or a head's
 //   menu at the end of its row does; it still takes the other edge where the screen has no room.
-//   menu.items = [{id, label, disabled, hint, note, shortcut, danger, glyph, accent}], plus {separator: true} and
-//   {heading: 'Words'} between them. hint is a second line (why an item is off, who can do it); note (0.14.0) is a few
+//   flag="gb" (0.16.0) draws the button as an icon button showing that country's flag (.sheen-flag), as a language picker
+//   does; label is its accessible name, as with glyph.
+//   menu.items = [{id, label, disabled, hint, note, shortcut, danger, glyph, flag, accent, checked}], plus {separator: true}
+//   and {heading: 'Words'} between them. hint is a second line (why an item is off, who can do it); note (0.14.0) is a few
 //   words at the end of the label's own line ("Soon"), so the item stays one line tall and a long menu of them still fits;
-//   shortcut shows at the end; glyph before the label. Up and Down move and skip disabled items, separators and
+//   shortcut shows at the end, one cap or a list of keys drawn as "G + H" (0.16.0); glyph before the label, or flag, a
+//   country code, for its flag (0.16.0). checked (0.16.0) makes the item one choice of several (menuitemradio): true marks
+//   the current one with aria-checked and a check at the end of its line, as a language or a theme picker shows what is
+//   on now. Up and Down move and skip disabled items, separators and
 //   headings, Enter picks, Esc closes; focus goes back to the button. A press outside or focus leaving closes it and leaves focus where it went.
 //   It stays on screen and above everything around it: it opens in the top layer (popover), so no scrolling box, glass
 //   (backdrop-filter) box or sticky cell can cut it off, shift it or paint over it; where the popover API is missing it is
@@ -44,11 +49,11 @@ class SheenMenuButton extends HTMLElement {
     this.draw();
   }
   disconnectedCallback() { if (this.menu) this.hide(); }
-  static get observedAttributes() { return ['label', 'glyph', 'variant', 'icon', 'chevron', 'compact', 'tone']; }
+  static get observedAttributes() { return ['label', 'glyph', 'flag', 'variant', 'icon', 'chevron', 'compact', 'tone']; }
   attributeChangedCallback(name, was, now) {
     if (!this.menu) return;
     this.look();
-    if (!this.hasAttribute('glyph')) this.button.removeAttribute('aria-label');
+    if (!this.hasAttribute('glyph') && !this.hasAttribute('flag')) this.button.removeAttribute('aria-label');
     this.name(this.getAttribute('label') || '');
   }
   // The button's class from variant: the tonal button (or the 0.5.1 icon button with a glyph), the control, and for a
@@ -57,14 +62,15 @@ class SheenMenuButton extends HTMLElement {
   look() {
     var variant = this.getAttribute('variant'), tone = this.getAttribute('tone');
     var pill = 'sheen-pill' + (['success', 'warning', 'danger', 'info'].indexOf(tone) >= 0 ? ' sheen-' + tone : '');
-    this.button.className = variant === 'control' ? 'sheen-control' : variant === 'text' ? 'sheen-cell-button' : variant === 'pill' ? pill : this.hasAttribute('glyph') ? 'sheen-icon-button' : 'sheen-button';
+    this.button.className = variant === 'control' ? 'sheen-control' : variant === 'text' ? 'sheen-cell-button' : variant === 'pill' ? pill : this.hasAttribute('glyph') || this.hasAttribute('flag') ? 'sheen-icon-button' : 'sheen-button';
     this.button.classList.toggle('sheen-compact-glyph', this.hasAttribute('compact'));
   }
   // The visible text, or for a glyph button the glyph and an accessible name. An icon or a chevron puts the words in a span
   // and names the button by its label, so it keeps a name when compact hides the words.
   name(label) {
-    var g = this.getAttribute('glyph'), icon = this.getAttribute('icon');
+    var g = this.getAttribute('glyph'), icon = this.getAttribute('icon'), f = this.getAttribute('flag');
     if (g) { this.button.replaceChildren(glyph(g, 20)); this.button.setAttribute('aria-label', label); }
+    else if (f) { this.button.replaceChildren(flag(f)); this.button.setAttribute('aria-label', label); }
     else if (icon || this.hasAttribute('chevron')) {
       var chev = this.hasAttribute('chevron') ? glyph('chevron-down', 16) : null;
       if (chev) chev.classList.add('sheen-control-chevron');
@@ -76,23 +82,26 @@ class SheenMenuButton extends HTMLElement {
   }
   get items() { return this._items || []; }
   set items(v) { this._items = Array.isArray(v) ? v : []; if (this.menu) this.draw(); }
-  rows() { return Array.prototype.slice.call(this.menu.querySelectorAll('[role="menuitem"]:not([aria-disabled="true"])')); }
+  rows() { return Array.prototype.slice.call(this.menu.querySelectorAll('[role="menuitem"]:not([aria-disabled="true"]),[role="menuitemradio"]:not([aria-disabled="true"])')); }
   draw() {
     var self = this;
     this.menu.replaceChildren();
     this.items.forEach(function (item) {
       if (item.separator) { self.menu.appendChild(h('div', { role: 'separator', class: 'sheen-menu-separator' })); return; }
       if (item.heading) { self.menu.appendChild(h('div', { role: 'presentation', class: 'sheen-menu-heading', text: item.heading })); return; }
-      var row = h('button', { type: 'button', role: 'menuitem', tabindex: '-1', class: 'sheen-menu-item' + (item.danger ? ' sheen-danger' : '') + (item.accent ? ' sheen-accent' : ''), 'aria-disabled': item.disabled ? 'true' : null, 'aria-keyshortcuts': item.shortcut || null, 'data-id': item.id, onclick: function () { if (!item.disabled) self.pick(item); } });
-      // A plain item is its label alone; a glyph goes before it, a hint (why it is off, who can) under it, a note and a
-      // shortcut at the end of its line.
-      if (item.hint || item.note || item.shortcut || item.glyph) {
+      var choice = typeof item.checked === 'boolean';
+      var row = h('button', { type: 'button', role: choice ? 'menuitemradio' : 'menuitem', tabindex: '-1', class: 'sheen-menu-item' + (item.danger ? ' sheen-danger' : '') + (item.accent ? ' sheen-accent' : ''), 'aria-checked': choice ? String(item.checked) : null, 'aria-disabled': item.disabled ? 'true' : null, 'aria-keyshortcuts': item.shortcut ? keyNames(item.shortcut) : null, 'data-id': item.id, onclick: function () { if (!item.disabled) self.pick(item); } });
+      // A plain item is its label alone; a glyph or a flag goes before it, a hint (why it is off, who can) under it, a note,
+      // a shortcut and the check of the current choice at the end of its line.
+      if (item.hint || item.note || item.shortcut || item.glyph || item.flag || choice) {
         if (item.glyph) row.appendChild(glyph(item.glyph, 16));
+        else if (item.flag) row.appendChild(flag(item.flag));
         var words = h('span', { class: 'sheen-menu-words' }, h('span', { text: item.label }));
         if (item.hint) words.appendChild(h('small', { class: 'sheen-menu-hint', text: item.hint }));
         row.appendChild(words);
         if (item.note) row.appendChild(h('small', { class: 'sheen-menu-note', text: item.note }));
-        if (item.shortcut) row.appendChild(h('kbd', { class: 'sheen-kbd', text: item.shortcut }));
+        if (item.shortcut) row.appendChild(keyCaps(item.shortcut));
+        if (item.checked === true) { var mark = glyph('check', 16); mark.classList.add('sheen-menu-check'); row.appendChild(mark); }
       } else row.textContent = item.label;
       self.menu.appendChild(row);
     });

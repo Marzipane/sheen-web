@@ -96,7 +96,8 @@ test('a small dialog 720px wide; the shortcuts in three columns of keys and word
   has('.sheen-shortcuts.sheen-small ul{display:grid;grid-template-columns:max-content 1fr;column-gap:10px;row-gap:8px;align-items:center;align-content:start;margin:0;padding:0;list-style:none;font-size:13px}');
   has('.sheen-shortcuts.sheen-small li{display:contents}');
   has('.sheen-shortcuts.sheen-small li.sheen-shortcuts-head{display:block;grid-column:1/-1;padding:8px 10px 4px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sheen-text-tertiary)}');
-  has('.sheen-keys{display:inline-flex;gap:3px}');
+  // 0.16.0: the caps sit on one centre line, as a plus between them does (.sheen-plus)
+  has('.sheen-keys{display:inline-flex;align-items:center;gap:3px}');
   has('.sheen-shortcuts-note{margin:0;font-size:12px;color:var(--sheen-text-tertiary)}');
   assert.match(css, /@media \(max-width:760px\)\{\.sheen-shortcuts\.sheen-small\{grid-template-columns:1fr\}\}/);
 });

@@ -55,16 +55,18 @@ test('a side panel with a heading keeps the Filters footer at its bottom edge', 
   has('sheen-side-panel.sheen-headed .sheen-filter-footer{margin-inline:-20px;margin-block-end:0;padding:12px 20px 16px}');
 });
 
-test('small tables: 16px checkboxes in the accent; a busy table is one solid placeholder block', () => {
+test('small tables: checkboxes of --sheen-size-check (16px) in the accent; a busy table draws shimmer shapes in its cells (0.16.0)', () => {
   // 0.8.0: a switch in a small table keeps its own size
-  has('.sheen-table.sheen-small input[type="checkbox"]:where(:not([role="switch"],.sheen-switch input)){inline-size:16px;block-size:16px;accent-color:var(--sheen-accent)}');
-  // (the normalizer drops the space before ":is("; the min file below keeps the descendant combinator)
-  has('.sheen-table[aria-busy="true"]:is(th,td){color:transparent;background:var(--sheen-track);border-color:transparent;border-radius:7px}');
-  has('.sheen-table[aria-busy="true"]:is(th,td)>:not(input){visibility:hidden}');
+  has('.sheen-table.sheen-small input[type="checkbox"]:where(:not([role="switch"],.sheen-switch input)){inline-size:var(--sheen-size-check);block-size:var(--sheen-size-check);accent-color:var(--sheen-accent)}');
+  // 0.16.0: up to 0.15.0 every cell, the head's too, was one solid block that breathed. Now the cells hide their words and
+  // draw a shape each, the shape of what they will hold (kit-0.16.test.mjs); the head and the cells' lines stay, and a
+  // row's box hides behind its square, so nothing in a loading row answers a press.
+  has('.sheen-table[aria-busy="true"] td{color:transparent;');
+  has('.sheen-table[aria-busy="true"] td>*{visibility:hidden}');
   const min = readFileSync(new URL('../../dist/sheen.min.css', import.meta.url), 'utf8');
-  assert.ok(min.includes('.sheen-table[aria-busy="true"] :is(th,td){'), 'cells of the busy table, not the table');
-  assert.match(css, /@media \(prefers-reduced-motion:no-preference\)\{\.sheen-table\[aria-busy="true"\]\{animation:sheen-busy 1\.4s ease-in-out infinite\}\}/);
-  has('@keyframes sheen-busy{50%{opacity:.55}}');
+  assert.ok(min.includes('.sheen-table[aria-busy="true"] td{'), 'cells of the busy table, not the table');
+  assert.ok(!/\.sheen-table\[aria-busy="true"\][^{}]*\bth\b[^{}]*\{/.test(css), 'no rule paints the head of a busy table');
+  assert.ok(!css.includes('sheen-busy'), 'the breathing block is gone');
 });
 
 test('status block: a glyph in a 72px circle of its tone, a title, narrow words and stacked actions', () => {

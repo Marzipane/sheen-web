@@ -1,0 +1,86 @@
+/* 26-shimmer.css (0.16.0): loading as Flutter's shimmer package draws it, in the shape of what loads there. Shapes in
+   --sheen-shimmer, and one light band in --sheen-shimmer-highlight that sweeps across all of them at once, from the start
+   edge to the end edge (right to left in Arabic), once every --sheen-time-shimmer. The band hangs on the window
+   (background-attachment: fixed), so shapes side by side, in a table or in a card, show the same band at the same moment.
+   With less motion the band is gone and the shapes stay still. The shapes paint nothing around them: a white card or
+   table stays white, with its lines.
+
+   Shapes, each the size of the part it stands for: .sheen-skeleton-line (a line of text, --sheen-size-skeleton-line
+   tall, round ends), .sheen-skeleton-pill (a pill or a badge, --sheen-size-pill tall), .sheen-skeleton-check (a checkbox,
+   --sheen-size-check square), .sheen-skeleton-number (a short line at the end of its row), .sheen-skeleton-image (a
+   photo at --sheen-skeleton-aspect), .sheen-skeleton-circle (an avatar) and .sheen-skeleton-block, and the shapes of a
+   busy table below. A .sheen-skeleton that holds shapes is only their frame: it paints nothing, so the shapes inside
+   read as the content to come. Up to 0.15.0 such a frame was one grey block with the lines invisible inside it. */
+:is(.sheen-skeleton,.sheen-skeleton-line,.sheen-skeleton-block,.sheen-skeleton-circle,.sheen-skeleton-pill,.sheen-skeleton-check,.sheen-skeleton-number,.sheen-skeleton-image),
+.sheen-table[aria-busy="true"] td:not(.sheen-pin-end,[data-skeleton="none"])::after,
+.sheen-table[aria-busy="true"] td:is([data-skeleton="avatar"],:not([data-skeleton]):has(.sheen-avatar))::before{
+  --sheen-shimmer-angle:100deg;
+  background-color:var(--sheen-shimmer);
+  background-image:linear-gradient(var(--sheen-shimmer-angle),transparent 35%,var(--sheen-shimmer-highlight) 50%,transparent 65%);
+  background-size:100vw 100vh;
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+  animation:sheen-shimmer var(--sheen-time-shimmer) linear infinite
+}
+[dir="rtl"] :is(.sheen-skeleton,.sheen-skeleton-line,.sheen-skeleton-block,.sheen-skeleton-circle,.sheen-skeleton-pill,.sheen-skeleton-check,.sheen-skeleton-number,.sheen-skeleton-image),
+[dir="rtl"] .sheen-table[aria-busy="true"] td:not(.sheen-pin-end,[data-skeleton="none"])::after,
+[dir="rtl"] .sheen-table[aria-busy="true"] td:is([data-skeleton="avatar"],:not([data-skeleton]):has(.sheen-avatar))::before{--sheen-shimmer-angle:260deg;animation-direction:reverse}
+@keyframes sheen-shimmer{from{background-position:-100vw 0}to{background-position:100vw 0}}
+.sheen-skeleton:has(:is(.sheen-skeleton-line,.sheen-skeleton-block,.sheen-skeleton-circle,.sheen-skeleton-pill,.sheen-skeleton-check,.sheen-skeleton-number,.sheen-skeleton-image)){background:none;border-radius:0;animation:none}
+
+/* the shapes 0.16.0 adds; a line, a block and a circle are in 08-app.css. A pill in a .sheen-small frame or table is as
+   tall as a small pill. A number's line keeps to the end of its row, as a number column's digits do. An image fills its
+   slot's width at --sheen-skeleton-aspect (width / height, 4 / 3 unless the page gives its photos' own). */
+.sheen-skeleton-pill{display:inline-block;flex:none;vertical-align:middle;inline-size:var(--sheen-size-skeleton-pill);block-size:var(--sheen-size-pill);border-radius:calc(var(--sheen-size-pill) / 2)}
+:is(.sheen-skeleton-pill.sheen-small,.sheen-small .sheen-skeleton-pill){block-size:var(--sheen-size-pill-small);border-radius:calc(var(--sheen-size-pill-small) / 2)}
+.sheen-skeleton-check{display:inline-block;flex:none;vertical-align:middle;inline-size:var(--sheen-size-check);block-size:var(--sheen-size-check);border-radius:var(--sheen-radius-check)}
+.sheen-skeleton-number{inline-size:var(--sheen-size-skeleton-number);block-size:var(--sheen-size-skeleton-line);border-radius:calc(var(--sheen-size-skeleton-line) / 2);margin-block:6px;margin-inline-start:auto}
+.sheen-skeleton-image{inline-size:100%;aspect-ratio:var(--sheen-skeleton-aspect,4 / 3);border-radius:var(--sheen-radius-photo)}
+
+/* a busy table: the head stays as it is, and each cell keeps its size and its lines. Its words hide, and one shape takes
+   their place, centred on the row, the shape of what the cell will hold. A cell's kind is its column option,
+   data-skeleton on the cell: text (a line on the cell's start padding, as wide as --sheen-skeleton-share of the cell,
+   which changes from column to column and from row to row), badge (a pill as tall as the table's pills), number (a
+   short line at the cell's end padding), avatar (a circle as big as the table's avatars, the name's line after it),
+   image (a tile as tall as an avatar, --sheen-skeleton-aspect wide), check (a checkbox's square where the box stands) or
+   none (nothing). A cell without the option over rows already on screen (a list that loads again) takes its kind from
+   what it holds: a checkbox, a pill or a badge, an avatar (its photo too), an image, or .sheen-num digits; else it is text. A number
+   cell and a .sheen-end cell keep their shape at the end; .sheen-num digits without .sheen-end keep theirs at the start. A row's sticky end cell (its ••• menu) stays empty, and no box in a busy row stays
+   live: give the head's box `disabled` until the rows come. --sheen-cell-padding-inline is the cells' start padding of
+   each table size, from the tokens the cells' own padding reads, for the shapes. sheen-elements (99-api.js) keeps a
+   busy table's rows out of the accessibility tree and says its name once. */
+.sheen-table{--sheen-cell-padding-inline:var(--sheen-size-table-padding);--sheen-table-pill:var(--sheen-size-pill);--sheen-table-avatar:var(--sheen-size-avatar-s)}
+.sheen-table.sheen-small{--sheen-cell-padding-inline:var(--sheen-size-table-small-padding);--sheen-table-pill:var(--sheen-size-pill-small)}
+.sheen-table.sheen-small.sheen-tight{--sheen-cell-padding-inline:var(--sheen-size-table-tight-padding)}
+.sheen-table[aria-busy="true"] td{color:transparent;--sheen-skeleton-indent:0px;--sheen-skeleton-start:calc(var(--sheen-cell-padding-inline) + var(--sheen-skeleton-indent));--sheen-skeleton-end:auto;--sheen-skeleton-width:var(--sheen-skeleton-share);--sheen-skeleton-height:var(--sheen-size-skeleton-line);--sheen-skeleton-radius:calc(var(--sheen-size-skeleton-line) / 2)}
+/* the shapes sit on the row's middle, in a wrapping table (top-aligned cells) as well */
+.sheen-table[aria-busy="true"] td,.sheen-table.sheen-small.sheen-wrap[aria-busy="true"] td{vertical-align:middle}
+.sheen-table[aria-busy="true"] td>*{visibility:hidden}
+.sheen-table[aria-busy="true"] td:not(.sheen-pin-end,[data-skeleton="none"]){position:relative}
+.sheen-table[aria-busy="true"] td:not(.sheen-pin-end,[data-skeleton="none"])::after{content:"";position:absolute;inset-inline-start:var(--sheen-skeleton-start);inset-inline-end:var(--sheen-skeleton-end);inset-block:0;margin-block:auto;inline-size:var(--sheen-skeleton-width);max-inline-size:calc(100% - 2 * var(--sheen-cell-padding-inline) - var(--sheen-skeleton-indent));block-size:var(--sheen-skeleton-height);border-radius:var(--sheen-skeleton-radius)}
+.sheen-table[aria-busy="true"] td:nth-child(4n+1){--sheen-skeleton-share:72%}
+.sheen-table[aria-busy="true"] td:nth-child(4n+2){--sheen-skeleton-share:48%}
+.sheen-table[aria-busy="true"] td:nth-child(4n+3){--sheen-skeleton-share:64%}
+.sheen-table[aria-busy="true"] td:nth-child(4n){--sheen-skeleton-share:40%}
+.sheen-table[aria-busy="true"] tr:nth-child(even) td:nth-child(4n+1){--sheen-skeleton-share:56%}
+.sheen-table[aria-busy="true"] tr:nth-child(even) td:nth-child(4n+2){--sheen-skeleton-share:66%}
+.sheen-table[aria-busy="true"] tr:nth-child(even) td:nth-child(4n+3){--sheen-skeleton-share:44%}
+.sheen-table[aria-busy="true"] tr:nth-child(even) td:nth-child(4n){--sheen-skeleton-share:58%}
+/* a pill's and a number's width changes from row to row too, by a third at most */
+.sheen-table[aria-busy="true"] tr{--sheen-skeleton-vary:1}
+.sheen-table[aria-busy="true"] tr:nth-child(3n+2){--sheen-skeleton-vary:.75}
+.sheen-table[aria-busy="true"] tr:nth-child(3n){--sheen-skeleton-vary:1.25}
+.sheen-table[aria-busy="true"] td:is(.sheen-end,[data-skeleton="number"]){--sheen-skeleton-start:auto;--sheen-skeleton-end:var(--sheen-cell-padding-inline)}
+.sheen-table[aria-busy="true"] td:is([data-skeleton="badge"],:not([data-skeleton]):has(.sheen-pill,.sheen-badge)){--sheen-skeleton-width:calc(var(--sheen-size-skeleton-pill) * var(--sheen-skeleton-vary));--sheen-skeleton-height:var(--sheen-table-pill);--sheen-skeleton-radius:calc(var(--sheen-table-pill) / 2)}
+.sheen-table[aria-busy="true"] td:is([data-skeleton="number"],:not([data-skeleton]).sheen-num){--sheen-skeleton-width:calc(var(--sheen-size-skeleton-number) * var(--sheen-skeleton-vary))}
+/* a checkbox stands a little in from the padding, by the browser's own margin: the square stands where the box will */
+.sheen-table[aria-busy="true"] td:is([data-skeleton="check"],:not([data-skeleton]):has(input[type="checkbox"])){--sheen-skeleton-indent:var(--sheen-space-xs);--sheen-skeleton-width:var(--sheen-size-check);--sheen-skeleton-height:var(--sheen-size-check);--sheen-skeleton-radius:var(--sheen-radius-check)}
+.sheen-table[aria-busy="true"] td:is([data-skeleton="image"],:not([data-skeleton]):has(img):not(:has(.sheen-avatar))){--sheen-skeleton-width:calc(var(--sheen-table-avatar) * (var(--sheen-skeleton-aspect,4 / 3)));--sheen-skeleton-height:var(--sheen-table-avatar);--sheen-skeleton-radius:var(--sheen-radius-avatar-s)}
+.sheen-table[aria-busy="true"] td:is([data-skeleton="avatar"],:not([data-skeleton]):has(.sheen-avatar)){--sheen-skeleton-indent:calc(var(--sheen-table-avatar) + var(--sheen-space-s))}
+.sheen-table[aria-busy="true"] td:is([data-skeleton="avatar"],:not([data-skeleton]):has(.sheen-avatar))::before{content:"";position:absolute;inset-inline-start:var(--sheen-cell-padding-inline);inset-block:0;margin-block:auto;inline-size:var(--sheen-table-avatar);block-size:var(--sheen-table-avatar);border-radius:50%}
+
+@media (prefers-reduced-motion:reduce){
+  :is(.sheen-skeleton,.sheen-skeleton-line,.sheen-skeleton-block,.sheen-skeleton-circle,.sheen-skeleton-pill,.sheen-skeleton-check,.sheen-skeleton-number,.sheen-skeleton-image),
+  .sheen-table[aria-busy="true"] td:not(.sheen-pin-end,[data-skeleton="none"])::after,
+  .sheen-table[aria-busy="true"] td:is([data-skeleton="avatar"],:not([data-skeleton]):has(.sheen-avatar))::before{background-image:none;animation:none}
+}

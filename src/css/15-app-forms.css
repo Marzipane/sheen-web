@@ -73,7 +73,15 @@ sheen-command-palette.sheen-small .sheen-cmd-row[aria-selected="true"]{backgroun
 .sheen-shortcuts.sheen-small ul{display:grid;grid-template-columns:max-content 1fr;column-gap:10px;row-gap:8px;align-items:center;align-content:start;margin:0;padding:0;list-style:none;font-size:13px}
 .sheen-shortcuts.sheen-small li{display:contents}
 .sheen-shortcuts.sheen-small li.sheen-shortcuts-head{display:block;grid-column:1/-1;padding:8px 10px 4px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sheen-text-tertiary)}
-.sheen-keys{display:inline-flex;gap:3px}
+.sheen-keys{display:inline-flex;align-items:center;gap:3px}
+/* keys pressed together or one after the other (0.16.0): class="sheen-keys sheen-plus" puts a plus between its caps, so
+   G then H reads "G + H" and Ctrl K reads "Ctrl + K". A plain .sheen-keys lists caps that each work alone, as ↑ ↓. The plus
+   sits in the gap, outside the caps, in the tertiary text colour. */
+.sheen-keys.sheen-plus{gap:calc(var(--sheen-space-s) + 2 * var(--sheen-space-xs))}
+.sheen-keys.sheen-plus>.sheen-kbd{position:relative}
+/* in the app bar's search the keys keep their own width at the end, and stay on a narrow window, as its single cap did */
+.sheen-search-trigger>.sheen-keys{flex:none;display:inline-flex}
+.sheen-keys.sheen-plus>.sheen-kbd+.sheen-kbd::before{content:"+";position:absolute;inset-block:0;inset-inline-end:calc(100% + var(--sheen-space-xs));display:flex;align-items:center;justify-content:center;inline-size:var(--sheen-space-s);color:var(--sheen-text-tertiary);font-weight:400}
 .sheen-shortcuts-note{margin:0;font-size:12px;color:var(--sheen-text-tertiary)}
 @media (max-width:var(--sheen-breakpoint-narrow)){.sheen-shortcuts.sheen-small{grid-template-columns:1fr}}
 /* forced colors drop the dense field's inset edge and paint the chevron's mask in the page colour: the field takes a real

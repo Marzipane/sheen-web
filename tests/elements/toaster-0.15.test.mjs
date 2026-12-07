@@ -152,10 +152,4 @@ test('toaster beside: the toast ends the end gap before the panel where it fits,
   assert.equal(inlineEnd(1440, { '--sheen-toaster-beside-default': '440px', '--sheen-space-l': l + 'px' }), 460);
 });
 
-test('0.15.0: the version, in package.json, the elements and the elements page; the docs bundles are dist’s', () => {
-  assert.equal(JSON.parse(read('package.json')).version, '0.15.0');
-  assert.equal(page('').sheenElements.version, '0.15.0');
-  assert.match(read('docs/elements.html'), /sheen elements <span class="sheen-footnote sheen-secondary">0\.15\.0<\/span>/);
-  for (const f of ['sheen.min.css', 'sheen.min.js', 'sheen-elements.min.js']) assert.equal(read('docs/' + f), read('dist/' + f), f);
-  assert.match(read('CHANGELOG.md'), /^# Changelog\n\n## 0\.15\.0\n/);
-});
+// The version check moved to kit-0.16.test.mjs (0.16.0).

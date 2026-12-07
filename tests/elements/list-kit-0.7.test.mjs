@@ -16,9 +16,10 @@ test('table card: a surface card with an 18px radius that still scrolls sideways
   assert.match(css, /:root\[data-theme="light"\] \.sheen-table-card\{box-shadow:/);
   assert.match(css, /@media \(prefers-color-scheme:light\)\{:root:not\(\[data-theme="dark"\]\) \.sheen-table-card\{box-shadow:/);
   has('.sheen-table.sheen-small{font-size:13.5px}');
-  assert.match(css, /\.sheen-table\.sheen-small th\{font-size:12px;padding:10px 14px;background:color-mix\(in srgb,var\(--sheen-track\) 35%,var\(--sheen-surface\)\)/);
-  assert.match(css, /\.sheen-table\.sheen-small td\{padding:10px 14px;border-block-end:0;border-block-start:1px solid var\(--sheen-separator\)/);
-  has('.sheen-table.sheen-small .sheen-sort-button{padding:10px 14px}');
+  // 0.16.0: the small cells' start and end padding is --sheen-size-table-small-padding (14px)
+  assert.match(css, /\.sheen-table\.sheen-small th\{font-size:12px;padding:10px var\(--sheen-size-table-small-padding\);background:color-mix\(in srgb,var\(--sheen-track\) 35%,var\(--sheen-surface\)\)/);
+  assert.match(css, /\.sheen-table\.sheen-small td\{padding:10px var\(--sheen-size-table-small-padding\);border-block-end:0;border-block-start:1px solid var\(--sheen-separator\)/);
+  has('.sheen-table.sheen-small .sheen-sort-button{padding:10px var(--sheen-size-table-small-padding)}');
 });
 
 test('the new list kit rules use logical sides only', () => {

@@ -40,7 +40,14 @@ const breakpoints = (f, text) => text.replace(/@(?:media|container)[^{]*/g, (que
   return px + 'px';
 }));
 const parts = readdirSync('src/css').filter((f) => f.endsWith('.css')).sort();
-const css = tokenCss + parts.map((f) => `/* ${f} */\n` + breakpoints(f, readFileSync('src/css/' + f, 'utf8'))).join('\n');
+// Flags (0.16.0): each glyphs/flags/<code>.svg becomes .sheen-flag-<code>{background-image:url("data:…")} at the end of
+// dist/sheen.css, so a flag needs no script and no file of its own (27-flag.css draws the box).
+const svgData = (svg) => svg.trim().replace(/\s*\n\s*/g, ' ').replace(/"/g, "'").replace(/%/g, '%25').replace(/#/g, '%23')
+  .replace(/</g, '%3C').replace(/>/g, '%3E');
+const flagCss = '/* flags, from glyphs/flags (build.mjs) */\n' + readdirSync('glyphs/flags').filter((f) => f.endsWith('.svg')).sort()
+  .map((f) => `.sheen-flag-${f.slice(0, -4)}{background-image:url("data:image/svg+xml,${svgData(readFileSync('glyphs/flags/' + f, 'utf8'))}")}`)
+  .join('\n') + '\n';
+const css = tokenCss + parts.map((f) => `/* ${f} */\n` + breakpoints(f, readFileSync('src/css/' + f, 'utf8'))).join('\n') + '\n' + flagCss;
 const minCss = css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{};,>])\s*/g, '$1').replace(/:\s+/g, ':').replace(/;}/g, '}').trim();
 const js = readFileSync('src/js/sheen.js', 'utf8');
 const minJs = js.replace(/^\s*\/\/.*$/gm, '').replace(/\n\s*\n/g, '\n').trim();

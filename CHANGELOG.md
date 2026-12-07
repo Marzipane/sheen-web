@@ -1,5 +1,109 @@
 # Changelog
 
+## 0.16.0
+
+Loading looks like Flutter's shimmer package, key caps join with a plus, Ctrl K works on any layout and in any field,
+and the menu button gains country flags and a checked choice for a language or theme picker. Markup from 0.15.0 keeps
+working; a busy table and a skeleton look different (below).
+
+### Shimmer
+
+- New tokens: `--sheen-shimmer` and `--sheen-shimmer-highlight` in both themes (light #E6E6E2 and #F8F8F6, dark
+  #212734 and #343B4B), `--sheen-time-shimmer` (1500ms, one period of Flutter's shimmer package) and
+  `--sheen-size-skeleton-line` (14px). The colours are web-only: Flutter sheen's track and muted surface sit too close
+  for the band to show on a card.
+- Shapes take the size of the part they stand for, each from that part's token. `.sheen-skeleton-pill` is a pill or a
+  badge: `--sheen-size-pill` (26px) tall, `--sheen-size-pill-small` in a `.sheen-small` frame, `--sheen-size-skeleton-pill`
+  (64px) wide. `.sheen-skeleton-check` is a checkbox's square, `--sheen-size-check` (16px) with `--sheen-radius-check`
+  (4px) corners. `.sheen-skeleton-number` is a line `--sheen-size-skeleton-number` (40px) wide that keeps to the end of
+  its row. `.sheen-skeleton-image` fills its slot's width at `--sheen-skeleton-aspect` (width / height, 4 / 3 unless the
+  page gives its photos' own) with `--sheen-radius-photo` corners. `.sheen-skeleton-circle` is an avatar: 40px
+  (`--sheen-size-avatar-m`), `.sheen-small` 30px and `.sheen-xsmall` 18px, as `<sheen-avatar>` sizes M, `s` and `xs`;
+  up to 0.15.0 it was 44px.
+- `.sheen-pill` and `.sheen-badge` read their height from the new `--sheen-size-pill`, and a small table's checkbox
+  reads `--sheen-size-check`, so a shape and its part keep one size. Both stay 26px and 16px.
+- Every shape paints in `--sheen-shimmer` and nothing around it: a white card or table stays white, with its lines.
+  One light band sweeps across all of them from the start edge to the end edge, right to left in Arabic. The band
+  hangs on the window (`background-attachment: fixed`), so the shapes of a card or a table light up together, as the
+  shimmer package does. Up to 0.15.0 each bar ran its own faint gradient, and the page read as still grey blocks.
+- A `.sheen-skeleton` that holds shapes, at any depth, paints nothing now: it frames them. Up to 0.15.0 it drew one
+  grey block and hid the lines inside it.
+- A busy table (`aria-busy="true"`) keeps its head, its cells' sizes and their lines. Each cell hides what it holds and
+  draws one shape, centred on the row, the shape of what the cell will hold. The kind is a column option on each cell,
+  `data-skeleton`: `text` (a line on the start padding whose width changes from column to column and from row to row),
+  `badge` (a pill as tall as the table's pills), `number` (a short line on the end padding), `avatar` (a circle as big
+  as `<sheen-avatar size="s">`, the name's line after it), `image` (a tile as tall as that avatar, at
+  `--sheen-skeleton-aspect`), `check` (a checkbox's square where the box stands) or `none`. A pill's and a number's
+  width changes from row to row too. Without the option, over rows already on screen, a cell takes its kind from what it
+  holds: a checkbox, a pill or a badge, an avatar (with its photo), an image, `.sheen-num` digits, else text. A `.sheen-end` cell keeps
+  its shape at the end, and a row's sticky end cell (`.sheen-pin-end`) stays empty. Up to 0.15.0 every cell, the
+  head's too, turned into one solid block that breathed; the `sheen-busy` keyframes are gone.
+- No box in a busy row stays live: a row's checkbox hides behind its square. The head's box stays; give it `disabled`
+  until the rows come.
+- Screen readers skip a busy table's rows: with sheen-elements on the page, each `tbody` of a `.sheen-table` with
+  `aria-busy="true"` is `inert` until the table is no longer busy, so blank first-load cells and old values under the
+  shapes are out of the accessibility tree, out of Tab and out of reach of a press. A `tbody` the page made inert
+  itself stays as the page left it. One polite status line (`role="status"`, visually hidden) says the busy table's
+  `aria-label` ("Loading") once when a table starts to load, and empties when none is busy.
+- New tokens `--sheen-size-table-padding` (10px) and `--sheen-size-table-small-padding` (14px): a table cell's start
+  and end padding, plain and `sheen-small`. The cells, the small head and its sort buttons read them, and so does
+  `--sheen-cell-padding-inline` (the tight token in `sheen-tight`), so a shape starts where the content does. The
+  paddings stay 10px and 14px.
+- With less motion (`prefers-reduced-motion`) the band and the sweep stop; the shapes stay.
+
+### Keys
+
+- `class="sheen-keys sheen-plus"` puts a plus between its caps: G then H reads "G + H", Ctrl K reads "Ctrl + K". The
+  plus sits outside the caps in the tertiary text colour. A plain `.sheen-keys` keeps its caps apart, for keys that
+  each work alone (↑ ↓), and now centres them on one line.
+- In the app bar's `.sheen-search-trigger`, a `.sheen-keys` group keeps its own width at the end and stays on a narrow
+  window, as a single cap did. The search's words still stretch, and still hide there.
+- `<sheen-command-palette>` and `<sheen-menu-button>`: an item's `shortcut` takes a list, `["G", "H"]`, drawn as one
+  `.sheen-keys.sheen-plus` group at the end of the row. A string stays one cap. In the menu, `aria-keyshortcuts` names
+  one key (`E`) or modifiers joined to one key in ARIA's names (`["Ctrl", "S"]` is `Control+S`, `⌘` is `Meta`). Two
+  keys that are not modifiers get none: ARIA reads `G+H` as both at once and `G H` as two shortcuts, G or H. The
+  caps say it in the item's words.
+- The palette's `hotkey` listens on the way down (capture), so a field or a page handler that stops the key can't keep
+  Ctrl K from it, and the browser's own Ctrl K search never opens. A Latin K counts wherever the layout puts it
+  (Dvorak, Colemak), and another Latin letter on the K's place stays that letter's shortcut (Dvorak's Ctrl T opens a
+  tab). A key of another script counts by its place on the keyboard (`KeyK`): an Arabic or a Russian layout opens the
+  palette too. Ctrl Shift K or Ctrl Alt K stay other shortcuts. A keyboard that sends no place falls back on the key
+  code.
+- `sheenElements.isCommandKey(event)` runs that same test, for a page that makes its palette on the first press and has
+  to stop that press itself.
+
+### Flags and pickers
+
+- `class="sheen-flag sheen-flag-<code>"` draws a country's flag from an ISO 3166-1 alpha-2 code: `--sheen-size-flag`
+  (20px) wide, three quarters of that tall, `--sheen-radius-flag` (3px) corners and a hairline ring. The drawings are
+  SVG files in `glyphs/flags` (`gb` and `ae` so far); build.mjs writes each one into `dist/sheen.css` as an image, since
+  Windows draws no emoji flags. A flag never mirrors in Arabic.
+- `<sheen-menu-button flag="gb">` draws an icon button with that flag; `label` is its name, as with `glyph`.
+- Menu items take `flag` (a flag before the label, in place of a glyph) and `checked`. An item with `checked` is a
+  `menuitemradio`; the current one (`checked: true`) has `aria-checked="true"` and ends in a check in the accent text
+  colour. Up and Down move over these items as over the others.
+- A `moon` glyph for the dark theme, drawn as the stroke icons are, beside Flutter sheen's `sun`.
+
+### Motion
+
+- `scripts/sync-motion.mjs` brings in Flutter sheen's two new motion values, `--sheen-motion-pulse` (1400ms) and
+  `--sheen-motion-ease-in-out`, so `check-flutter.mjs` passes against Flutter sheen's main again.
+
+### Tests
+
+- `tests/elements/kit-0.16.test.mjs`: the tokens in both themes, the shimmer and its frame rule, Arabic and less
+  motion, each shape's size from its part's token, the busy table's shapes per column kind, from the option and from
+  what a cell holds, their widths, the padding they start on, the plus between caps, list shortcuts
+  in the palette and the menu and their `aria-keyshortcuts`, Ctrl K and ⌘K from a field, past a handler that stops the
+  key, on Arabic, Russian, Dvorak and Colemak layouts and with no key place, `isCommandKey`, a busy table's inert rows
+  and its one status line, the padding tokens, both flags, the flag button, checked items and the moon. The version
+  check moved there from `toaster-0.15.test.mjs`.
+- The 0.7 and 0.8 tests that pinned the busy table's solid cells, its live boxes, the 16px checkbox, the small cells'
+  14px padding and `.sheen-keys` now check the 0.16.0 rules.
+- `tests/size/shimmer.html` draws a card with a photo, a person's card, a table loading for the first time with a shape
+  per column, three rows on screen loading again (`?loaded=1` shows them as they are), key caps and a header with the
+  theme and flag buttons, in English and Arabic, light and dark, for a look in a browser.
+
 ## 0.15.0
 
 A top toaster moves beside an open side panel, so a toast no longer covers the panel's heading. Every element and class

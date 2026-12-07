@@ -56,13 +56,10 @@ sheen-side-panel.sheen-headed .sheen-panel-body{display:flex;flex-direction:colu
 sheen-side-panel.sheen-headed .sheen-panel-body>:is(.sheen-filter-footer,.sheen-panel-foot){margin-block-start:auto}
 sheen-side-panel.sheen-headed .sheen-panel-body:has(>.sheen-filter-footer){padding-block-end:0}
 
-/* small tables: 16px checkboxes in the accent, though not a switch (0.8.0: role="switch" or the kit's .sheen-switch keeps
-   its own size; :where keeps the 0.7 specificity); a busy table (aria-busy) is one solid placeholder block that breathes */
-.sheen-table.sheen-small input[type="checkbox"]:where(:not([role="switch"],.sheen-switch input)){inline-size:16px;block-size:16px;accent-color:var(--sheen-accent)}
-.sheen-table[aria-busy="true"] :is(th,td){color:transparent;background:var(--sheen-track);border-color:transparent;border-radius:7px}
-.sheen-table[aria-busy="true"] :is(th,td)>:not(input){visibility:hidden}
-@media (prefers-reduced-motion: no-preference){.sheen-table[aria-busy="true"]{animation:sheen-busy 1.4s ease-in-out infinite}}
-@keyframes sheen-busy{50%{opacity:.55}}
+/* small tables: checkboxes of --sheen-size-check (16px) in the accent, though not a switch (0.8.0: role="switch" or the kit's .sheen-switch keeps
+   its own size; :where keeps the 0.7 specificity). A busy table (aria-busy) draws shimmer bars in its cells: 26-shimmer.css
+   (0.16.0; up to 0.15.0 every cell was one solid block that breathed) */
+.sheen-table.sheen-small input[type="checkbox"]:where(:not([role="switch"],.sheen-switch input)){inline-size:var(--sheen-size-check);block-size:var(--sheen-size-check);accent-color:var(--sheen-accent)}
 
 /* the status block (Flutter sheen's SheenStatusScreen) for a page that is empty, failed, offline or closed to you:
    a glyph in a 72px circle of its tone, a title, words at most 34 characters wide, up to two actions stacked */

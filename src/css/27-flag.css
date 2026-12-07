@@ -1,0 +1,12 @@
+/* 27-flag.css (0.16.0): a country flag beside words, as a language picker shows one, and the parts a picker menu adds.
+
+   class="sheen-flag sheen-flag-<code>", the code an ISO 3166-1 alpha-2 code in lower case (gb, ae): --sheen-size-flag
+   wide, three quarters of that tall, corners --sheen-radius-flag, a hairline ring so a white stripe shows on a white
+   surface. The drawings are the SVG files in glyphs/flags; build.mjs writes each one into this stylesheet as an image
+   (the .sheen-flag-<code> rules at its end), since Windows draws no emoji flags. A flag never mirrors in a right-to-left
+   page, and it is decorative: the words beside it name the language or the country. */
+.sheen-flag{display:inline-block;flex:none;vertical-align:middle;inline-size:var(--sheen-size-flag);block-size:calc(var(--sheen-size-flag) * 3 / 4);border-radius:var(--sheen-radius-flag);background:center/cover no-repeat;box-shadow:inset 0 0 0 1px var(--sheen-separator)}
+/* a menu item that is one choice of several (checked, menuitemradio): the current one ends in a check in the accent text
+   colour; a shortcut of several keys ends the line as one group */
+.sheen-menu-item>.sheen-menu-check{flex:none;inline-size:16px;block-size:16px;color:var(--sheen-accent-text)}
+.sheen-menu-item>.sheen-keys{flex:none;margin-inline-start:auto}

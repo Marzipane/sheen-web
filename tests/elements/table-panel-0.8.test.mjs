@@ -37,9 +37,9 @@ test('side panel: the element keeps both classes when it starts', () => {
   assert.ok(panel.matches('sheen-side-panel.sheen-wide'));
 });
 
-test('small tables: 16px checkboxes, but a switch keeps its own size', () => {
+test('small tables: 16px checkboxes (--sheen-size-check), but a switch keeps its own size', () => {
   const sel = '.sheen-table.sheen-small input[type="checkbox"]:where(:not([role="switch"],.sheen-switch input))';
-  assert.equal(rule(sel), sel + '{inline-size:16px;block-size:16px;accent-color:var(--sheen-accent)}');
+  assert.equal(rule(sel), sel + '{inline-size:var(--sheen-size-check);block-size:var(--sheen-size-check);accent-color:var(--sheen-accent)}');
   // the rule no longer hits every checkbox in a small table
   assert.ok(!css.includes('.sheen-table.sheen-small input[type="checkbox"]{'));
   const w = page('<table class="sheen-table sheen-small"><tr><td><input type="checkbox" aria-label="Select"></td>'
