@@ -44,12 +44,13 @@
    short line at the cell's end padding), avatar (a circle as big as the table's avatars, the name's line after it),
    image (a tile as tall as an avatar, --sheen-skeleton-aspect wide), check (a checkbox's square where the box stands) or
    none (nothing). A cell without the option over rows already on screen (a list that loads again) takes its kind from
-   what it holds: a checkbox, a pill or a badge, an avatar, an image, or .sheen-num digits; else it is text. A number
+   what it holds: a checkbox, a pill or a badge, an avatar (its photo too), an image, or .sheen-num digits; else it is text. A number
    cell and a .sheen-end cell keep their shape at the end; .sheen-num digits without .sheen-end keep theirs at the start. A row's sticky end cell (its ••• menu) stays empty, and no box in a busy row stays
-   live: give the head's box `disabled` until the rows come. --sheen-cell-padding-inline repeats the cells' start
-   padding of each table size, for the shapes. */
-.sheen-table{--sheen-cell-padding-inline:10px;--sheen-table-pill:var(--sheen-size-pill);--sheen-table-avatar:var(--sheen-size-avatar-s)}
-.sheen-table.sheen-small{--sheen-cell-padding-inline:14px;--sheen-table-pill:var(--sheen-size-pill-small)}
+   live: give the head's box `disabled` until the rows come. --sheen-cell-padding-inline is the cells' start padding of
+   each table size, from the tokens the cells' own padding reads, for the shapes. sheen-elements (99-api.js) keeps a
+   busy table's rows out of the accessibility tree and says its name once. */
+.sheen-table{--sheen-cell-padding-inline:var(--sheen-size-table-padding);--sheen-table-pill:var(--sheen-size-pill);--sheen-table-avatar:var(--sheen-size-avatar-s)}
+.sheen-table.sheen-small{--sheen-cell-padding-inline:var(--sheen-size-table-small-padding);--sheen-table-pill:var(--sheen-size-pill-small)}
 .sheen-table.sheen-small.sheen-tight{--sheen-cell-padding-inline:var(--sheen-size-table-tight-padding)}
 .sheen-table[aria-busy="true"] td{color:transparent;--sheen-skeleton-indent:0px;--sheen-skeleton-start:calc(var(--sheen-cell-padding-inline) + var(--sheen-skeleton-indent));--sheen-skeleton-end:auto;--sheen-skeleton-width:var(--sheen-skeleton-share);--sheen-skeleton-height:var(--sheen-size-skeleton-line);--sheen-skeleton-radius:calc(var(--sheen-size-skeleton-line) / 2)}
 /* the shapes sit on the row's middle, in a wrapping table (top-aligned cells) as well */
@@ -74,7 +75,7 @@
 .sheen-table[aria-busy="true"] td:is([data-skeleton="number"],:not([data-skeleton]).sheen-num){--sheen-skeleton-width:calc(var(--sheen-size-skeleton-number) * var(--sheen-skeleton-vary))}
 /* a checkbox stands a little in from the padding, by the browser's own margin: the square stands where the box will */
 .sheen-table[aria-busy="true"] td:is([data-skeleton="check"],:not([data-skeleton]):has(input[type="checkbox"])){--sheen-skeleton-indent:var(--sheen-space-xs);--sheen-skeleton-width:var(--sheen-size-check);--sheen-skeleton-height:var(--sheen-size-check);--sheen-skeleton-radius:var(--sheen-radius-check)}
-.sheen-table[aria-busy="true"] td:is([data-skeleton="image"],:not([data-skeleton]):has(img)){--sheen-skeleton-width:calc(var(--sheen-table-avatar) * (var(--sheen-skeleton-aspect,4 / 3)));--sheen-skeleton-height:var(--sheen-table-avatar);--sheen-skeleton-radius:var(--sheen-radius-avatar-s)}
+.sheen-table[aria-busy="true"] td:is([data-skeleton="image"],:not([data-skeleton]):has(img):not(:has(.sheen-avatar))){--sheen-skeleton-width:calc(var(--sheen-table-avatar) * (var(--sheen-skeleton-aspect,4 / 3)));--sheen-skeleton-height:var(--sheen-table-avatar);--sheen-skeleton-radius:var(--sheen-radius-avatar-s)}
 .sheen-table[aria-busy="true"] td:is([data-skeleton="avatar"],:not([data-skeleton]):has(.sheen-avatar)){--sheen-skeleton-indent:calc(var(--sheen-table-avatar) + var(--sheen-space-s))}
 .sheen-table[aria-busy="true"] td:is([data-skeleton="avatar"],:not([data-skeleton]):has(.sheen-avatar))::before{content:"";position:absolute;inset-inline-start:var(--sheen-cell-padding-inline);inset-block:0;margin-block:auto;inline-size:var(--sheen-table-avatar);block-size:var(--sheen-table-avatar);border-radius:50%}
 

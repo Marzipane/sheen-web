@@ -35,13 +35,20 @@ working; a busy table and a skeleton look different (below).
   as `<sheen-avatar size="s">`, the name's line after it), `image` (a tile as tall as that avatar, at
   `--sheen-skeleton-aspect`), `check` (a checkbox's square where the box stands) or `none`. A pill's and a number's
   width changes from row to row too. Without the option, over rows already on screen, a cell takes its kind from what it
-  holds: a checkbox, a pill or a badge, an avatar, an image, `.sheen-num` digits, else text. A `.sheen-end` cell keeps
+  holds: a checkbox, a pill or a badge, an avatar (with its photo), an image, `.sheen-num` digits, else text. A `.sheen-end` cell keeps
   its shape at the end, and a row's sticky end cell (`.sheen-pin-end`) stays empty. Up to 0.15.0 every cell, the
   head's too, turned into one solid block that breathed; the `sheen-busy` keyframes are gone.
 - No box in a busy row stays live: a row's checkbox hides behind its square. The head's box stays; give it `disabled`
   until the rows come.
-- `--sheen-cell-padding-inline` repeats each table size's start padding (10px, 14px in `sheen-small`, the tight
-  token in `sheen-tight`), so a shape starts where the content does.
+- Screen readers skip a busy table's rows: with sheen-elements on the page, each `tbody` of a `.sheen-table` with
+  `aria-busy="true"` is `inert` until the table is no longer busy, so blank first-load cells and old values under the
+  shapes are out of the accessibility tree, out of Tab and out of reach of a press. A `tbody` the page made inert
+  itself stays as the page left it. One polite status line (`role="status"`, visually hidden) says the busy table's
+  `aria-label` ("Loading") once when a table starts to load, and empties when none is busy.
+- New tokens `--sheen-size-table-padding` (10px) and `--sheen-size-table-small-padding` (14px): a table cell's start
+  and end padding, plain and `sheen-small`. The cells, the small head and its sort buttons read them, and so does
+  `--sheen-cell-padding-inline` (the tight token in `sheen-tight`), so a shape starts where the content does. The
+  paddings stay 10px and 14px.
 - With less motion (`prefers-reduced-motion`) the band and the sweep stop; the shapes stay.
 
 ### Keys
@@ -52,12 +59,16 @@ working; a busy table and a skeleton look different (below).
 - In the app bar's `.sheen-search-trigger`, a `.sheen-keys` group keeps its own width at the end and stays on a narrow
   window, as a single cap did. The search's words still stretch, and still hide there.
 - `<sheen-command-palette>` and `<sheen-menu-button>`: an item's `shortcut` takes a list, `["G", "H"]`, drawn as one
-  `.sheen-keys.sheen-plus` group at the end of the row. A string stays one cap. In the menu, `aria-keyshortcuts` reads
-  `G+H`.
+  `.sheen-keys.sheen-plus` group at the end of the row. A string stays one cap. In the menu, `aria-keyshortcuts` names
+  one key (`E`) or modifiers joined to one key in ARIA's names (`["Ctrl", "S"]` is `Control+S`, `⌘` is `Meta`). Two
+  keys that are not modifiers get none: ARIA reads `G+H` as both at once and `G H` as two shortcuts, G or H. The
+  caps say it in the item's words.
 - The palette's `hotkey` listens on the way down (capture), so a field or a page handler that stops the key can't keep
-  Ctrl K from it, and the browser's own Ctrl K search never opens. It reads the K by its place on the keyboard
-  (`KeyK`): an Arabic or a Russian layout opens the palette too, and Ctrl Shift K or Ctrl Alt K stay other shortcuts. A
-  keyboard that sends no place falls back on the key code and the letter.
+  Ctrl K from it, and the browser's own Ctrl K search never opens. A Latin K counts wherever the layout puts it
+  (Dvorak, Colemak), and another Latin letter on the K's place stays that letter's shortcut (Dvorak's Ctrl T opens a
+  tab). A key of another script counts by its place on the keyboard (`KeyK`): an Arabic or a Russian layout opens the
+  palette too. Ctrl Shift K or Ctrl Alt K stay other shortcuts. A keyboard that sends no place falls back on the key
+  code.
 - `sheenElements.isCommandKey(event)` runs that same test, for a page that makes its palette on the first press and has
   to stop that press itself.
 
@@ -83,11 +94,12 @@ working; a busy table and a skeleton look different (below).
 - `tests/elements/kit-0.16.test.mjs`: the tokens in both themes, the shimmer and its frame rule, Arabic and less
   motion, each shape's size from its part's token, the busy table's shapes per column kind, from the option and from
   what a cell holds, their widths, the padding they start on, the plus between caps, list shortcuts
-  in the palette and the menu, Ctrl K and ⌘K from a field, past a handler that stops the key, on Arabic and Russian
-  layouts and with no key place, `isCommandKey`, both flags, the flag button, checked items and the moon. The version
+  in the palette and the menu and their `aria-keyshortcuts`, Ctrl K and ⌘K from a field, past a handler that stops the
+  key, on Arabic, Russian, Dvorak and Colemak layouts and with no key place, `isCommandKey`, a busy table's inert rows
+  and its one status line, the padding tokens, both flags, the flag button, checked items and the moon. The version
   check moved there from `toaster-0.15.test.mjs`.
-- The 0.7 and 0.8 tests that pinned the busy table's solid cells, its live boxes, the 16px checkbox and `.sheen-keys`
-  now check the 0.16.0 rules.
+- The 0.7 and 0.8 tests that pinned the busy table's solid cells, its live boxes, the 16px checkbox, the small cells'
+  14px padding and `.sheen-keys` now check the 0.16.0 rules.
 - `tests/size/shimmer.html` draws a card with a photo, a person's card, a table loading for the first time with a shape
   per column, three rows on screen loading again (`?loaded=1` shows them as they are), key caps and a header with the
   theme and flag buttons, in English and Arabic, light and dark, for a look in a browser.

@@ -26,7 +26,7 @@ const KIND = {
   badge: ':is([data-skeleton="badge"],:not([data-skeleton]):has(.sheen-pill,.sheen-badge))',
   number: ':is([data-skeleton="number"],:not([data-skeleton]).sheen-num)',
   check: ':is([data-skeleton="check"],:not([data-skeleton]):has(input[type="checkbox"]))',
-  image: ':is([data-skeleton="image"],:not([data-skeleton]):has(img))',
+  image: ':is([data-skeleton="image"],:not([data-skeleton]):has(img):not(:has(.sheen-avatar)))',
   avatar: ':is([data-skeleton="avatar"],:not([data-skeleton]):has(.sheen-avatar))',
 };
 const FACE = BUSY + KIND.avatar + '::before';
@@ -168,17 +168,25 @@ test('a busy table: a shape per column kind, each the size of what the cell will
   for (const d of ['content:""', 'position:absolute', 'inset-inline-start:var(--sheen-cell-padding-inline)', 'inset-block:0', 'margin-block:auto',
     'inline-size:var(--sheen-table-avatar)', 'block-size:var(--sheen-table-avatar)', 'border-radius:50%']) assert.ok(face.includes(d), d);
   // the table's own pill and avatar sizes: the small pill in a small table
-  has('.sheen-table{--sheen-cell-padding-inline:10px;--sheen-table-pill:var(--sheen-size-pill);--sheen-table-avatar:var(--sheen-size-avatar-s)}');
-  has('.sheen-table.sheen-small{--sheen-cell-padding-inline:14px;--sheen-table-pill:var(--sheen-size-pill-small)}');
+  has('.sheen-table{--sheen-cell-padding-inline:var(--sheen-size-table-padding);--sheen-table-pill:var(--sheen-size-pill);--sheen-table-avatar:var(--sheen-size-avatar-s)}');
+  has('.sheen-table.sheen-small{--sheen-cell-padding-inline:var(--sheen-size-table-small-padding);--sheen-table-pill:var(--sheen-size-pill-small)}');
   has(':is(.sheen-pill.sheen-small,.sheen-table.sheen-small .sheen-pill){block-size:var(--sheen-size-pill-small);');
   // the kinds come after the plain cell, and each outranks it
   for (const k of Object.values(KIND)) assert.ok(css.indexOf('}' + BUSY + k + '{') > css.indexOf('}' + BUSY + '{color:transparent'), k);
 });
 
-test('the shape starts where the words start: --sheen-cell-padding-inline repeats each table size\'s cell padding', () => {
-  // the start padding of the plain, small and tight cells, as their own rules give it
-  assert.match(css, /\.sheen-table td\{padding:10px;/);
-  assert.match(css, /\.sheen-table\.sheen-small td\{padding:10px 14px;/);
+test('the shape starts where the words start: the cells and --sheen-cell-padding-inline read the same padding tokens', () => {
+  assert.equal(tokens.size.tablePadding, 10);
+  assert.equal(tokens.size.tableSmallPadding, 14);
+  const root = css.match(/:root\{[^}]*\}/)[0];
+  for (const v of ['--sheen-size-table-padding:10px', '--sheen-size-table-small-padding:14px']) assert.ok(root.includes(v), v);
+  // the start padding of the plain, small and tight cells, as their own rules give it, from the tokens
+  assert.match(css, /\.sheen-table td\{padding:10px var\(--sheen-size-table-padding\);/);
+  assert.match(css, /\.sheen-table th\{[^}]*padding:8px var\(--sheen-size-table-padding\);/);
+  assert.match(css, /\.sheen-table\.sheen-small td\{padding:10px var\(--sheen-size-table-small-padding\);/);
+  assert.match(css, /\.sheen-table\.sheen-small th\{[^}]*padding:10px var\(--sheen-size-table-small-padding\);/);
+  // no rule of the shimmer repeats a cell padding as a number
+  assert.ok(!/--sheen-cell-padding-inline:\d/.test(css));
   has('.sheen-table.sheen-small.sheen-tight:is(th,td):where(:not(.sheen-pin-end,:has(>.sheen-sort-button))){padding-inline:var(--sheen-size-table-tight-padding)}');
   has('.sheen-table.sheen-small.sheen-tight{--sheen-cell-padding-inline:var(--sheen-size-table-tight-padding)}');
 });
@@ -190,11 +198,12 @@ test('a busy table in a page: each cell takes its kind from its column option, e
     <td data-skeleton="image">&nbsp;</td><td data-skeleton="number">&nbsp;</td><td data-skeleton="none">&nbsp;</td><td class="sheen-pin-end"></td></tr>
     <tr><td><span><input type="checkbox"></span></td><td><span class="sheen-avatar-name"><span class="sheen-avatar"></span><b>A</b></span></td>
     <td><span class="sheen-pill">On</span></td><td><img alt=""></td><td class="sheen-num sheen-end">12</td><td>Words</td><td class="sheen-pin-end">…</td></tr>
-    <tr><td data-skeleton="text"><input type="checkbox"></td><td class="sheen-num">3</td><td class="sheen-end">Late</td><td></td><td></td><td></td><td></td></tr></tbody></table>`);
+    <tr><td data-skeleton="text"><input type="checkbox"></td><td class="sheen-num">3</td><td class="sheen-end">Late</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td><span class="sheen-avatar-name"><span class="sheen-avatar"><span>A</span><img alt=""></span><b>A</b></span></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>`);
   const kindOf = (td) => Object.keys(KIND).filter((k) => td.matches(BUSY + KIND[k]));
   const shaped = (td) => td.matches(CELL_SHAPE.replace('::after', ''));
   const atEnd = (td) => td.matches(BUSY + ':is(.sheen-end,[data-skeleton="number"])');
-  const [given, held, other] = [...w.document.querySelectorAll('tbody tr')].map((tr) => [...tr.children]);
+  const [given, held, other, photo] = [...w.document.querySelectorAll('tbody tr')].map((tr) => [...tr.children]);
   // the column option
   assert.deepEqual(given.map(kindOf), [['check'], ['avatar'], ['badge'], ['image'], ['number'], [], []]);
   assert.deepEqual(given.map(shaped), [true, true, true, true, true, false, false], 'none and the row menu draw nothing');
@@ -205,6 +214,8 @@ test('a busy table in a page: each cell takes its kind from its column option, e
   // the option wins over the content; .sheen-num digits stay at the start without .sheen-end; .sheen-end text goes to the end
   assert.deepEqual(other.slice(0, 3).map(kindOf), [[], ['number'], []]);
   assert.deepEqual(other.slice(0, 3).map(atEnd), [false, false, true]);
+  // an avatar with its photo is a person: a circle and the name's line, not a photo tile where the name goes
+  assert.deepEqual(kindOf(photo[0]), ['avatar']);
 });
 
 test('key caps joined by a plus: .sheen-keys.sheen-plus, the plus outside the caps in the tertiary colour', () => {
@@ -282,8 +293,14 @@ test('the hotkey finds the K by its place: an Arabic or a Russian layout opens i
     assert.equal(p.isOpen, true, key);
     p.close();
   }
-  // a K typed on another key's place (a Dvorak layout's K) is that other key
-  assert.equal(press(w, body, { key: 'k', code: 'KeyV', ctrlKey: true }).defaultPrevented, false);
+  // a Latin K wherever the layout puts it: Dvorak's K sits on V's place, Colemak's on N's
+  for (const code of ['KeyV', 'KeyN']) {
+    assert.equal(press(w, body, { key: 'k', code, ctrlKey: true }).defaultPrevented, true, code);
+    assert.equal(p.isOpen, true, code);
+    p.close();
+  }
+  // and another Latin letter on the K's place is that letter's shortcut: Dvorak's Ctrl T opens a tab
+  assert.equal(press(w, body, { key: 't', code: 'KeyK', ctrlKey: true }).defaultPrevented, false, 'Dvorak Ctrl T');
   assert.equal(press(w, body, { key: 'K', code: 'KeyK', ctrlKey: true, shiftKey: true }).defaultPrevented, false, 'Ctrl Shift K');
   assert.equal(press(w, body, { key: 'k', code: 'KeyK', ctrlKey: true, altKey: true }).defaultPrevented, false, 'Ctrl Alt K');
   assert.equal(press(w, body, { key: 'k', code: 'KeyK' }).defaultPrevented, false, 'K alone is typing');
@@ -310,6 +327,9 @@ test('sheenElements.isCommandKey: the same test for a page that makes its palett
   assert.equal(is({ key: 'ن', code: 'KeyK', metaKey: true }), true);
   assert.equal(is({ key: 'k', code: 'KeyK', ctrlKey: true, shiftKey: true }), false);
   assert.equal(is({ key: 'j', code: 'KeyJ', ctrlKey: true }), false);
+  assert.equal(is({ key: 'k', code: 'KeyV', ctrlKey: true }), true, 'Dvorak');
+  assert.equal(is({ key: 'K', code: 'KeyN', metaKey: true }), true, 'Colemak, caps lock');
+  assert.equal(is({ key: 't', code: 'KeyK', ctrlKey: true }), false, 'Dvorak T');
   assert.equal(is({ key: 'k', code: 'KeyK' }), false);
 });
 
@@ -388,11 +408,64 @@ test('the menu button: an item without checked stays a plain menuitem; a shortcu
   const [go, plain] = m.querySelectorAll('.sheen-menu-item');
   assert.equal(go.getAttribute('role'), 'menuitem');
   assert.equal(go.hasAttribute('aria-checked'), false);
-  assert.equal(go.getAttribute('aria-keyshortcuts'), 'G+B');
+  // two keys that are not modifiers have no aria-keyshortcuts: "G+B" says both at once, "G B" two shortcuts, G or B
+  assert.equal(go.hasAttribute('aria-keyshortcuts'), false);
   assert.deepEqual([...go.lastElementChild.querySelectorAll('kbd')].map((k) => k.textContent), ['G', 'B']);
   assert.ok(go.lastElementChild.matches('.sheen-keys.sheen-plus'));
   assert.equal(plain.outerHTML.includes('sheen-menu-words'), false, 'a plain item is its label alone, as before');
   has('.sheen-menu-item>.sheen-keys{flex:none;margin-inline-start:auto}');
+});
+
+test('aria-keyshortcuts: one key, or modifiers joined to one key in ARIA\'s names; none for two keys that are not modifiers', () => {
+  const w = page('<sheen-menu-button label="More"></sheen-menu-button>');
+  const m = w.document.querySelector('sheen-menu-button');
+  m.items = [{ id: 'e', label: 'Edit', shortcut: 'E' }, { id: 's', label: 'Save', shortcut: ['Ctrl', 'S'] },
+    { id: 'p', label: 'Print', shortcut: ['⌘', 'Shift', 'P'] }, { id: 'g', label: 'Go', shortcut: ['G', 'B'] }];
+  m.open();
+  const names = [...m.querySelectorAll('.sheen-menu-item')].map((r) => r.getAttribute('aria-keyshortcuts'));
+  assert.deepEqual(names, ['E', 'Control+S', 'Meta+Shift+P', null]);
+});
+
+test('a busy table: its rows leave the accessibility tree and Tab while it loads, and its name is said once', async () => {
+  const w = page(`<table class="sheen-table" id="a" aria-busy="true" aria-label="Loading"><thead><tr><th>Name</th></tr></thead>
+    <tbody><tr><td>&nbsp;</td></tr></tbody></table>
+    <table class="sheen-table" id="b"><tbody inert><tr><td>Marina</td></tr></tbody></table>
+    <table class="sheen-table" id="c"><tbody><tr><td>Deira</td></tr></tbody></table>`);
+  const tick = () => new Promise((r) => w.setTimeout(r, 0));
+  const [a, b, c] = ['a', 'b', 'c'].map((id) => w.document.getElementById(id));
+  const status = () => w.document.querySelector('[data-sheen-busy-status]');
+  // on load: the busy table's rows are inert, its head is not, and one polite line says its name
+  assert.equal(a.tBodies[0].hasAttribute('inert'), true);
+  assert.equal(a.tHead.hasAttribute('inert'), false);
+  assert.equal(status().getAttribute('role'), 'status');
+  assert.ok(status().classList.contains('sheen-visually-hidden'));
+  assert.equal(status().textContent, 'Loading');
+  // a table that loads again (rows on screen) goes the same way, and a second busy table adds no second line
+  c.setAttribute('aria-busy', 'true');
+  await tick();
+  assert.equal(c.tBodies[0].hasAttribute('inert'), true);
+  assert.equal(w.document.querySelectorAll('[data-sheen-busy-status]').length, 1);
+  assert.equal(status().textContent, 'Loading');
+  // the answer comes: the rows are back, and the line empties once no table is busy
+  a.removeAttribute('aria-busy');
+  await tick();
+  assert.equal(a.tBodies[0].hasAttribute('inert'), false);
+  assert.equal(status().textContent, '', 'c has no name of its own to say');
+  c.setAttribute('aria-busy', 'false');
+  await tick();
+  assert.equal(c.tBodies[0].hasAttribute('inert'), false);
+  // a tbody the page made inert itself stays as the page left it
+  b.setAttribute('aria-busy', 'true');
+  await tick();
+  b.removeAttribute('aria-busy');
+  await tick();
+  assert.equal(b.tBodies[0].hasAttribute('inert'), true);
+  // rows added to a busy table later (a page that draws its placeholder rows after the table) are inert too
+  a.setAttribute('aria-busy', 'true');
+  a.appendChild(w.document.createElement('tbody'));
+  await tick();
+  assert.deepEqual([...a.tBodies].map((t) => t.hasAttribute('inert')), [true, true]);
+  assert.equal(status().textContent, 'Loading');
 });
 
 test('a moon glyph for the dark theme, drawn as the stroke icons are', () => {

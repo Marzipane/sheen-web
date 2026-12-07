@@ -106,8 +106,8 @@
 .sheen-stat-note.sheen-warning{color:var(--sheen-warning)}
 .sheen-stat-note.sheen-danger{color:var(--sheen-danger)}
 .sheen-table{inline-size:100%;border-collapse:collapse;font-size:15px}
-.sheen-table th{text-align:start;font-size:12.5px;font-weight:600;color:var(--sheen-text-secondary);padding:8px 10px;border-block-end:1px solid var(--sheen-separator)}
-.sheen-table td{padding:10px;border-block-end:1px solid var(--sheen-separator);vertical-align:middle}
+.sheen-table th{text-align:start;font-size:12.5px;font-weight:600;color:var(--sheen-text-secondary);padding:8px var(--sheen-size-table-padding);border-block-end:1px solid var(--sheen-separator)}
+.sheen-table td{padding:10px var(--sheen-size-table-padding);border-block-end:1px solid var(--sheen-separator);vertical-align:middle}
 .sheen-table-wrap{overflow-x:auto;position:relative}
 .sheen-badge{display:inline-flex;align-items:center;gap:6px;block-size:var(--sheen-size-pill);padding-inline:10px;border-radius:calc(var(--sheen-size-pill) / 2);font-size:12.5px;font-weight:700;white-space:nowrap;background:var(--sheen-tonal);color:var(--sheen-text-secondary)}
 .sheen-badge::before{content:"";inline-size:7px;block-size:7px;border-radius:50%;background:currentColor}

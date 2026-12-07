@@ -51,7 +51,7 @@ test('small menus are 250px to 320px wide; an item with a description lines its 
 });
 
 test('small cells stay on one line up to 260px with an ellipsis; .sheen-wrap wraps them; checkboxes keep their own margin', () => {
-  has('.sheen-table.sheen-small td{padding:10px 14px;border-block-end:0;border-block-start:1px solid var(--sheen-separator);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-inline-size:260px}');
+  has('.sheen-table.sheen-small td{padding:10px var(--sheen-size-table-small-padding);border-block-end:0;border-block-start:1px solid var(--sheen-separator);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-inline-size:260px}');
   has('.sheen-table.sheen-small.sheen-wrap:is(th,td){white-space:normal}');
   has('.sheen-table.sheen-small.sheen-wrap td{max-inline-size:none;vertical-align:top;overflow-wrap:break-word}');
   // 0.8.0: a switch in a small table keeps its own size

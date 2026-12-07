@@ -67,9 +67,15 @@ function keyCaps(shortcut) {
   return group;
 }
 
-// A shortcut as aria-keyshortcuts reads it (0.16.0): a list joins its keys with "+".
+// A shortcut as aria-keyshortcuts reads it (0.16.0): one key, or modifiers joined to one key with "+" (Ctrl K is
+// "Control+K"). ARIA has no way to name two keys that are not modifiers: "G+B" says both at once and "G B" two shortcuts,
+// G or B. Such a list gets no aria-keyshortcuts (null); its caps say it in the item's own words.
+var ARIA_MODIFIERS = { Ctrl: 'Control', Control: 'Control', Shift: 'Shift', Alt: 'Alt', Option: 'Alt', Cmd: 'Meta', '⌘': 'Meta', Meta: 'Meta' };
 function keyNames(shortcut) {
-  return Array.isArray(shortcut) ? shortcut.join('+') : shortcut;
+  if (!Array.isArray(shortcut)) return shortcut;
+  var mods = shortcut.slice(0, -1);
+  if (!mods.every(function (k) { return Object.prototype.hasOwnProperty.call(ARIA_MODIFIERS, k); })) return null;
+  return mods.map(function (k) { return ARIA_MODIFIERS[k]; }).concat(shortcut.slice(-1)).join('+');
 }
 
 // A country's flag (0.16.0): the .sheen-flag image of an ISO 3166-1 alpha-2 code ("gb", "ae"), decorative.
@@ -77,13 +83,15 @@ function flag(code) {
   return h('span', { class: 'sheen-flag sheen-flag-' + String(code).toLowerCase(), 'aria-hidden': 'true' });
 }
 
-// Ctrl K, or ⌘K on a Mac (0.16.0): the key by its place on the keyboard (KeyK), so an Arabic or Russian layout counts too.
-// A keyboard that sends no place (some remote desktops and virtual keyboards) falls back on the key code and the letter.
-// Shift and Alt make it another shortcut.
+// Ctrl K, or ⌘K on a Mac (0.16.0). A Latin letter names the K wherever a layout puts it (Dvorak, Colemak), and another
+// Latin letter is that letter's shortcut (Dvorak's T on the K's place opens a tab). A key of another script (an Arabic or
+// Russian layout) counts by its place on the keyboard, KeyK; a keyboard that sends no place (some remote desktops and
+// virtual keyboards) by the key code. Shift and Alt make it another shortcut.
 function isCommandKey(e) {
   if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey) return false;
+  if (typeof e.key === 'string' && /^[a-z]$/i.test(e.key)) return e.key === 'k' || e.key === 'K';
   if (e.code && e.code !== 'Unidentified') return e.code === 'KeyK';
-  return e.keyCode === 75 || e.key === 'k' || e.key === 'K';
+  return e.keyCode === 75;
 }
 
 // An SVG element with its attributes (0.11.0).
@@ -3961,6 +3969,10 @@ define('sheen-chart', SheenChart);
 //   it (0.16.0): a page that makes its palette on the first press calls preventDefault() on that press itself.
 //   sheenElements.paintRange(input) sets --sheen-range-fill from the value; every <input class="sheen-range"> on the
 //   page is painted this way on its own (when added and on each input), so the filled part follows the thumb.
+//   A busy table (0.16.0): while a .sheen-table has aria-busy="true", its rows hold shimmer shapes or old values, so each
+//   of its tbody is inert (out of the accessibility tree, out of Tab and presses) until the table is no longer busy; a
+//   tbody the page made inert itself stays as the page left it. One polite status line (role status, visually hidden)
+//   says the busy table's aria-label ("Loading") once when a table starts to load, and empties when none is busy.
 function paintRange(r) {
   var min = parseFloat(r.min), max = parseFloat(r.max), v = parseFloat(r.value);
   if (isNaN(min)) min = 0;
@@ -3979,6 +3991,33 @@ if (window.MutationObserver) {
   }).observe(document.documentElement, { childList: true, subtree: true });
 }
 if (document.body) paintRangesIn(document.body);
+
+var busyBodies = [], busyStatus = null;
+function syncBusyTables() {
+  var busy = Array.prototype.slice.call(document.querySelectorAll('.sheen-table[aria-busy="true"]'));
+  var bodies = [];
+  busy.forEach(function (t) {
+    Array.prototype.forEach.call(t.tBodies, function (b) {
+      bodies.push(b);
+      if (!b.hasAttribute('inert')) { b.setAttribute('inert', ''); busyBodies.push(b); }
+    });
+  });
+  busyBodies = busyBodies.filter(function (b) {
+    if (b.isConnected && bodies.indexOf(b) >= 0) return true;
+    b.removeAttribute('inert');
+    return false;
+  });
+  var named = busy.filter(function (t) { return t.getAttribute('aria-label'); })[0];
+  var words = named ? named.getAttribute('aria-label') : '';
+  if (!busyStatus && !words) return;
+  if (!busyStatus) { busyStatus = h('div', { role: 'status', class: 'sheen-visually-hidden', 'data-sheen-busy-status': '' }); document.body.appendChild(busyStatus); }
+  if (!busyStatus.isConnected) document.body.appendChild(busyStatus);
+  if (busyStatus.textContent !== words) busyStatus.textContent = words;
+}
+if (window.MutationObserver) {
+  new MutationObserver(syncBusyTables).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-busy', 'aria-label'] });
+}
+if (document.body) syncBusyTables();
 
 window.sheenElements = {
   version: VERSION,
