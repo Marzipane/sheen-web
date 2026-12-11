@@ -32,10 +32,10 @@ unchanged; a page with head buttons sees its top toasts move under them.
 
 ### Tests
 
-- `tests/browser/kit-0.16.3.test.mjs` (Chromium, 45 tests) on two new fixtures, `tests/size/toaster-head.html` and
+- `tests/browser/kit-0.16.3.test.mjs` (Chromium, 47 tests) on two new fixtures, `tests/size/toaster-head.html` and
   `tests/size/select-wrap.html`, in English light and Arabic dark: the toast under the head at 600, 1024, 1280, 1440, 1920
   and 2560px, with no head buttons, beside an open side panel and over a page drawn scrolled; a toast after the page
-  scrolls 80, 148 and 400px, after a page drawn scrolled is scrolled back up, after the window narrows, a second toast
+  scrolls 80, 148 and 400px, after a page drawn 40 or 300px scrolled is scrolled back up, after the window narrows, a second toast
   while the first is up; two heads, a head low in the window and below the fold, a window too short; the select and the
   lookup with `wrap` (a long value, a long placeholder, a Filters panel control) and the select without it. Three more
   read the docs pages, which load the minified bundle: the toast of `docs/app-page.html` in English and Arabic, and the

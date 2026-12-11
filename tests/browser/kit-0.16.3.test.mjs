@@ -152,19 +152,22 @@ for (const [name, query] of VARIANTS) {
     });
   }
 
-  test(`toaster, a page drawn scrolled and then scrolled back up, ${name}: the next toast clears the head's •••`, async () => {
-    const page = await open('tests/size/toaster-head.html', '?scroll=40' + query, { width: 1440, height: 1000 });
-    try {
-      const first = await toastPlace(page);
-      near(first.toast.y, under(first, first.actions), 'the toast over the scrolled page');
-      await clearToasts(page);
-      await scrollTo(page, 0);
-      await toastNow(page);
-      const s = await toastPlace(page);
-      near(s.toast.y, s.actions.bottom + s.m, 'the toast after scrolling back');
-      clear(s);
-    } finally { await page.close(); }
-  });
+  // 40px leaves the head's actions in the window at the first draw, 300px takes the head out of sight
+  for (const scroll of [40, 300]) {
+    test(`toaster, a page drawn ${scroll}px scrolled and then scrolled back up, ${name}: the next toast clears the head's •••`, async () => {
+      const page = await open('tests/size/toaster-head.html', `?scroll=${scroll}` + query, { width: 1440, height: 1000 });
+      try {
+        const first = await toastPlace(page);
+        near(first.toast.y, under(first, first.actions), 'the toast over the scrolled page');
+        await clearToasts(page);
+        await scrollTo(page, 0);
+        await toastNow(page);
+        const s = await toastPlace(page);
+        near(s.toast.y, s.actions.bottom + s.m, 'the toast after scrolling back');
+        clear(s);
+      } finally { await page.close(); }
+    });
+  }
 
   test(`toaster, a second toast while the first is up, ${name}: the stack keeps clear of the head and in the window`, async () => {
     const page = await open('tests/size/toaster-head.html', '?x=1' + query, { width: 1440, height: 1000 });
