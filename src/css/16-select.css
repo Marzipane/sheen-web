@@ -69,3 +69,10 @@ sheen-lookup[variant="control"] .sheen-select-value,sheen-select[variant="contro
 /* the hidden attribute hides the parts, though they set their own display */
 :where(.sheen-select-option,.sheen-select-group,.sheen-select-clear,.sheen-select-empty,.sheen-select-chips,.sheen-select-search)[hidden]{display:none!important}
 /* end 0.8.0 select */
+
+/* 0.16.3 wrap: the value, or the placeholder while nothing is chosen, runs onto as many lines as it needs, so a long one
+   shows whole. The field grows with it and keeps its padding; the chevron and the clear button stay on the field's
+   middle (the field centres its parts), and a value that fits looks as it does without wrap. A word too long for the
+   field breaks rather than running out of it. Without wrap the value stays on one line and a long one ends in an
+   ellipsis, as before. Chips (multiple) already wrap. */
+:is(sheen-select,sheen-lookup)[wrap] :is(.sheen-select-value,.sheen-select-placeholder){white-space:normal;overflow-wrap:anywhere}

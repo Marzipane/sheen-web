@@ -15,7 +15,7 @@
 <div class="sheen-aurora" aria-hidden="true"></div>
 <main class="sheen-container" style="padding-block:32px">
   <header class="sheen-topbar sheen-glass">
-    <h1 class="sheen-topbar-title">sheen elements <span class="sheen-footnote sheen-secondary">0.16.2</span></h1>
+    <h1 class="sheen-topbar-title">sheen elements <span class="sheen-footnote sheen-secondary">0.16.3</span></h1>
     <button class="sheen-button sheen-small" id="theme" type="button">Light / dark</button>
     <button class="sheen-button sheen-small" id="dir" type="button">LTR / RTL</button>
     <button class="sheen-search-trigger" id="openCmd" type="button"><sheen-glyph name="search"></sheen-glyph><span>Command palette</span><kbd class="sheen-kbd">⌘K</kbd></button>
@@ -99,6 +99,10 @@
         <label class="sheen-form-field sheen-small"><span>Teams</span>
           <sheen-select placeholder="Any team" search="Search teams" empty="No matches" clear="Clear" remove="Remove @label">
             <select name="teams" multiple><option value="a" selected>Morning team</option><option value="b" selected>Evening team</option><option value="c">Night team</option></select>
+          </sheen-select></label>
+        <label class="sheen-form-field sheen-small"><span>Review window (wrap, 0.16.3)</span>
+          <sheen-select wrap>
+            <select name="review"><option value="3">3 days</option><option value="7" selected>7 days, to a different reviewer than the first one</option></select>
           </sheen-select></label>
         <label class="sheen-form-field sheen-small"><span>Customer (10 000, searched by the page)</span>
           <sheen-lookup id="customer" name="customer" placeholder="Any customer" search="Search customers" loading="Searching…" empty="No matches" error="Couldn't load the customers" retry="Try again" more="@count of @total shown. Type to narrow" clear="Clear"></sheen-lookup></label>

@@ -1,0 +1,74 @@
+<!doctype html>
+<!-- 0.16.3 a top toaster keeps clear of the page head. An app bar, a content area that scrolls under it, and a page head
+     with its crumbs, a long title, a line and a pill on the start side and its buttons and ••• on the end side, as a
+     record's page has them; a top toaster under the bar at the end edge (--sheen-toaster-top and --sheen-toaster-end
+     as an app shell sets them) with a two-line toast that stays up. ?actions=none leaves the head without buttons,
+     ?open=default opens a side panel, ?scroll=<px> scrolls the content area before the toast comes, ?dir=rtl&theme=dark
+     for Arabic dark, with Arabic words. -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toaster under a page head</title>
+<link rel="stylesheet" href="../../dist/sheen.css">
+<script src="../../dist/sheen-elements.js"></script>
+<style>
+  html, body { margin: 0; block-size: 100%; overflow: hidden; }
+  body { background: var(--sheen-background); display: flex; flex-direction: column; }
+  header { flex: none; block-size: var(--sheen-size-app-bar); display: flex; align-items: center; padding-inline: var(--sheen-space-xxl); background: var(--sheen-surface); }
+  main { flex: 1; min-block-size: 0; overflow: auto; padding: var(--sheen-space-xxl); display: grid; align-content: start; gap: var(--sheen-space-l); }
+  .card { background: var(--sheen-surface); border-radius: var(--sheen-radius-card); padding: var(--sheen-space-l); min-block-size: 300px; }
+  sheen-toaster { --sheen-toaster-top: calc(var(--sheen-size-app-bar) + var(--sheen-space-m)); --sheen-toaster-end: var(--sheen-space-xxl); }
+</style>
+</head>
+<body class="sheen">
+<header><b data-ar="الصفحة">Page</b></header>
+<main>
+  <div class="sheen-page-head" data-size="head">
+    <div class="sheen-page-head-text">
+      <span class="sheen-page-crumbs" data-ar="الفريق › الحالات">Team › Cases</span>
+      <h1 class="sheen-page-title" data-ar="ليلى حداد · متأخرة 34 دقيقة">Layla Haddad · late 34 min</h1>
+      <p class="sheen-page-subtitle" data-ar="الأحد 12 ديسمبر · الزيارة 4521">Sunday 12 December · visit 4521</p>
+      <span class="sheen-pill sheen-warning" data-ar="بانتظار المراجعة">Pending review</span>
+    </div>
+    <div class="sheen-page-head-actions" data-size="actions">
+      <button type="button" class="sheen-button sheen-small" data-ar="انقل إلى حالة السائق">Move to the driver's case</button>
+      <button type="button" class="sheen-button sheen-small sheen-glass-prominent" data-ar="أرسل القرار">Send decision</button>
+      <sheen-menu-button class="sheen-small" glyph="more" label="More" data-ar="المزيد"></sheen-menu-button>
+    </div>
+  </div>
+  <div class="card" data-ar="الخطوات">Steps</div>
+  <div class="card" data-ar="القواعد">Rules</div>
+  <div class="card" data-ar="الملاحظات">Notes</div>
+</main>
+
+<sheen-side-panel id="default" heading="History" close-label="Close" data-ar="السجل">
+  <p class="sheen-secondary" data-ar="سطر تحت العنوان">A line under the heading</p>
+</sheen-side-panel>
+
+<sheen-toaster position="top" close-label="Close" data-size="toaster"></sheen-toaster>
+
+<script>
+  const q = new URLSearchParams(location.search);
+  const ar = q.get('dir') === 'rtl';
+  if (q.get('theme')) document.documentElement.setAttribute('data-theme', q.get('theme'));
+  if (ar) {
+    document.documentElement.setAttribute('dir', 'rtl');
+    document.documentElement.setAttribute('lang', 'ar');
+    for (const el of document.querySelectorAll('[data-ar]')) {
+      if (el.tagName === 'SHEEN-SIDE-PANEL') { el.setAttribute('heading', el.dataset.ar); el.setAttribute('close-label', 'إغلاق'); }
+      else if (el.tagName === 'SHEEN-MENU-BUTTON') el.setAttribute('label', el.dataset.ar);
+      else el.textContent = el.dataset.ar;
+    }
+  }
+  if (q.get('actions') === 'none') document.querySelector('.sheen-page-head-actions').replaceChildren();
+  for (const id of (q.get('open') || '').split(',').filter(Boolean)) document.getElementById(id).open();
+  if (q.get('scroll')) document.querySelector('main').scrollTop = Number(q.get('scroll'));
+  document.querySelector('sheen-toaster').show({
+    title: ar ? 'ليلى حداد معذورة · نُقلت الحالة إلى السائق' : 'Layla Haddad excused · the case moved to the driver',
+    message: ar ? 'تجد الحالة الجديدة في سجل السائق.' : "The new case is in the driver's log.",
+    tone: 'success', glyph: 'check-circle-fill', timeout: 0,
+  });
+</script>
+</body>
+</html>

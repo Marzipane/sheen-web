@@ -1,8 +1,8 @@
 // 0.16.2: closable="false" leaves the side panel's close button out, for a panel whose own buttons close it (an editor with
-// Cancel). Esc, a press on the dim and close() still close it; with closable left out or "true" nothing changes.
+// Cancel). Esc, a press on the dim and close() still close it; with closable left out or "true" nothing changes. The
+// version check moved to kit-0.16.3.test.mjs.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { page, key, record } from './setup.mjs';
 
 function panel(attrs = '', inner = '<input id="first"><button id="cancel">Cancel</button>') {
@@ -47,15 +47,4 @@ test('side panel: without its close button Esc and the dim still close it and gi
   p.previousElementSibling.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
   assert.equal(p.hidden, true);
   assert.equal(closes.length, 2);
-});
-
-const read = (p) => readFileSync(new URL('../../' + p, import.meta.url), 'utf8');
-
-test('0.16.2: the version, in package.json, the elements and the elements page; the docs bundles are dist’s', () => {
-  assert.equal(JSON.parse(read('package.json')).version, '0.16.2');
-  assert.equal(JSON.parse(read('package-lock.json')).version, '0.16.2');
-  assert.equal(page('').sheenElements.version, '0.16.2');
-  assert.match(read('docs/elements.html'), /sheen elements <span class="sheen-footnote sheen-secondary">0\.16\.2<\/span>/);
-  for (const f of ['sheen.min.css', 'sheen.min.js', 'sheen-elements.min.js']) assert.equal(read('docs/' + f), read('dist/' + f), f);
-  assert.match(read('CHANGELOG.md'), /^# Changelog\n\n## 0\.16\.2\n/);
 });

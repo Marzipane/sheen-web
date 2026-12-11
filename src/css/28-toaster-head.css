@@ -1,0 +1,14 @@
+/* 0.16.3 a top toaster keeps clear of the page head. A page head's actions that hold something name themselves as an
+   anchor, --sheen-page-head-actions, and a top toaster sits --sheen-space-m under their bottom edge where that is lower
+   than its own top (--sheen-toaster-top). So a toast never touches or covers the head's buttons and •••, at any width:
+   where the head folds and its actions take a row of their own, the toast sits under that row, clear of the title too.
+   It stays at the toaster's end edge, and beside an open side panel (0.15.0) it keeps that place across the page.
+   A page with no head, a head whose actions are empty or hidden, or actions that end above the toaster's top leave the
+   toaster where it was: with no anchor, anchor() takes its fallback, the toaster's own top less the gap, and max() gives
+   the toaster's top. A browser without anchor positioning drops the declaration and keeps the toaster's top as well.
+   The toast takes the head's place as the page lays it out when the toast comes, a scrolled head too, and never goes
+   above the toaster's top; Chromium doesn't move it for a scroll while it is up. At the toaster's own specificity,
+   after its placement in 13-app-pages, so an app's rule on the toaster still wins. Block sides only: the same in
+   Arabic. */
+.sheen-page-head-actions:has(>:not([hidden])){anchor-name:--sheen-page-head-actions}
+sheen-toaster[position="top"]{inset-block-start:max(var(--sheen-toaster-top,20px),calc(anchor(--sheen-page-head-actions end,calc(var(--sheen-toaster-top,20px) - var(--sheen-space-m))) + var(--sheen-space-m)))}

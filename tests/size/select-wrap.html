@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>select wrap fixture</title>
+<link rel="stylesheet" href="../../dist/sheen.css">
+<!-- 0.16.3 a select that shows a long value whole. ?theme=light|dark and ?lang=en|ar set the theme and the direction
+     (Arabic words in Arabic). A two-column form card, each field 200px wide as in a record form: a select with wrap and
+     a long value, the same value without wrap (one line, cut, as before), a select with wrap and a short value, a wrap
+     select with nothing chosen and a long placeholder, and a Filters panel control with wrap. -->
+<script>
+  var q = new URLSearchParams(location.search);
+  document.documentElement.setAttribute('data-theme', q.get('theme') === 'dark' ? 'dark' : 'light');
+  var ar = q.get('lang') === 'ar';
+  if (ar) { document.documentElement.lang = 'ar'; document.documentElement.dir = 'rtl'; }
+  var W = ar
+    ? { window: 'مهلة الاعتراض', long: 'سبعة أيام، إلى مدير آخر غير الذي قرر أول مرة', short: '3 أيام', reply: 'مهلة الرد', none: 'اختر المدة التي يرد فيها الشخص قبل القرار', pick: 'المدة', time: 'الوقت' }
+    : { window: 'Appeal window', long: '7 days, to a different manager than the one who decided', short: '3 days', reply: 'Reply window', none: 'Choose how long the person has to reply before the decision', pick: 'Choose', time: 'Time' };
+</script>
+<style>
+  body { margin: 0; }
+  main { padding: var(--sheen-space-xxl); display: grid; grid-template-columns: repeat(2, 200px); align-items: start; gap: var(--sheen-space-m) var(--sheen-space-l); }
+</style>
+</head>
+<body class="sheen sheen-solid">
+<main></main>
+<script>
+  var long = '<option value="">' + W.pick + '</option><option value="7" selected>' + W.long + '</option><option value="3">' + W.short + '</option>';
+  var short = '<option value="7">' + W.long + '</option><option value="3" selected>' + W.short + '</option>';
+  var field = function (label, attrs, opts) {
+    return '<label class="sheen-form-field sheen-small"><span>' + label + '</span><sheen-select ' + attrs + '><select>' + opts + '</select></sheen-select></label>';
+  };
+  document.querySelector('main').innerHTML =
+    field(W.window, 'wrap data-probe="wrap"', long) +
+    field(W.window, 'data-probe="cut"', long) +
+    field(W.reply, 'wrap data-probe="wrap-short"', short) +
+    field(W.reply, 'data-probe="short"', short) +
+    field(W.reply, 'wrap placeholder="' + W.none + '" data-probe="wrap-placeholder"', '<option value="" selected></option><option value="3">' + W.short + '</option>') +
+    '<fieldset class="sheen-filter-field"><legend>' + W.time + '</legend><sheen-select variant="control" wrap data-probe="wrap-control"><select>' + long + '</select></sheen-select></fieldset>';
+</script>
+<script src="../../dist/sheen-elements.js"></script>
+</body>
+</html>

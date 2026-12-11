@@ -1358,6 +1358,13 @@ sheen-lookup[variant="control"] .sheen-select-value,sheen-select[variant="contro
 :where(.sheen-select-option,.sheen-select-group,.sheen-select-clear,.sheen-select-empty,.sheen-select-chips,.sheen-select-search)[hidden]{display:none!important}
 /* end 0.8.0 select */
 
+/* 0.16.3 wrap: the value, or the placeholder while nothing is chosen, runs onto as many lines as it needs, so a long one
+   shows whole. The field grows with it and keeps its padding; the chevron and the clear button stay on the field's
+   middle (the field centres its parts), and a value that fits looks as it does without wrap. A word too long for the
+   field breaks rather than running out of it. Without wrap the value stays on one line and a long one ends in an
+   ellipsis, as before. Chips (multiple) already wrap. */
+:is(sheen-select,sheen-lookup)[wrap] :is(.sheen-select-value,.sheen-select-placeholder){white-space:normal;overflow-wrap:anywhere}
+
 /* 17-date.css */
 /* 0.8.0 date fields */
 /* <sheen-date-field> and <sheen-date-range>: the page's native date inputs stay in the form, hidden. The field is the dense
@@ -1755,6 +1762,22 @@ sheen-chart[hidden]{display:none}
    colour; a shortcut of several keys ends the line as one group */
 .sheen-menu-item>.sheen-menu-check{flex:none;inline-size:16px;block-size:16px;color:var(--sheen-accent-text)}
 .sheen-menu-item>.sheen-keys{flex:none;margin-inline-start:auto}
+
+/* 28-toaster-head.css */
+/* 0.16.3 a top toaster keeps clear of the page head. A page head's actions that hold something name themselves as an
+   anchor, --sheen-page-head-actions, and a top toaster sits --sheen-space-m under their bottom edge where that is lower
+   than its own top (--sheen-toaster-top). So a toast never touches or covers the head's buttons and •••, at any width:
+   where the head folds and its actions take a row of their own, the toast sits under that row, clear of the title too.
+   It stays at the toaster's end edge, and beside an open side panel (0.15.0) it keeps that place across the page.
+   A page with no head, a head whose actions are empty or hidden, or actions that end above the toaster's top leave the
+   toaster where it was: with no anchor, anchor() takes its fallback, the toaster's own top less the gap, and max() gives
+   the toaster's top. A browser without anchor positioning drops the declaration and keeps the toaster's top as well.
+   The toast takes the head's place as the page lays it out when the toast comes, a scrolled head too, and never goes
+   above the toaster's top; Chromium doesn't move it for a scroll while it is up. At the toaster's own specificity,
+   after its placement in 13-app-pages, so an app's rule on the toaster still wins. Block sides only: the same in
+   Arabic. */
+.sheen-page-head-actions:has(>:not([hidden])){anchor-name:--sheen-page-head-actions}
+sheen-toaster[position="top"]{inset-block-start:max(var(--sheen-toaster-top,20px),calc(anchor(--sheen-page-head-actions end,calc(var(--sheen-toaster-top,20px) - var(--sheen-space-m))) + var(--sheen-space-m)))}
 
 /* flags, from glyphs/flags (build.mjs) */
 .sheen-flag-ae{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 480'%3E%3Cpath fill='%2300732F' d='M0 0h640v160H0z'/%3E%3Cpath fill='%23FFFFFF' d='M0 160h640v160H0z'/%3E%3Cpath fill='%23000000' d='M0 320h640v160H0z'/%3E%3Cpath fill='%23FF0000' d='M0 0h160v480H0z'/%3E%3C/svg%3E")}
