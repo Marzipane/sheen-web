@@ -765,6 +765,7 @@ sheen-menu-button.sheen-small .sheen-menu,.sheen-small sheen-menu-button .sheen-
 /* Sidebar shell (0.5.0): a labelled sidebar for record-heavy apps, where the icon rail of .sheen-shell is too narrow, and
    a small centred page for signing in. Logical properties only.
    .sheen-sidebar-shell    the page grid: .sheen-sidebar + .sheen-app-main
+   .sheen-sidebar-item     a link in .sheen-sidebar-nav: an icon and a label; .sheen-sidebar-subitem a link under it (0.16.1)
    .sheen-app-main         holds .sheen-app-bar and .sheen-app-content
    .sheen-auth-page        centres one .sheen-auth-card; a form inside it uses .sheen-form-field and .sheen-input   */
 .sheen-icon{inline-size:16px;block-size:16px;flex:none}
@@ -779,15 +780,26 @@ sheen-menu-button.sheen-small .sheen-menu,.sheen-small sheen-menu-button .sheen-
 .sheen-sidebar-group{display:flex;flex-direction:column;gap:1px;padding-block-end:6px}
 .sheen-sidebar-heading{margin:10px 8px 4px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--sheen-text-secondary)}
 :lang(ar) .sheen-sidebar-heading{letter-spacing:0}
-.sheen .sheen-sidebar-item{display:flex;align-items:center;gap:9px;padding:5px 8px;border-radius:9px;font-size:13px;color:var(--sheen-text);text-decoration:none;line-height:1.25}
+/* An item's measures (0.16.1): its inline padding, its icon, the gap after the icon, its corners and its text size. They
+   sit on .sheen, so a sub-item, the item's sibling, reads the same values and starts its label where the item's starts. */
+.sheen{--sheen-sidebar-item-padding:8px;--sheen-sidebar-item-icon:16px;--sheen-sidebar-item-gap:9px;--sheen-sidebar-item-radius:9px;--sheen-sidebar-item-text:13px}
+.sheen .sheen-sidebar-item{display:flex;align-items:center;gap:var(--sheen-sidebar-item-gap);padding:5px var(--sheen-sidebar-item-padding);border-radius:var(--sheen-sidebar-item-radius);font-size:var(--sheen-sidebar-item-text);color:var(--sheen-text);text-decoration:none;line-height:1.25}
 .sheen .sheen-sidebar-item:hover{background:var(--sheen-tonal)}
-/* The page you are on (aria-current="page"), and an item that leads nowhere yet (aria-disabled="true", no hover). */
-.sheen .sheen-sidebar-item[aria-current="page"]{background:color-mix(in srgb,var(--sheen-accent) 14%,transparent);color:color-mix(in srgb,var(--sheen-accent-text) 80%,var(--sheen-text));font-weight:600}
-.sheen-sidebar-item[aria-current="page"] .sheen-icon{color:var(--sheen-accent-text)}
+/* The page you are on (aria-current="page"), and an item that leads nowhere yet (aria-disabled="true", no hover). An
+   item marked as the current one of a set (aria-current="true") draws as the page does (0.16.1). */
+.sheen .sheen-sidebar-item[aria-current="true"],.sheen .sheen-sidebar-item[aria-current="page"]{background:color-mix(in srgb,var(--sheen-accent) 14%,transparent);color:color-mix(in srgb,var(--sheen-accent-text) 80%,var(--sheen-text));font-weight:600}
+.sheen-sidebar-item[aria-current="true"] .sheen-icon,.sheen-sidebar-item[aria-current="page"] .sheen-icon{color:var(--sheen-accent-text)}
 .sheen .sheen-sidebar-item[aria-disabled="true"]{color:var(--sheen-text-tertiary);cursor:default}
 .sheen .sheen-sidebar-item[aria-disabled="true"]:hover{background:none}
 .sheen-sidebar-item[aria-disabled="true"] .sheen-icon{color:var(--sheen-text-tertiary)}
-.sheen-sidebar-item .sheen-icon{color:var(--sheen-text-secondary)}
+.sheen-sidebar-item .sheen-icon{color:var(--sheen-text-secondary);inline-size:var(--sheen-sidebar-item-icon);block-size:var(--sheen-sidebar-item-icon)}
+/* A sub-item (0.16.1): a link under its item, for an item that covers several sections. It has no icon, and its label
+   starts where the item's label starts: the item's inline padding, its icon and the gap after it. The item's text size
+   and corners, the secondary text colour, a compact row; under the pointer it takes the item's fill. The current one
+   (aria-current="true", the current one of a set, or "page") takes the accent text colour and weight 600 with no fill. */
+.sheen .sheen-sidebar-subitem{display:flex;align-items:center;padding-block:var(--sheen-space-xs);padding-inline:calc(var(--sheen-sidebar-item-padding) + var(--sheen-sidebar-item-icon) + var(--sheen-sidebar-item-gap)) var(--sheen-sidebar-item-padding);border-radius:var(--sheen-sidebar-item-radius);font-size:var(--sheen-sidebar-item-text);color:var(--sheen-text-secondary);text-decoration:none;line-height:1.25}
+.sheen .sheen-sidebar-subitem:hover{background:var(--sheen-tonal)}
+.sheen .sheen-sidebar-subitem:is([aria-current="true"],[aria-current="page"]){color:var(--sheen-accent-text);font-weight:600}
 .sheen-sidebar-foot{display:flex;flex-direction:column;gap:8px;padding:12px 16px;border-block-start:1px solid var(--sheen-separator);font-size:13px}
 .sheen-sidebar-foot>span{overflow-wrap:anywhere}
 .sheen-app-main{display:flex;flex-direction:column;min-inline-size:0;min-block-size:0}
@@ -797,7 +809,7 @@ sheen-menu-button.sheen-small .sheen-menu,.sheen-small sheen-menu-button .sheen-
 .sheen-app-search input::placeholder{color:var(--sheen-text-secondary);opacity:1}
 .sheen-app-tool{all:unset;cursor:pointer;padding:8px 10px;border-radius:10px;font-size:13px;color:var(--sheen-text)}
 .sheen-app-tool:hover{background:var(--sheen-tonal)}
-.sheen-app-tool:focus-visible,.sheen .sheen-sidebar-item:focus-visible,.sheen-input:focus-visible{outline:2px solid var(--sheen-accent);outline-offset:1px}
+.sheen-app-tool:focus-visible,.sheen .sheen-sidebar-item:focus-visible,.sheen .sheen-sidebar-subitem:focus-visible,.sheen-input:focus-visible{outline:2px solid var(--sheen-accent);outline-offset:1px}
 .sheen-app-content{position:relative;flex:1;min-block-size:0;overflow:auto;padding:20px 24px 24px;display:flex;flex-direction:column;gap:16px}
 /* the menu button that opens the sidebar as a drawer (0.7.1): hidden while the sidebar sits beside the page */
 .sheen-sidebar-shell .sheen-nav-button{display:none}

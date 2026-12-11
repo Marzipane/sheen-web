@@ -24,6 +24,8 @@ jobs:
       - run: node scripts/check-flutter.mjs
       - run: npm ci --no-audit --no-fund
       - run: node --test tests/elements/
+      - run: npx playwright install --with-deps chromium
+      - run: node --test tests/browser/*.test.mjs
       - run: composer update --prefer-dist --no-interaction --no-progress
       - run: vendor/bin/phpunit
       - run: cd dist && zip -q ../sheen-web-${GITHUB_REF_NAME}.zip *

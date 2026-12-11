@@ -426,19 +426,23 @@ test('aria-keyshortcuts: one key, or modifiers joined to one key in ARIA\'s name
   assert.deepEqual(names, ['E', 'Control+S', 'Meta+Shift+P', null]);
 });
 
-test('a busy table: its rows leave the accessibility tree and Tab while it loads, and its name is said once', async () => {
-  const w = page(`<table class="sheen-table" id="a" aria-busy="true" aria-label="Loading"><thead><tr><th>Name</th></tr></thead>
+// 0.16.1: the status line says the table's data-loading-label, not its aria-label (its name), and gets the words a frame
+// after it joins the page (kit-0.16.1.test.mjs)
+test('a busy table: its rows leave the accessibility tree and Tab while it loads, and its loading words are said once', async () => {
+  const w = page(`<table class="sheen-table" id="a" aria-busy="true" aria-label="Bookings" data-loading-label="Loading"><thead><tr><th>Name</th></tr></thead>
     <tbody><tr><td>&nbsp;</td></tr></tbody></table>
     <table class="sheen-table" id="b"><tbody inert><tr><td>Marina</td></tr></tbody></table>
     <table class="sheen-table" id="c"><tbody><tr><td>Deira</td></tr></tbody></table>`);
   const tick = () => new Promise((r) => w.setTimeout(r, 0));
+  const frame = () => new Promise((r) => w.requestAnimationFrame(() => w.setTimeout(r, 0)));
   const [a, b, c] = ['a', 'b', 'c'].map((id) => w.document.getElementById(id));
   const status = () => w.document.querySelector('[data-sheen-busy-status]');
-  // on load: the busy table's rows are inert, its head is not, and one polite line says its name
+  // on load: the busy table's rows are inert, its head is not, and one polite line says its loading words
   assert.equal(a.tBodies[0].hasAttribute('inert'), true);
   assert.equal(a.tHead.hasAttribute('inert'), false);
   assert.equal(status().getAttribute('role'), 'status');
   assert.ok(status().classList.contains('sheen-visually-hidden'));
+  await frame();
   assert.equal(status().textContent, 'Loading');
   // a table that loads again (rows on screen) goes the same way, and a second busy table adds no second line
   c.setAttribute('aria-busy', 'true');
@@ -450,7 +454,7 @@ test('a busy table: its rows leave the accessibility tree and Tab while it loads
   a.removeAttribute('aria-busy');
   await tick();
   assert.equal(a.tBodies[0].hasAttribute('inert'), false);
-  assert.equal(status().textContent, '', 'c has no name of its own to say');
+  assert.equal(status().textContent, '', 'c has no loading words of its own to say');
   c.setAttribute('aria-busy', 'false');
   await tick();
   assert.equal(c.tBodies[0].hasAttribute('inert'), false);
@@ -477,10 +481,4 @@ test('a moon glyph for the dark theme, drawn as the stroke icons are', () => {
   assert.equal(svg.getAttribute('aria-hidden'), 'true');
 });
 
-test('0.16.0: the version, in package.json, the elements and the elements page; the docs bundles are dist’s', () => {
-  assert.equal(JSON.parse(read('package.json')).version, '0.16.0');
-  assert.equal(page('').sheenElements.version, '0.16.0');
-  assert.match(read('docs/elements.html'), /sheen elements <span class="sheen-footnote sheen-secondary">0\.16\.0<\/span>/);
-  for (const f of ['sheen.min.css', 'sheen.min.js', 'sheen-elements.min.js']) assert.equal(read('docs/' + f), read('dist/' + f), f);
-  assert.match(read('CHANGELOG.md'), /^# Changelog\n\n## 0\.16\.0\n/);
-});
+// The version check moved to kit-0.16.1.test.mjs (0.16.1).

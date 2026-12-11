@@ -11,7 +11,7 @@ var TINTS = ["blue","red","green","orange","purple","teal","violet","gray"];
 // - takes all of its words from attributes (already translated); it never renders text of its own;
 // - mirrors for dir="rtl" (positions use inset-inline-start, keys follow the reading direction);
 // - follows light/dark through the sheen tokens and stops motion under prefers-reduced-motion.
-var VERSION = '0.16.0';
+var VERSION = '0.16.1';
 
 function define(tag, cls) {
   if (!window.customElements.get(tag)) window.customElements.define(tag, cls);
@@ -3970,9 +3970,12 @@ define('sheen-chart', SheenChart);
 //   sheenElements.paintRange(input) sets --sheen-range-fill from the value; every <input class="sheen-range"> on the
 //   page is painted this way on its own (when added and on each input), so the filled part follows the thumb.
 //   A busy table (0.16.0): while a .sheen-table has aria-busy="true", its rows hold shimmer shapes or old values, so each
-//   of its tbody is inert (out of the accessibility tree, out of Tab and presses) until the table is no longer busy; a
-//   tbody the page made inert itself stays as the page left it. One polite status line (role status, visually hidden)
-//   says the busy table's aria-label ("Loading") once when a table starts to load, and empties when none is busy.
+//   of its tbody is inert (out of the accessibility tree, out of Tab and presses) until the table is no longer busy. A
+//   tbody the page made inert itself stays as the page left it, also when the page sets inert while the table loads: the
+//   kit only takes away the inert it set (0.16.1). One polite status line (role status, visually hidden) says the busy
+//   table's loading words, its data-loading-label (0.16.1; the table's aria-label stays its name and is never said
+//   there), once when a table starts to load, and empties when none is busy. The line joins the page empty and gets its
+//   words a frame later, so a screen reader knows the live region before it changes, on the first load too (0.16.1).
 function paintRange(r) {
   var min = parseFloat(r.min), max = parseFloat(r.max), v = parseFloat(r.value);
   if (isNaN(min)) min = 0;
@@ -3992,14 +3995,20 @@ if (window.MutationObserver) {
 }
 if (document.body) paintRangesIn(document.body);
 
-var busyBodies = [], busyStatus = null;
-function syncBusyTables() {
+// busyBodies: the tbody the kit made inert, and only those; busyStatus: the status line, busyStatusReady once the page
+// has drawn it with the line in it (busyStatusJoin counts its arrivals, so only the last one's frame makes it ready)
+var busyBodies = [], busyStatus = null, busyStatusReady = false, busyStatusJoin = 0, busyObserver = null;
+function afterFrame(fn) {
+  if (window.requestAnimationFrame) window.requestAnimationFrame(function () { setTimeout(fn, 0); });
+  else setTimeout(fn, 0);
+}
+function syncBusyRows() {
   var busy = Array.prototype.slice.call(document.querySelectorAll('.sheen-table[aria-busy="true"]'));
   var bodies = [];
   busy.forEach(function (t) {
     Array.prototype.forEach.call(t.tBodies, function (b) {
       bodies.push(b);
-      if (!b.hasAttribute('inert')) { b.setAttribute('inert', ''); busyBodies.push(b); }
+      if (!b.hasAttribute('inert')) { b.setAttribute('inert', ''); if (busyBodies.indexOf(b) < 0) busyBodies.push(b); }
     });
   });
   busyBodies = busyBodies.filter(function (b) {
@@ -4007,15 +4016,46 @@ function syncBusyTables() {
     b.removeAttribute('inert');
     return false;
   });
-  var named = busy.filter(function (t) { return t.getAttribute('aria-label'); })[0];
-  var words = named ? named.getAttribute('aria-label') : '';
-  if (!busyStatus && !words) return;
-  if (!busyStatus) { busyStatus = h('div', { role: 'status', class: 'sheen-visually-hidden', 'data-sheen-busy-status': '' }); document.body.appendChild(busyStatus); }
-  if (!busyStatus.isConnected) document.body.appendChild(busyStatus);
-  if (busyStatus.textContent !== words) busyStatus.textContent = words;
+  var words = '';
+  for (var i = 0; i < busy.length && !words; i++) words = busy[i].getAttribute('data-loading-label') || '';
+  if (!busyStatus) {
+    if (!words) return;
+    busyStatus = h('div', { role: 'status', class: 'sheen-visually-hidden', 'data-sheen-busy-status': '' });
+  }
+  if (!busyStatus.isConnected) {
+    if (!words) return;
+    // A live region speaks when what it holds changes, and a screen reader may miss words that come with the region
+    // itself: the line joins the page empty, and the words follow once the page has drawn it.
+    busyStatus.textContent = '';
+    busyStatusReady = false;
+    document.body.appendChild(busyStatus);
+    var join = ++busyStatusJoin;
+    afterFrame(function () {
+      if (join !== busyStatusJoin) return;
+      busyStatusReady = true;
+      syncBusyTables();
+    });
+    return;
+  }
+  if (busyStatusReady && busyStatus.textContent !== words) busyStatus.textContent = words;
+}
+// The kit's own changes (inert, the status line) come back to the watcher as records: it drops them, so a record of inert
+// that reaches it is the page's.
+function syncBusyTables() {
+  syncBusyRows();
+  if (busyObserver) busyObserver.takeRecords();
 }
 if (window.MutationObserver) {
-  new MutationObserver(syncBusyTables).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-busy', 'aria-label'] });
+  busyObserver = new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      // the page set inert on rows the kit holds: they are the page's now, and stay inert when the load ends
+      if (m.attributeName !== 'inert' || !m.target.hasAttribute('inert')) return;
+      var at = busyBodies.indexOf(m.target);
+      if (at >= 0) busyBodies.splice(at, 1);
+    });
+    syncBusyTables();
+  });
+  busyObserver.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-busy', 'data-loading-label', 'inert'] });
 }
 if (document.body) syncBusyTables();
 

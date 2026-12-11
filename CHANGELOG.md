@@ -1,5 +1,62 @@
 # Changelog
 
+## 0.16.1
+
+A busy table's status line says your loading words and speaks on a page's first load, a page's own inert rows stay
+inert, the loading markup in the docs reaches screen readers, and the sidebar gains a sub-item. Markup from 0.16.0 keeps
+working, with one change: a busy table's status line reads `data-loading-label` now, no longer `aria-label` (below).
+
+### Loading
+
+- A busy table's status line says the table's `data-loading-label`, your app's loading words ("Loading bookings"). Up
+  to 0.16.0 it said the table's `aria-label`, the table's name: a table named "Bookings" announced "Bookings", and the
+  fixture's fixed English `aria-label="Loading"` announced English on its Arabic page. The `aria-label` stays the
+  table's name. A busy table without `data-loading-label` makes no announcement, so give each one its words in the
+  page's language.
+- The status line joins the page empty and gets its words one frame later. A live region speaks when its words change,
+  and screen readers often skip words that arrive with the region itself, so the first load of a page could pass in
+  silence. Later loads reuse the line and speak at once. A page that drops the line (a framework that redraws the body)
+  gets it back the same way, and a load that ends before the frame says nothing.
+- A `tbody` that the page makes `inert` while its table loads stays inert when the load ends: the kit takes away only
+  the `inert` it set. Up to 0.16.0 such a `tbody` came back live.
+- The docs page and `tests/size/shimmer.html` put `aria-hidden="true"` on a loading card's shapes and a visually
+  hidden `role="status"` line with the loading words beside them. Up to 0.16.0 the docs gave `role="status"` to the
+  empty frame of shapes, which held no words to say, and the fixture named a role-less `div` with `aria-label`, which
+  ARIA 1.2 forbids and Chromium drops. Keep such a line in the page before a load starts, write your words into it when
+  the load starts, and empty it when the content comes.
+
+### Sidebar
+
+- Additive: `.sheen-sidebar-subitem`, a link under its `.sheen-sidebar-item`, for an item that covers several
+  sections. It has no icon, and its label starts where the item's label starts, in Arabic too. It takes the item's text
+  size and corners in the secondary text colour, on a row 2px lower than the item's (`--sheen-space-xs` above and
+  below), the item's tonal fill under the pointer and the item's focus ring. The current one, `aria-current="true"` (the
+  current one of its set) or `aria-current="page"`, takes the accent text colour and weight 600 with no fill. Its item
+  keeps `aria-current="page"`.
+- Additive: `.sheen-sidebar-item[aria-current="true"]` draws as `aria-current="page"` does, its icon too. The page
+  rule's selector grew; its declarations stay.
+- The item reads its measures from custom properties on `.sheen`, which a sub-item reads too:
+  `--sheen-sidebar-item-padding` (8px), `--sheen-sidebar-item-icon` (16px, the size of its `.sheen-icon`),
+  `--sheen-sidebar-item-gap` (9px), `--sheen-sidebar-item-radius` (9px) and `--sheen-sidebar-item-text` (13px). The
+  item looks the same.
+- `docs/elements.html` shows a sidebar with an item, its three sub-items and the current one. `tests/size/sidebar.html`
+  shows the same in English and Arabic, light and dark.
+
+### Tests
+
+- `tests/elements/kit-0.16.1.test.mjs` (jsdom): the status line's words come from `data-loading-label` and never from
+  the name; the line joins empty a frame before its words (a first load, a reused line, a line the page dropped, a load
+  over before the frame); a `tbody` the page makes inert during a load; the loading markup of the docs and the fixture;
+  the sub-item's rules and its current one; `aria-current="true"` on an item; the version.
+- `tests/browser/kit-0.16.1.test.mjs` (new, Chromium through Playwright): Chromium's accessibility tree of the docs
+  page and the fixture in English and Arabic (hidden shapes, status lines with their words, the table's name kept, busy
+  rows out of the tree); the frame between the line and its words on a page's first load; a page's `inert` set by the
+  property; the sub-item's label against the item's in English and Arabic on the fixture and the docs page; its look,
+  hover and focus ring; `aria-current="true"` on an item. CI installs Chromium and runs them. Locally,
+  `npx playwright install chromium` once, then `npm run test:browser`.
+- The 0.16.0 busy-table test gives its table a name and loading words apart, and waits a frame for the first words.
+  The version check moved to `kit-0.16.1.test.mjs`.
+
 ## 0.16.0
 
 Loading looks like Flutter's shimmer package, key caps join with a plus, Ctrl K works on any layout and in any field,
