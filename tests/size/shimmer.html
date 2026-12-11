@@ -6,7 +6,9 @@
      for the first time, six rows with a shape per column (tick, avatar and name, text, badge, photo, number, text, the
      row menu), and three rows already on screen that load again, each cell taking its shape from what it holds.
      ?dir=rtl&theme=dark for Arabic dark, with Arabic words; ?menu=1 opens the language menu; ?loaded=1 draws the second
-     table's rows as they are, so the shapes can be held against the content. -->
+     table's rows as they are, so the shapes can be held against the content.
+     0.16.1: each card hides its shapes (aria-hidden) and says its loading words in a visually hidden status line; each
+     table keeps its name in aria-label and gives its loading words in data-loading-label, which the kit's status line says. -->
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
@@ -40,8 +42,9 @@
 </header>
 <main>
   <div class="side">
-    <div class="card photo" aria-busy="true" aria-label="Loading" data-size="photo-card">
-      <div class="sheen-skeleton">
+    <div class="card photo" data-size="photo-card">
+      <p class="sheen-visually-hidden" role="status" data-ar="جارٍ تحميل الصور">Loading photos</p>
+      <div class="sheen-skeleton" aria-hidden="true">
         <div class="sheen-skeleton-image" data-size="image"></div>
         <div class="row">
           <div class="grow"><div class="sheen-skeleton-line"></div></div>
@@ -51,8 +54,9 @@
         <div class="sheen-skeleton-line sheen-short"></div>
       </div>
     </div>
-    <div class="card" aria-busy="true" aria-label="Loading" data-size="card">
-      <div class="sheen-skeleton row">
+    <div class="card" data-size="card">
+      <p class="sheen-visually-hidden" role="status" data-ar="جارٍ تحميل الأشخاص">Loading people</p>
+      <div class="sheen-skeleton row" aria-hidden="true">
         <span class="sheen-skeleton-circle" data-size="circle"></span>
         <div class="grow">
           <div class="sheen-skeleton-line"></div>
@@ -71,7 +75,8 @@
   </div>
   <div class="tables">
     <div class="sheen-table-wrap sheen-table-card" data-size="table">
-      <table class="sheen-table sheen-small sheen-wrap" aria-busy="true" aria-label="Loading">
+      <table class="sheen-table sheen-small sheen-wrap" aria-busy="true" aria-label="New team" data-label-ar="الفريق الجديد"
+        data-loading-label="Loading the new team" data-loading-ar="جارٍ تحميل الفريق الجديد">
         <thead><tr>
           <th><input type="checkbox" aria-label="All" disabled></th>
           <th data-ar="الاسم">Name</th><th data-ar="المنطقة">Zone</th><th data-ar="الحالة">Status</th><th data-ar="الصورة">Photo</th>
@@ -81,7 +86,8 @@
       </table>
     </div>
     <div class="sheen-table-wrap sheen-table-card" data-size="again">
-      <table class="sheen-table sheen-small sheen-wrap" id="again" aria-busy="true" aria-label="Loading">
+      <table class="sheen-table sheen-small sheen-wrap" id="again" aria-busy="true" aria-label="Team" data-label-ar="الفريق"
+        data-loading-label="Updating the team" data-loading-ar="جارٍ تحديث الفريق">
         <thead><tr>
           <th><input type="checkbox" aria-label="All" disabled></th>
           <th data-ar="الاسم">Name</th><th data-ar="المنطقة">Zone</th><th data-ar="الحالة">Status</th><th data-ar="الصورة">Photo</th>
@@ -118,7 +124,6 @@
   if (q.get('loaded')) {
     const again = document.getElementById('again');
     again.removeAttribute('aria-busy');
-    again.removeAttribute('aria-label');
     again.querySelector('th input').disabled = false;
   }
   if (dark) {
@@ -132,6 +137,7 @@
     document.documentElement.setAttribute('lang', 'ar');
     for (const el of document.querySelectorAll('[data-ar]')) el.textContent = el.dataset.ar;
     for (const el of document.querySelectorAll('[data-label-ar]')) el.setAttribute(el.tagName === 'SHEEN-MENU-BUTTON' ? 'label' : 'aria-label', el.dataset.labelAr);
+    for (const el of document.querySelectorAll('[data-loading-ar]')) el.setAttribute('data-loading-label', el.dataset.loadingAr);
     lang.setAttribute('flag', 'ae');
   }
   lang.items = [

@@ -39,3 +39,6 @@ jobs:
       # the app elements (dist/sheen-elements.js) are tested in jsdom
       - run: npm ci --no-audit --no-fund
       - run: node --test tests/elements/
+      # what jsdom can't show (0.16.1): Chromium's accessibility tree and the layout, in Chromium through Playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node --test tests/browser/*.test.mjs
