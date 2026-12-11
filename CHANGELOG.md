@@ -7,17 +7,21 @@ unchanged; a page with head buttons sees its top toasts move under them.
 
 ### Toaster
 
-- A top toaster (`position="top"`) sits `--sheen-space-m` under the bottom edge of the page head's actions where that is
-  lower than its own top, `--sheen-toaster-top`. Up to 0.16.2 it sat at that top whatever the head held, so a two-line
-  toast touched or covered the head's buttons and ••• at every width from 600 to 2560px. Where the head folds and its
-  actions take a row of their own, the toast sits under that row, clear of the title too. It keeps its end edge, and
-  beside an open side panel (0.15.0) it keeps that place across the page.
-- `.sheen-page-head-actions` that hold something not `hidden` name themselves as the CSS anchor
-  `--sheen-page-head-actions`; the toaster reads it through `anchor()`. CSS only: no attribute on the page or the toaster.
-- A page with no head, empty or hidden actions, or actions that end above the toaster's top keeps the toaster where it
-  was. So does a browser without anchor positioning: it drops the new declaration.
-- The toast takes the head's place when it comes, a scrolled head too, and never goes above the toaster's top. Chromium
-  doesn't move it for a scroll while it is up.
+- A top toaster (`position="top"`) moves `--sheen-space-m` under the actions of a page head its toasts would reach. Up to
+  0.16.2 it sat at its own top, `--sheen-toaster-top`, whatever the head held, so a two-line toast touched or covered
+  the head's buttons and ••• at every width from 600 to 2560px. Where the head folds and its actions take a row of their
+  own, the toast sits under that row, clear of the title too. It keeps its end edge, and beside an open side panel
+  (0.15.0) it keeps that place across the page.
+- Each new toast takes its place from the page as it stands then: scrolled, scrolled back, narrowed or widened. A
+  `.sheen-page-head` counts when its `.sheen-page-head-actions` hold something drawn and are in the window, and the head
+  spans the toaster's width; heads count from the top down, so with two heads the toast stands under the one it reaches.
+  The toaster's `show()` works it out and sets `--sheen-toaster-under-head` on itself; the new rule takes the lower of
+  that and `--sheen-toaster-top`. Toasts that are up stay where they are through a scroll, and the next toast places
+  the stack again.
+- The toast never leaves the window for a head: a move that would take the stack past the window's bottom is left out,
+  so a head below the fold, a head low in the window and a window too short keep the toaster at its own top. A page
+  with no head, empty or hidden actions, or a head the toasts don't reach keeps the toaster where it was, and a toaster
+  at the bottom (the default) is unchanged.
 
 ### Select
 
@@ -28,16 +32,20 @@ unchanged; a page with head buttons sees its top toasts move under them.
 
 ### Tests
 
-- `tests/browser/kit-0.16.3.test.mjs` (Chromium, 25 tests) on two new fixtures, `tests/size/toaster-head.html` and
+- `tests/browser/kit-0.16.3.test.mjs` (Chromium, 45 tests) on two new fixtures, `tests/size/toaster-head.html` and
   `tests/size/select-wrap.html`, in English light and Arabic dark: the toast under the head at 600, 1024, 1280, 1440, 1920
-  and 2560px, with no head buttons, beside an open side panel and over a scrolled page; the select with `wrap` (a long
-  value, a long placeholder, a Filters panel control) and without it. Three more read the docs pages, which load the
-  minified bundle: the toast of `docs/app-page.html` in English and Arabic, and the `wrap` example. The toaster tests
-  under a head and the `wrap` tests fail on 0.16.2's CSS; the tests of what stays (no head buttons, no `wrap`) pass on
-  both.
-- `tests/elements/kit-0.16.3.test.mjs` (jsdom, 6 tests): the anchor and placement rules and their order, the placement
-  worked out with and without an anchor, the `wrap` rule and its reach, the version. The version check moved here from
-  the 0.16.2 file.
+  and 2560px, with no head buttons, beside an open side panel and over a page drawn scrolled; a toast after the page
+  scrolls 80, 148 and 400px, after a page drawn scrolled is scrolled back up, after the window narrows, a second toast
+  while the first is up; two heads, a head low in the window and below the fold, a window too short; the select and the
+  lookup with `wrap` (a long value, a long placeholder, a Filters panel control) and the select without it. Three more
+  read the docs pages, which load the minified bundle: the toast of `docs/app-page.html` in English and Arabic, and the
+  `wrap` example. The toaster tests under a head and the `wrap` tests fail on 0.16.2; the tests of what stays (no head
+  buttons, no `wrap`) pass on both.
+- `tests/elements/kit-0.16.3.test.mjs` (jsdom, 13 tests): the placement rule and its order, the toaster's place against
+  boxes the test sets (one head, a folded head, a head beside an open panel, a moved containing block, heads it doesn't
+  reach, a head below the fold, a window too short, two heads, a new place for each toast, a toaster at the bottom),
+  the `wrap` rule and its reach on a select and a lookup, the version. The version check moved here from the 0.16.2
+  file.
 - `docs/elements.html` shows a select with `wrap`.
 
 ## 0.16.2

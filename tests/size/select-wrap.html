@@ -8,7 +8,8 @@
 <!-- 0.16.3 a select that shows a long value whole. ?theme=light|dark and ?lang=en|ar set the theme and the direction
      (Arabic words in Arabic). A two-column form card, each field 200px wide as in a record form: a select with wrap and
      a long value, the same value without wrap (one line, cut, as before), a select with wrap and a short value, a wrap
-     select with nothing chosen and a long placeholder, and a Filters panel control with wrap. -->
+     select with nothing chosen and a long placeholder, a Filters panel control with wrap, and a lookup with wrap and a
+     long chosen value. -->
 <script>
   var q = new URLSearchParams(location.search);
   document.documentElement.setAttribute('data-theme', q.get('theme') === 'dark' ? 'dark' : 'light');
@@ -37,8 +38,13 @@
     field(W.reply, 'wrap data-probe="wrap-short"', short) +
     field(W.reply, 'data-probe="short"', short) +
     field(W.reply, 'wrap placeholder="' + W.none + '" data-probe="wrap-placeholder"', '<option value="" selected></option><option value="3">' + W.short + '</option>') +
-    '<fieldset class="sheen-filter-field"><legend>' + W.time + '</legend><sheen-select variant="control" wrap data-probe="wrap-control"><select>' + long + '</select></sheen-select></fieldset>';
+    '<fieldset class="sheen-filter-field"><legend>' + W.time + '</legend><sheen-select variant="control" wrap data-probe="wrap-control"><select>' + long + '</select></sheen-select></fieldset>' +
+    '<label class="sheen-form-field sheen-small"><span>' + W.window + '</span><sheen-lookup wrap name="lookup" data-probe="wrap-lookup"></sheen-lookup></label>';
 </script>
 <script src="../../dist/sheen-elements.js"></script>
+<script>
+  // a lookup's choice comes with its label, as from its answer
+  document.querySelector('[data-probe="wrap-lookup"]').chosen = [{ value: '7', label: W.long }];
+</script>
 </body>
 </html>

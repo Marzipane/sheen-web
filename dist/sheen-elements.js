@@ -391,6 +391,8 @@ define('sheen-drop-zone', SheenDropZone);
 //   sheenElements.toast(options) uses the first <sheen-toaster> on the page (and adds one if there is none).
 //   Pointer over a toast or focus inside it pauses its timer. At most max are shown; the rest wait their turn.
 //   position="top" moves to the start edge of an open <sheen-side-panel> and back when it closes (0.15.0, CSS only).
+//   position="top" keeps clear of the page head (0.16.3): each new toast puts the toaster under the head actions it
+//   would touch, as the page stands at that moment (see place()).
 class SheenToaster extends HTMLElement {
   connectedCallback() {
     var self = this;
@@ -434,6 +436,7 @@ class SheenToaster extends HTMLElement {
     if (top) node.addEventListener('click', function (e) { if (!e.target.closest('button')) self.dismiss(item.id); });
     node.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !e.defaultPrevented) { e.preventDefault(); self.dismiss(item.id); } });
     this.appendChild(node);
+    this.place();
     var timeout = o.timeout == null ? 5000 : o.timeout;
     if (timeout > 0) {
       var left = timeout, started = Date.now(), timer = null;
@@ -445,6 +448,35 @@ class SheenToaster extends HTMLElement {
       node.addEventListener('focusout', run);
       run();
     }
+  }
+  // 0.16.3: where a top toaster stands, worked out each time a toast comes, from the page as it is then (scrolled or not,
+  // at any width). From the toaster's own top (--sheen-toaster-top), it moves --sheen-space-m under the actions of each
+  // page head its toasts would reach: a .sheen-page-head whose actions (.sheen-page-head-actions with something drawn)
+  // are in the window, across the toaster's width, taken from the top down. A move that would take the toasts out of the
+  // bottom of the window is left out, so a head below the fold, or a second head low in the window, never pushes them
+  // off screen. The answer is --sheen-toaster-under-head on the toaster, which 28-toaster-head.css reads; with no move
+  // the property goes and the toaster sits at its own top. A scroll or a resize while the toasts are up leaves them where
+  // they are; the next toast places them again.
+  place() {
+    if (this.getAttribute('position') !== 'top') return;
+    this.style.removeProperty('--sheen-toaster-under-head');
+    var own = this.getBoundingClientRect(), style = getComputedStyle(this);
+    var gap = parseFloat(style.getPropertyValue('--sheen-space-m')) || 0, top = parseFloat(style.top);
+    if (!own.height || isNaN(top)) return;
+    var view = window.innerHeight, y = own.top, heads = [];
+    Array.prototype.forEach.call(document.querySelectorAll('.sheen-page-head-actions'), function (el) {
+      var actions = el.getBoundingClientRect(), head = (el.closest('.sheen-page-head') || el).getBoundingClientRect();
+      if (actions.height > 0 && actions.bottom > 0 && actions.top < view && head.right > own.left && head.left < own.right) {
+        heads.push({ top: head.top, bottom: actions.bottom });
+      }
+    });
+    heads.sort(function (a, b) { return a.top - b.top; });
+    heads.forEach(function (r) {
+      var under = r.bottom + gap;
+      if (y < under && y + own.height + gap > r.top && under + own.height <= view) y = under;
+    });
+    // the toaster's top is from its containing block, which is the window unless a parent makes another one
+    if (y > own.top) this.style.setProperty('--sheen-toaster-under-head', (y - (own.top - top)) + 'px');
   }
   disconnectedCallback() { if (this.onFocus) document.removeEventListener('focusin', this.onFocus); }
   dismiss(id) {

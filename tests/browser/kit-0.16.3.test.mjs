@@ -20,27 +20,48 @@ async function open(p, query, viewport = { width: 1280, height: 900 }) {
 const VARIANTS = [['English light', ''], ['Arabic dark', '&dir=rtl&theme=dark']];
 const WIDTHS = [600, 1024, 1280, 1440, 1920, 2560];
 
-// Where the toast stays once it has slid in, the head's controls, the app bar and the measures the rule reads, in px.
+// Every toast has slid in.
+const settle = (page) => page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
+// One more toast from the fixture, once it has slid in.
+async function toastNow(page) {
+  await page.evaluate(() => window.showToast());
+  await settle(page);
+}
+// The toaster's toasts go, as a press or their timer takes them.
+const clearToasts = (page) => page.evaluate(() => {
+  const t = document.querySelector('sheen-toaster');
+  for (const n of [...t.querySelectorAll('.sheen-toast')]) t.dismiss(n.id);
+});
+const scrollTo = (page, y) => page.evaluate((y) => { document.querySelector('main').scrollTop = y; }, y);
+
+// Where the newest toast and the whole stack stay once they have slid in, each drawn head's actions and controls (the
+// first head's apart, as most tests read it), the app bar and the toaster's measures, in px.
 async function toastPlace(page) {
   await page.waitForSelector('.sheen-toast');
-  await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
+  await settle(page);
   return page.evaluate(() => {
     const box = (el) => { const r = el.getBoundingClientRect(); return { x: r.left, y: r.top, right: r.right, bottom: r.bottom }; };
     const toaster = document.querySelector('sheen-toaster');
     // a custom property's length, as the toaster reads it
     const px = (name) => { const s = document.createElement('div'); s.style.cssText = `position:absolute;inline-size:var(${name})`; toaster.append(s); const w = s.getBoundingClientRect().width; s.remove(); return w; };
-    const actions = document.querySelector('.sheen-page-head-actions');
+    const heads = [...document.querySelectorAll('.sheen-page-head-actions')].filter((el) => el.getClientRects().length)
+      .map((el) => ({ box: box(el), controls: [...el.children].filter((c) => c.getClientRects().length).map(box) }));
     const panel = [...document.querySelectorAll('sheen-side-panel')].find((p) => !p.hidden);
+    const toasts = [...toaster.querySelectorAll('.sheen-toast')];
     return {
-      toast: box(toaster.querySelector('.sheen-toast')),
-      controls: [...actions.children].filter((el) => el.getClientRects().length).map(box),
-      actions: actions.children.length ? box(actions) : null,
+      toast: box(toasts[toasts.length - 1]),
+      count: toasts.length,
+      stack: box(toaster),
+      heads,
+      controls: heads[0].controls,
+      actions: heads[0].box,
       bar: box(document.querySelector('header')),
       panel: panel ? box(panel) : null,
       end: px('--sheen-toaster-end'),
       min: px('--sheen-space-min'),
       m: px('--sheen-space-m'),
       vw: window.innerWidth,
+      vh: window.innerHeight,
       wide: document.documentElement.scrollWidth,
       rtl: getComputedStyle(document.documentElement).direction === 'rtl',
     };
@@ -49,6 +70,13 @@ async function toastPlace(page) {
 
 // How far apart two boxes are: the larger of the gaps on the four sides, negative when they overlap.
 const apart = (a, b) => Math.max(b.x - a.right, a.x - b.right, b.y - a.bottom, a.y - b.bottom);
+// The whole stack keeps at least --sheen-space-min from every control of every head on the page.
+const clear = (s) => {
+  for (const c of s.heads.flatMap((h) => h.controls)) assert.ok(apart(s.stack, c) >= s.min, `toasts ${JSON.stringify(s.stack)} and ${JSON.stringify(c)}`);
+};
+// The toaster's own top under the app bar, and the place --sheen-space-m under a head's actions where that is lower.
+const near = (a, b, what) => assert.ok(Math.abs(a - b) < 0.5, `${what}: ${a} against ${b}`);
+const under = (s, actions) => Math.max(s.bar.bottom + s.m, actions.bottom + s.m);
 
 for (const [name, query] of VARIANTS) {
   for (const width of WIDTHS) {
@@ -102,6 +130,113 @@ for (const [name, query] of VARIANTS) {
       assert.ok(Math.abs(s.toast.y - Math.max(s.bar.bottom + s.m, s.actions.bottom + s.m)) < 0.5, `${s.toast.y} and ${s.actions.bottom}`);
     } finally { await page.close(); }
   });
+
+  // Each new toast takes its place from the page as it is then: the toaster drew once at the top, the page scrolls, and
+  // the next toast comes. 80px leaves the head's actions in the window, 148px tucks them under the app bar, 400px takes
+  // the head out of sight; the toast follows each, never above the toaster's own top.
+  for (const scroll of [80, 148, 400]) {
+    test(`toaster, a toast after a ${scroll}px scroll, ${name}: it stands where the scrolled head leaves room`, async () => {
+      const page = await open('tests/size/toaster-head.html', '?toast=later' + query, { width: 1440, height: 1000 });
+      try {
+        await toastNow(page);
+        const first = await toastPlace(page);
+        near(first.toast.y, under(first, first.actions), 'the first toast');
+        await clearToasts(page);
+        await scrollTo(page, scroll);
+        await toastNow(page);
+        const s = await toastPlace(page);
+        assert.equal(await page.evaluate(() => document.querySelector('main').scrollTop), scroll);
+        near(s.toast.y, under(s, s.actions), 'the toast after the scroll');
+        clear(s);
+      } finally { await page.close(); }
+    });
+  }
+
+  test(`toaster, a page drawn scrolled and then scrolled back up, ${name}: the next toast clears the head's •••`, async () => {
+    const page = await open('tests/size/toaster-head.html', '?scroll=40' + query, { width: 1440, height: 1000 });
+    try {
+      const first = await toastPlace(page);
+      near(first.toast.y, under(first, first.actions), 'the toast over the scrolled page');
+      await clearToasts(page);
+      await scrollTo(page, 0);
+      await toastNow(page);
+      const s = await toastPlace(page);
+      near(s.toast.y, s.actions.bottom + s.m, 'the toast after scrolling back');
+      clear(s);
+    } finally { await page.close(); }
+  });
+
+  test(`toaster, a second toast while the first is up, ${name}: the stack keeps clear of the head and in the window`, async () => {
+    const page = await open('tests/size/toaster-head.html', '?x=1' + query, { width: 1440, height: 1000 });
+    try {
+      await toastNow(page);
+      const s = await toastPlace(page);
+      assert.equal(s.count, 2);
+      near(s.stack.y, s.actions.bottom + s.m, 'the stack');
+      clear(s);
+      assert.ok(s.stack.bottom <= s.vh);
+    } finally { await page.close(); }
+  });
+
+  test(`toaster, a toast after the window narrows, ${name}: it stands under the head's folded row of buttons`, async () => {
+    const page = await open('tests/size/toaster-head.html', '?x=1' + query, { width: 1440, height: 1000 });
+    try {
+      const wide = await toastPlace(page);
+      await clearToasts(page);
+      await page.setViewportSize({ width: 600, height: 1000 });
+      await toastNow(page);
+      const s = await toastPlace(page);
+      assert.ok(s.actions.bottom > wide.actions.bottom, 'the buttons took a row of their own');
+      near(s.toast.y, s.actions.bottom + s.m, 'the toast at 600px');
+      clear(s);
+    } finally { await page.close(); }
+  });
+
+  test(`toaster with two page heads, ${name}: under the first head at the top, under the second once it is the one in reach`, async () => {
+    const page = await open('tests/size/toaster-head.html', '?heads=2&toast=later' + query, { width: 1440, height: 1000 });
+    try {
+      await toastNow(page);
+      let s = await toastPlace(page);
+      assert.equal(s.heads.length, 2);
+      near(s.toast.y, s.heads[0].box.bottom + s.m, 'under the first head');
+      clear(s);
+      assert.ok(s.stack.bottom <= s.vh);
+      // scroll the second head up to just under the app bar: the next toast stands under it
+      await clearToasts(page);
+      await page.evaluate(() => {
+        const main = document.querySelector('main');
+        const second = document.querySelectorAll('.sheen-page-head-actions')[1].getBoundingClientRect();
+        main.scrollTop += second.top - document.querySelector('header').getBoundingClientRect().bottom - 20;
+      });
+      await toastNow(page);
+      s = await toastPlace(page);
+      near(s.toast.y, s.heads[1].box.bottom + s.m, 'under the second head');
+      clear(s);
+      assert.ok(s.stack.bottom <= s.vh);
+    } finally { await page.close(); }
+  });
+
+  for (const push of [700, 1200]) {
+    test(`toaster with the head ${push > 1000 ? 'below the fold' : 'low in the window'} (${push}px above it), ${name}: the toast keeps the toaster's top, whole in the window`, async () => {
+      const page = await open('tests/size/toaster-head.html', `?push=${push}` + query, { width: 1440, height: 1000 });
+      try {
+        const s = await toastPlace(page);
+        near(s.toast.y, s.bar.bottom + s.m, 'the toaster\'s top');
+        assert.ok(s.stack.bottom <= s.vh, `${s.stack.bottom} in ${s.vh}`);
+        clear(s);
+      } finally { await page.close(); }
+    });
+  }
+
+  test(`toaster in a window too short for the toast under the head, ${name}: it keeps the toaster's top, whole in the window`, async () => {
+    const page = await open('tests/size/toaster-head.html', '?x=1' + query, { width: 1440, height: 240 });
+    try {
+      const s = await toastPlace(page);
+      assert.ok(s.actions.bottom + s.m + (s.stack.bottom - s.stack.y) > s.vh, 'no room under the head');
+      near(s.toast.y, s.bar.bottom + s.m, 'the toaster\'s top');
+      assert.ok(s.stack.bottom <= s.vh);
+    } finally { await page.close(); }
+  });
 }
 
 // The docs pages load the minified bundle (docs/sheen.min.css): the same rules hold there.
@@ -145,10 +280,10 @@ test('docs/elements.html: the select with wrap shows its long value whole', asyn
 
 // Each probed select: its box, its words and whether they fit, the lines they take, the chevron and the trigger.
 async function selects(page) {
-  await page.waitForFunction(() => customElements.get('sheen-select') && document.querySelectorAll('.sheen-select-trigger').length >= 6);
+  await page.waitForFunction(() => customElements.get('sheen-select') && document.querySelectorAll('.sheen-select-trigger').length >= 7);
   return page.evaluate(() => {
     const out = {};
-    for (const host of document.querySelectorAll('sheen-select[data-probe]')) {
+    for (const host of document.querySelectorAll(':is(sheen-select,sheen-lookup)[data-probe]')) {
       const words = host.querySelector('.sheen-select-value, .sheen-select-placeholder');
       const range = document.createRange();
       range.selectNodeContents(words);
@@ -176,7 +311,7 @@ for (const [name, query] of [['English light', '?lang=en&theme=light'], ['Arabic
     const page = await open('tests/size/select-wrap.html', query);
     try {
       const s = await selects(page);
-      for (const probe of ['wrap', 'wrap-control']) {
+      for (const probe of ['wrap', 'wrap-control', 'wrap-lookup']) {
         const f = s[probe];
         assert.equal(f.text, s.words.long, probe);
         assert.ok(f.fits, `${probe}: the value is not cut`);
