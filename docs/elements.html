@@ -15,7 +15,7 @@
 <div class="sheen-aurora" aria-hidden="true"></div>
 <main class="sheen-container" style="padding-block:32px">
   <header class="sheen-topbar sheen-glass">
-    <h1 class="sheen-topbar-title">sheen elements <span class="sheen-footnote sheen-secondary">0.16.1</span></h1>
+    <h1 class="sheen-topbar-title">sheen elements <span class="sheen-footnote sheen-secondary">0.16.2</span></h1>
     <button class="sheen-button sheen-small" id="theme" type="button">Light / dark</button>
     <button class="sheen-button sheen-small" id="dir" type="button">LTR / RTL</button>
     <button class="sheen-search-trigger" id="openCmd" type="button"><sheen-glyph name="search"></sheen-glyph><span>Command palette</span><kbd class="sheen-kbd">⌘K</kbd></button>
@@ -59,6 +59,7 @@
       <p class="demo-row">
         <a href="#s-records" id="recordLink">Record R-1001</a>
         <button class="sheen-button" id="panelBtn" type="button">Open the side panel</button>
+        <button class="sheen-button" id="editorBtn" type="button">Open an editor panel (closable="false")</button>
         <sheen-menu-button id="menuBtn" label="Export"></sheen-menu-button> <sheen-menu-button id="moreBtn" label="More actions" glyph="more"></sheen-menu-button>
       </p>
       <p class="sheen-footnote sheen-secondary" id="recordLog" role="status"></p>
@@ -158,6 +159,7 @@
 <dialog class="sheen-dialog sheen-small sheen-confirm" id="confirmDlg" role="alertdialog" aria-labelledby="cq" aria-describedby="cs"><div class="sheen-dialog-head"><h2 id="cq">Take this item offline?</h2></div><div class="sheen-dialog-body"><span class="sheen-pill"><bdi>A1</bdi></span><p id="cs">Its work moves to the next one in the same area.</p></div><div class="sheen-dialog-foot"><button class="sheen-button" type="button" autofocus onclick="this.closest('dialog').close()">Keep it</button><button class="sheen-button sheen-danger" type="button" onclick="this.closest('dialog').close()">Take offline</button></div></dialog>
 <sheen-command-palette id="cmd" hotkey label="Command palette" placeholder="Search or type a command…" empty="Nothing found" submit-label="Run “@q”"></sheen-command-palette>
 <sheen-toaster close-label="Dismiss"></sheen-toaster>
+<sheen-side-panel id="editor" label="Edit R-1001" heading="Edit R-1001" closable="false" modal class="sheen-small"><div class="sheen-fields sheen-small"><label class="sheen-form-field sheen-small"><span>Name</span><input value="R-1001"></label></div><div class="sheen-panel-foot"><button class="sheen-button" type="button" onclick="this.closest('sheen-side-panel').close()">Cancel</button></div></sheen-side-panel>
 <sheen-side-panel id="panel" label="Record R-1001" close-label="Close"><h3>Record R-1001</h3><p>The page behind keeps its scroll and selection.</p><sheen-menu-button id="panelMenu" label="Actions"></sheen-menu-button></sheen-side-panel>
 <sheen-tour id="tour" next-label="Next" back-label="Back" done-label="Done" skip-label="Skip" step-label="@n of @all"></sheen-tour>
 <script src="sheen.min.js" defer></script>
@@ -227,6 +229,7 @@ addEventListener('DOMContentLoaded', () => {
     setTimeout(() => { $('#cardFacts').textContent = 'Group A · Item 2 · 3 notes · last change today'; }, 300);
   });
   $('#panelBtn').onclick = () => $('#panel').open();
+  $('#editorBtn').onclick = () => $('#editor').open();
   $('#menuBtn').items = [{ id: 'csv', label: 'CSV' }, { id: 'pdf', label: 'PDF', disabled: true }, { id: 'xlsx', label: 'XLSX' }];
   $('#moreBtn').items = [{ id: 'history', label: 'View change history' }, { id: 'link', label: 'Copy link' }];
   $('#panelMenu').items = [{ id: 'next', label: 'Next record' }, { id: 'copy', label: 'Copy link' }];

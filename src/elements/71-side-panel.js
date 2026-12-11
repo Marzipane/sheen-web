@@ -8,6 +8,8 @@
 //   --sheen-panel-size sets its width (440px by default); class="sheen-small" makes it 400px wide, for filters and editors;
 //   class="sheen-large" 880px (0.14.0), for a form beside its preview.
 //   While it is open, a <sheen-toaster position="top"> sits at its start edge, from its size token (0.15.0, CSS only).
+//   closable="false" leaves the close button out, for a panel whose own buttons close it (an editor with Cancel); Esc, a press
+//   on the dim and close() still close it (0.16.2).
 //   Fires "sheen-panel-close".
 class SheenSidePanel extends HTMLElement {
   connectedCallback() {
@@ -44,24 +46,28 @@ class SheenSidePanel extends HTMLElement {
     });
   }
   // With a heading: the title and the close button on one row. Without: the close button alone, as before 0.7.0.
-  // An empty heading is no heading. The headed look keys on sheen-headed, which only a real heading sets.
+  // An empty heading is no heading. The headed look keys on sheen-headed, which only a real heading sets. closable="false"
+  // leaves the close button out of either (0.16.2).
   frame() {
     var heading = this.getAttribute('heading');
+    var closable = this.getAttribute('closable') !== 'false';
     this.classList.toggle('sheen-headed', !!heading);
+    if (!closable && this.closeButton.parentNode) this.closeButton.remove();
     if (heading) {
-      this.top.replaceChildren(h('h2', { class: 'sheen-panel-title', text: heading }), this.closeButton);
+      var title = h('h2', { class: 'sheen-panel-title', text: heading });
+      if (closable) this.top.replaceChildren(title, this.closeButton); else this.top.replaceChildren(title);
       this.insertBefore(this.top, this.firstChild);
     } else {
       if (this.top.parentNode) this.top.remove();
-      this.insertBefore(this.closeButton, this.firstChild);
+      if (closable) this.insertBefore(this.closeButton, this.firstChild);
     }
   }
-  static get observedAttributes() { return ['label', 'close-label', 'heading', 'hidden']; }
+  static get observedAttributes() { return ['label', 'close-label', 'heading', 'hidden', 'closable']; }
   attributeChangedCallback(name, was, now) {
     if (name === 'hidden') { if (now !== null) this.undim(); }
     else if (name === 'label') this.setAttribute('aria-label', now || '');
     else if (!this.closeButton) return;
-    else if (name === 'heading') this.frame();
+    else if (name === 'heading' || name === 'closable') this.frame();
     else this.closeButton.setAttribute('aria-label', now || '');
   }
   open() {

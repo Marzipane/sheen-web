@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.16.2
+
+A side panel can leave out its close button, for a panel whose own buttons close it. Markup from 0.16.1 keeps working
+unchanged.
+
+### Side panel
+
+- `closable="false"` on `<sheen-side-panel>` leaves the close button out, with or without a `heading`. Esc, a press on
+  the dim of a `modal` panel and `close()` still close it and give the focus back to the opener; a modal panel then
+  puts the focus on its first control. Use it only where the panel's own buttons close it, such as an editor with
+  Cancel. Left out, or `"true"`, the panel draws its close button as before, and the attribute can change at any time.
+
+### Tests
+
+- `tests/elements/panel-closable-0.16.2.test.mjs` (jsdom, 5 tests): no close button with and without a heading, the
+  default and `"true"`, a change after the panel is on the page, Esc and the dim without the button, the version.
+  Each closable test fails on 0.16.1's code; the version check moved here from the 0.16.1 file.
+
 ## 0.16.1
 
 A busy table's status line says your loading words and speaks on a page's first load, a page's own inert rows stay
