@@ -1,5 +1,55 @@
 # Changelog
 
+## 0.16.4
+
+A day heading in a chat thread, a roomy confirm, and the sidebar's sub-items in a group that their item names. Markup from
+0.16.3 keeps working unchanged: each part is a class a page opts in to.
+
+### Chat
+
+- Additive: `.sheen-chat-day` is a day heading in a `.sheen-chat`, before that day's bubbles. Its first child is the day's
+  name, a heading: 13px capitals at 600 in the secondary colour (`--sheen-size-chat-day-text`, a new token), letters
+  0.06em apart in English and none in Arabic, 4px in from the thread's start edge. An action, such as a
+  `.sheen-link-button` that loads older lines, sits at the end of the same row, on the name's middle line. The first day
+  starts the thread; a later day stands 4px further down than the thread's 10px gap. Up to 0.16.3 an app drew its own
+  row for the day.
+
+### Confirm
+
+- Additive: `sheen-roomy` on a `.sheen-dialog.sheen-small.sheen-confirm` keeps 24px between the sheet's edge and its words
+  and buttons and rounds its corners at 24px (`--sheen-space-xxl`, `--sheen-radius-card`), as a modal sheet does. With
+  `.sheen-place-center` it is the confirm of a page's own step. A confirm without it keeps the small dialog's 20.
+
+### Sidebar
+
+- Additive: `.sheen-sidebar-subitems`, a `role="group"` labelled by its item (`aria-labelledby` with the item's `id`), holds
+  an item's sub-items right after it. Up to 0.16.3 the docs, the README and the sidebar fixture put the sub-items as plain
+  links after their item, so a screen reader heard Standards, Checks, Rules, Fees, People as one run of links (WCAG 1.3.1).
+  The group stacks its sub-items 1px apart as the nav does and draws nothing of its own; the sub-items keep their 0.16.1
+  look and place. `docs/elements.html` and `tests/size/sidebar.html` now show the group.
+
+### Release job
+
+- The checkout in `release.yml`, and in CI's `dist` job, keeps no token for the steps after it
+  (`persist-credentials: false`). Those jobs download Chromium and run it before `gh release create`, which takes its own
+  token from `GH_TOKEN`.
+
+### Tests
+
+- `tests/browser/kit-0.16.4.test.mjs` (Chromium, 9 tests) on two new fixtures, `tests/size/chat-day.html` and
+  `tests/size/confirm-roomy.html`, and on `tests/size/sidebar.html`, in English light and Arabic dark: the day's words 4px
+  in from the start edge, the action on the end edge and on one middle line, the name's size, weight, capitals, spacing
+  and colour, the room above a later day, and the day and its action in the accessibility tree; the roomy confirm's 24px
+  room on each side and corners in the middle of the window against the plain confirm's 20 at 14% down; the sub-items as
+  a group named by their item in the accessibility tree, 1px apart. One more reads `docs/elements.html`. The layout tests
+  fail on 0.16.3; the accessibility tests of the day and its action pass on both.
+- `tests/elements/kit-0.16.4.test.mjs` (jsdom, 7 tests): the new rules and their place, the token, the small dialog's
+  unchanged 20, the docs and the fixture with one group each, the release and CI checkouts, the docs examples and the
+  version. One more reads every page in `docs/` and `tests/size/`: no element whose role takes no name carries an
+  `aria-label` or `aria-labelledby`, and each loading card has `aria-hidden` shapes after a visually hidden
+  `role="status"` line. 0.16.1 fixed the docs' loading cards that way; this test keeps every page there. The version
+  check moved here from the 0.16.3 file.
+
 ## 0.16.3
 
 A top toast keeps clear of the page head, and a select can show a long value whole. Markup from 0.16.2 keeps working

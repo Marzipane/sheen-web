@@ -29,4 +29,8 @@
 :where(.sheen-dialog.sheen-small.sheen-confirm .sheen-dialog-body>p){color:var(--sheen-text-secondary)}
 .sheen-dialog.sheen-small.sheen-confirm .sheen-dialog-foot{gap:max(var(--sheen-space-min),8px);margin-block-start:6px}
 .sheen-dialog.sheen-small.sheen-confirm .sheen-dialog-foot .sheen-button{block-size:var(--sheen-size-confirm-button);border-radius:calc(var(--sheen-size-confirm-button) / 2);padding-inline:16px;font-size:14.5px}
+/* a roomy confirm (0.16.4): class="sheen-dialog sheen-small sheen-confirm sheen-roomy" keeps 24px between the sheet's edge
+   and its words and buttons and rounds its corners at 24px (--sheen-space-xxl, --sheen-radius-card), as a modal sheet does.
+   Add it with .sheen-place-center for the confirm of a page's own step; a confirm without it keeps the small dialog's 20. */
+.sheen-dialog.sheen-small.sheen-confirm.sheen-roomy{padding:var(--sheen-space-xxl);border-radius:var(--sheen-radius-card)}
 /* end 0.8.0 action buttons and the confirm sheet */

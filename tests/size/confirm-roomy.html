@@ -1,0 +1,49 @@
+<!doctype html>
+<!-- 0.16.4 the roomy confirm. Two confirms with the same parts: the plain one, 14% down with 20px of room, and a roomy one in
+     the middle (sheen-roomy sheen-place-center) with 24px of room and 24px corners. The test opens one at a time.
+     ?dir=rtl&theme=dark for Arabic dark, with Arabic words. -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roomy confirm</title>
+<link rel="stylesheet" href="../../dist/sheen.css">
+<style>
+  html, body { margin: 0; }
+  body { background: var(--sheen-background); color: var(--sheen-text); }
+</style>
+</head>
+<body class="sheen">
+<dialog class="sheen-dialog sheen-small sheen-confirm" id="plain" role="alertdialog" aria-labelledby="plain-q" aria-describedby="plain-s">
+  <div class="sheen-dialog-head"><h2 id="plain-q" data-ar="إيقاف هذه الشاحنة؟">Take this van offline?</h2></div>
+  <div class="sheen-dialog-body">
+    <span class="sheen-pill"><bdi>VAN-12</bdi></span>
+    <p id="plain-s" data-ar="تنتقل مهامها إلى الشاحنة التالية في المنطقة نفسها.">Its jobs move to the next van in the same area.</p>
+  </div>
+  <div class="sheen-dialog-foot">
+    <button type="button" class="sheen-button sheen-small" data-ar="إبقاؤها">Keep it</button>
+    <button type="button" class="sheen-button sheen-small sheen-danger" data-ar="إيقاف">Take offline</button>
+  </div>
+</dialog>
+<dialog class="sheen-dialog sheen-small sheen-confirm sheen-roomy sheen-place-center" id="roomy" role="alertdialog" aria-labelledby="roomy-q" aria-describedby="roomy-s">
+  <div class="sheen-dialog-head"><h2 id="roomy-q" data-ar="إيقاف هذه الخطة مؤقتًا؟">Pause this plan?</h2></div>
+  <div class="sheen-dialog-body">
+    <span class="sheen-pill"><bdi>PL-4021</bdi></span>
+    <p id="roomy-s" data-ar="لا تُحجز زيارات أثناء الإيقاف.">No visits are booked while it is paused.</p>
+  </div>
+  <div class="sheen-dialog-foot">
+    <button type="button" class="sheen-button sheen-small" data-ar="ليس الآن">Not now</button>
+    <button type="button" class="sheen-button sheen-small sheen-glass-prominent" data-ar="إيقاف مؤقت">Pause plan</button>
+  </div>
+</dialog>
+<script>
+  const q = new URLSearchParams(location.search);
+  if (q.get('theme')) document.documentElement.setAttribute('data-theme', q.get('theme'));
+  if (q.get('dir') === 'rtl') {
+    document.documentElement.setAttribute('dir', 'rtl');
+    document.documentElement.setAttribute('lang', 'ar');
+    for (const el of document.querySelectorAll('[data-ar]')) el.textContent = el.dataset.ar;
+  }
+</script>
+</body>
+</html>
