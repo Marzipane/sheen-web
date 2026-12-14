@@ -15,7 +15,7 @@
 <div class="sheen-aurora" aria-hidden="true"></div>
 <main class="sheen-container" style="padding-block:32px">
   <header class="sheen-topbar sheen-glass">
-    <h1 class="sheen-topbar-title">sheen elements <span class="sheen-footnote sheen-secondary">0.16.3</span></h1>
+    <h1 class="sheen-topbar-title">sheen elements <span class="sheen-footnote sheen-secondary">0.16.4</span></h1>
     <button class="sheen-button sheen-small" id="theme" type="button">Light / dark</button>
     <button class="sheen-button sheen-small" id="dir" type="button">LTR / RTL</button>
     <button class="sheen-search-trigger" id="openCmd" type="button"><sheen-glyph name="search"></sheen-glyph><span>Command palette</span><kbd class="sheen-kbd">⌘K</kbd></button>
@@ -118,6 +118,7 @@
         <span class="sheen-avatar-name"><sheen-avatar name="Maria Santos" size="s"></sheen-avatar><span><b>Maria Santos</b><small>Morning team</small></span></span>
         <sheen-avatar name="Omar Haddad"></sheen-avatar><sheen-avatar name="عمر حداد" size="xs"></sheen-avatar>
         <button class="sheen-button sheen-danger" id="confirmBtn" type="button">Take offline</button>
+        <button class="sheen-button" id="roomyBtn" type="button">Pause plan</button>
       </p>
     </div>
   </section>
@@ -132,7 +133,8 @@
       <div class="sheen-panel"><h3>Score by week</h3><sheen-chart id="chartLine" kind="line" label="Score by week" height="160"></sheen-chart></div>
       <div class="sheen-panel"><h3>Load by team <span class="sheen-pill sheen-info">Booked</span></h3><sheen-chart id="chartBars" label="Load by team" height="160" highlight="0" unit="%" limit="90" limit-label="Limit 90%"></sheen-chart></div>
     </div>
-    <div class="sheen-chat" style="margin-block-start:16px;max-inline-size:520px"><div class="sheen-msg sheen-msg-user">Make 3 shorts with yellow captions</div><div class="sheen-msg sheen-msg-ai">Here is the plan: find 3 moments, make them vertical, add bold yellow captions.</div></div>
+    <!-- A day heading (0.16.4): the day's name first, then an action at the end of its row if the day has one. -->
+    <div class="sheen-chat" style="margin-block-start:16px;max-inline-size:520px"><div class="sheen-chat-day"><h3>Yesterday</h3><button class="sheen-link-button" type="button">Load older</button></div><div class="sheen-msg sheen-msg-user">Make 3 shorts with yellow captions</div><div class="sheen-chat-day"><h3>Today</h3></div><div class="sheen-msg sheen-msg-ai">Here is the plan: find 3 moments, make them vertical, add bold yellow captions.</div></div>
     <!-- Loading shapes (0.16.1): aria-hidden takes the shapes out of the accessibility tree, and a visually hidden status
          line says your app's loading words. A live region speaks when its words change: keep the line in the page before
          the load starts, write the words when it starts and empty the line when the content comes. -->
@@ -146,14 +148,17 @@
   <section id="s-sidebar"><h2 class="sheen-title">Sidebar: items and sub-items</h2>
     <!-- 0.16.1: a .sheen-sidebar-subitem is a link under its item, for an item that covers several sections. Its label
          starts where the item's label starts. The item stays aria-current="page"; the current sub-item is
-         aria-current="true", the current one of its set. -->
+         aria-current="true", the current one of its set. From 0.16.4 the sub-items sit in a .sheen-sidebar-subitems
+         group right after their item, which names it (aria-labelledby), so a screen reader hears which item they belong to. -->
     <aside class="sheen-sidebar" style="max-inline-size:248px">
       <nav class="sheen-sidebar-nav" aria-label="Sidebar">
         <a class="sheen-sidebar-item" href="#s-sidebar"><sheen-glyph class="sheen-icon" name="home" size="16"></sheen-glyph><span>Home</span></a>
-        <a class="sheen-sidebar-item" href="#s-sidebar" aria-current="page"><sheen-glyph class="sheen-icon" name="sliders" size="16"></sheen-glyph><span>Settings</span></a>
-        <a class="sheen-sidebar-subitem" href="#s-sidebar">General</a>
-        <a class="sheen-sidebar-subitem" href="#s-sidebar" aria-current="true">Rules</a>
-        <a class="sheen-sidebar-subitem" href="#s-sidebar">Fees</a>
+        <a class="sheen-sidebar-item" href="#s-sidebar" id="docs-settings" aria-current="page"><sheen-glyph class="sheen-icon" name="sliders" size="16"></sheen-glyph><span>Settings</span></a>
+        <div class="sheen-sidebar-subitems" role="group" aria-labelledby="docs-settings">
+          <a class="sheen-sidebar-subitem" href="#s-sidebar">General</a>
+          <a class="sheen-sidebar-subitem" href="#s-sidebar" aria-current="true">Rules</a>
+          <a class="sheen-sidebar-subitem" href="#s-sidebar">Fees</a>
+        </div>
         <a class="sheen-sidebar-item" href="#s-sidebar"><sheen-glyph class="sheen-icon" name="people" size="16"></sheen-glyph><span>People</span></a>
       </nav>
     </aside>
@@ -161,6 +166,8 @@
 </main>
 <dialog class="sheen-dialog" id="dlg"><div class="sheen-dialog-head"><h2>Dialog</h2></div><div class="sheen-dialog-body"><input type="range" class="sheen-range" value="40"></div><div class="sheen-dialog-foot"><button class="sheen-button" type="button" onclick="this.closest('dialog').close()">Close</button></div></dialog>
 <dialog class="sheen-dialog sheen-small sheen-confirm" id="confirmDlg" role="alertdialog" aria-labelledby="cq" aria-describedby="cs"><div class="sheen-dialog-head"><h2 id="cq">Take this item offline?</h2></div><div class="sheen-dialog-body"><span class="sheen-pill"><bdi>A1</bdi></span><p id="cs">Its work moves to the next one in the same area.</p></div><div class="sheen-dialog-foot"><button class="sheen-button" type="button" autofocus onclick="this.closest('dialog').close()">Keep it</button><button class="sheen-button sheen-danger" type="button" onclick="this.closest('dialog').close()">Take offline</button></div></dialog>
+<!-- A roomy confirm (0.16.4) in the middle of the window: the confirm of a page's own step, with 24px of room and corners. -->
+<dialog class="sheen-dialog sheen-small sheen-confirm sheen-roomy sheen-place-center" id="roomyDlg" role="alertdialog" aria-labelledby="rq" aria-describedby="rs"><div class="sheen-dialog-head"><h2 id="rq">Pause this plan?</h2></div><div class="sheen-dialog-body"><p id="rs">No visits are booked while it is paused.</p></div><div class="sheen-dialog-foot"><button class="sheen-button" type="button" autofocus onclick="this.closest('dialog').close()">Not now</button><button class="sheen-button sheen-glass-prominent" type="button" onclick="this.closest('dialog').close()">Pause plan</button></div></dialog>
 <sheen-command-palette id="cmd" hotkey label="Command palette" placeholder="Search or type a command…" empty="Nothing found" submit-label="Run “@q”"></sheen-command-palette>
 <sheen-toaster close-label="Dismiss"></sheen-toaster>
 <sheen-side-panel id="editor" label="Edit R-1001" heading="Edit R-1001" closable="false" modal class="sheen-small"><div class="sheen-fields sheen-small"><label class="sheen-form-field sheen-small"><span>Name</span><input value="R-1001"></label></div><div class="sheen-panel-foot"><button class="sheen-button" type="button" onclick="this.closest('sheen-side-panel').close()">Cancel</button></div></sheen-side-panel>
@@ -205,6 +212,7 @@ addEventListener('DOMContentLoaded', () => {
   $('#toastBtn').onclick = () => sheenElements.toast({ title: 'Export finished', message: '3 files are ready', tone: 'success', action: { label: 'Open', onClick() {} } });
   $('#dialogBtn').onclick = () => $('#dlg').showModal();
   $('#confirmBtn').onclick = () => $('#confirmDlg').showModal();
+  $('#roomyBtn').onclick = () => $('#roomyDlg').showModal();
   $('#tour').steps = [
     { target: '#s-drop sheen-drop-zone', title: 'Start here', text: 'Drop a video, or pick the sample.' },
     { target: '#openCmd', title: 'One box for everything', text: 'Press ⌘K and type what you want.' },

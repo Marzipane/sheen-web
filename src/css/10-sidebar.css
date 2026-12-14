@@ -36,6 +36,10 @@
 .sheen .sheen-sidebar-subitem{display:flex;align-items:center;padding-block:var(--sheen-space-xs);padding-inline:calc(var(--sheen-sidebar-item-padding) + var(--sheen-sidebar-item-icon) + var(--sheen-sidebar-item-gap)) var(--sheen-sidebar-item-padding);border-radius:var(--sheen-sidebar-item-radius);font-size:var(--sheen-sidebar-item-text);color:var(--sheen-text-secondary);text-decoration:none;line-height:1.25}
 .sheen .sheen-sidebar-subitem:hover{background:var(--sheen-tonal)}
 .sheen .sheen-sidebar-subitem:is([aria-current="true"],[aria-current="page"]){color:var(--sheen-accent-text);font-weight:600}
+/* An item's sub-items as a group (0.16.4): <div class="sheen-sidebar-subitems" role="group" aria-labelledby="<the item's
+   id>"> right after the item holds them, so a screen reader names the set by its item. It stacks them 1px apart, as the
+   nav does, and draws nothing of its own. */
+.sheen-sidebar-subitems{display:flex;flex-direction:column;gap:1px}
 .sheen-sidebar-foot{display:flex;flex-direction:column;gap:8px;padding:12px 16px;border-block-start:1px solid var(--sheen-separator);font-size:13px}
 .sheen-sidebar-foot>span{overflow-wrap:anywhere}
 .sheen-app-main{display:flex;flex-direction:column;min-inline-size:0;min-block-size:0}
