@@ -76,8 +76,9 @@ test('Filters options 1px apart under their label, counts at 500, an outlined 18
   has('.sheen-filter-option small{font-weight:500}');
   has('.sheen-filter-option input[type="checkbox"]{appearance:none;-webkit-appearance:none;display:inline-grid;place-content:center;border-radius:5px;box-shadow:inset 0 0 0 1.5px var(--sheen-text-tertiary);cursor:pointer}');
   has('.sheen-filter-option input[type="checkbox"]:checked{background:var(--sheen-accent);box-shadow:none}');
-  has('.sheen-filter-option input[type="checkbox"]:checked::after{content:"";inline-size:9px;block-size:5px;border-inline-start:2px solid var(--sheen-on-accent);border-block-end:2px solid var(--sheen-on-accent);transform:translateY(-1px) rotate(-45deg)}');
-  has('[dir="rtl"] .sheen-filter-option input[type="checkbox"]:checked::after{transform:translateY(-1px) rotate(45deg)}');
+  has('.sheen-filter-option input[type="checkbox"]:checked::after{content:"";direction:ltr;inline-size:9px;block-size:5px;border-inline-start:2px solid var(--sheen-on-accent);border-block-end:2px solid var(--sheen-on-accent);transform:translateY(-1px) rotate(-45deg)}');
+  // 0.17.0: a tick has no direction, so Arabic has no rule of its own (kit-0.17.test.mjs)
+  assert.ok(!css.includes('[dir="rtl"] .sheen-filter-option input[type="checkbox"]:checked::after'));
 });
 
 test('small buttons in the list kit and the Filters panel: 34px, 13.5px', () => {

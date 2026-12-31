@@ -4,7 +4,7 @@
 //   API over 10 000 rows). It is <sheen-select> (75-select.js, 76-select-more.js) with the same field, list, keys, ARIA,
 //   chips, clear button, looks and native select (the form value); only where the options come from differs.
 //   The list always opens with a search box. Opening asks for "" at once; typing asks for the trimmed query once the
-//   person stops typing for delay ms (250 by default), and never while an input method composes. Each ask fires
+//   person stops typing for delay ms (TYPING_PAUSE_MS by default, 05-typing.js), and never while an input method composes. Each ask fires
 //   sheen-lookup-query {query, signal, respond} on the element. Call respond(answer) with the options
 //   [{value, label, disabled, hint, meta, group}] (meta, 0.9.1: a short text at the row's end edge, such as a count), with {options, total} (total: how many match in all), or with a promise of
 //   either, and pass signal to fetch(). A newer ask, closing the list or leaving the page aborts the signal, and the
@@ -25,8 +25,6 @@
 //   chosen options are the starting choice and the others go. A single lookup keeps a hidden "" option first, so
 //   nothing chosen is the value "" and required works as on a select with a placeholder option.
 if (typeof SheenSelect === 'function' && typeof SheenSelect.prototype.buildSearch === 'function') (function () {
-  var LOOKUP_DELAY = 250;
-
   // The entries of an answer or a choice, by their value as text: a value twice keeps its first entry, and "" (nothing
   // chosen) is no entry.
   function lookupEntries(list) {
@@ -195,10 +193,7 @@ if (typeof SheenSelect === 'function' && typeof SheenSelect.prototype.buildSearc
       this.status();
     }
 
-    delay() {
-      var d = parseFloat(this.getAttribute('delay'));
-      return isFinite(d) && d >= 0 ? d : LOOKUP_DELAY;
-    }
+    delay() { return typingPause(this); }
 
     // Asks the page for the options that match the query, now.
     ask(query) {
@@ -254,9 +249,11 @@ if (typeof SheenSelect === 'function' && typeof SheenSelect.prototype.buildSearc
     hasSearch() { return true; }
     filter() {}
 
+    // The typing comes through whenTyped (buildMore), which waits for an input method's word.
+    searched() {}
+
     // The typing: an ask once the person pauses; back to the query asked last, nothing new.
-    searched(e) {
-      if ((e && e.isComposing) || this.composing) return;
+    typed() {
       var self = this, q = this.searchInput.value.trim();
       clearTimeout(this.timer);
       this.timer = null;
@@ -275,8 +272,7 @@ if (typeof SheenSelect === 'function' && typeof SheenSelect.prototype.buildSearc
         this.spin.classList.add('sheen-lookup-spin');
         this.spin.setAttribute('hidden', '');
         input.parentElement.insertBefore(this.spin, input);
-        input.addEventListener('compositionstart', function () { self.composing = true; });
-        input.addEventListener('compositionend', function () { self.composing = false; self.searched(); });
+        whenTyped(input, function () { self.typed(); });
       }
       if (!this.statusLine) {
         this.statusWords = h('span', { class: 'sheen-lookup-words' });

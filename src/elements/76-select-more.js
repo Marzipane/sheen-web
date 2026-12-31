@@ -62,7 +62,7 @@ if (typeof SheenSelect === 'function' && typeof selectFold === 'function') (func
       'aria-autocomplete': 'list', 'aria-controls': this.list.id, autocomplete: 'off', spellcheck: 'false' });
     input.addEventListener('keydown', function (e) {
       // A key that ends a composition (IME) belongs to the input method.
-      if (e.isComposing || e.keyCode === 229) return;
+      if (ofInputMethod(e)) return;
       self.onKey(e);
       // A search box inside a form never submits it, even with nothing to pick.
       if (e.key === 'Enter') e.preventDefault();

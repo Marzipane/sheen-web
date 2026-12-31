@@ -1,5 +1,58 @@
 # Changelog
 
+## 0.17.0
+
+A QR code, a count on an icon button, a search field that searches as the person types, and one tick for both directions.
+Markup from 0.16.4 keeps working unchanged; in Arabic every tick changes its look.
+
+### QR code
+
+- Additive: `<sheen-qr-code text="…" label="…">` draws a QR code of its text in the browser (ISO/IEC 18004, byte mode, level
+  M), so no server and no image service sees the text. Set as the property, the text stays out of the markup. The four light
+  modules around the code are part of the picture. It is black on white in both themes, in forced colours and in print
+  (`--sheen-qr-module`, `--sheen-qr-ground`); the ground is a shape and no background, so a printer draws it.
+- It is 200px wide (`--sheen-size-qr-code`). A long text has more modules and widens it, so each module keeps 3px
+  (`--sheen-size-qr-module`), up to the width of its place. A text over 2331 bytes leaves it empty and fires
+  `sheen-qr-error`.
+- `sheenElements.qrModules(text)` gives the modules alone, for a page that draws them itself.
+
+### Icon button
+
+- Additive: `.sheen-icon-count` is a count on the top end corner of a `.sheen-icon-button`, white on the deal fill. Its height,
+  text size and weight are tokens (`--sheen-size-icon-count`, `--sheen-size-icon-count-text`, `--sheen-weight-count`). The
+  button frames it at no specificity, so a page that places the button itself keeps its position. `.sheen-control-count`
+  takes the same weight token; its look is unchanged.
+
+### Typing
+
+- Additive: `sheenElements.searchAsYouType(field, search, {pause})` calls `search(text)` once the typing pauses, never while an
+  input method composes a word, and at once on Enter and on the field's clear button. Chromium fires its own `search` event
+  after Enter; that one asks nothing more.
+- Additive: `dist/sheen-typing.mjs`, with types, is the same code as a module: `TYPING_PAUSE_MS` and `searchAsYouType`, for an app
+  that bundles its code or tests it without the elements.
+- The pause is one token, `time.typingPause` (`--sheen-time-typing-pause`, 250ms). `<sheen-lookup>` and `<sheen-scope-picker>`
+  read it as the default of their `delay`; up to 0.16.4 each held its own 250. A negative `delay` on a scope picker now counts
+  as none, as it does on a lookup.
+
+### Ticks
+
+- Fixed: in Arabic a tick read as an arrow pointing down. The kit draws a tick as a box with two borders, turned 45 degrees; the
+  logical side border moved to the right edge and a rule for `[dir="rtl"]` turned the box the other way, so the whole tick was
+  mirrored. A tick has no direction: it is now drawn left to right on every page, and the rules for Arabic are gone. The
+  five: a `.sheen-check` box, a `.sheen-filter-option` box, a select's chosen row, a picker's chosen option and a date preset.
+  An app that turned them back itself can drop its rule.
+
+### Tests
+
+- `tests/elements/kit-0.17.test.mjs` (jsdom) compares three codes with another implementation's, reads the drawn path back into
+  modules, and runs the search field once from the elements and once from the module.
+- `tests/browser/kit-0.17.test.mjs` (Chromium, English light and Arabic dark) measures the codes and the counts, reads the
+  code's colours on the screen, in print and in forced colours, types with real keys and through a real input method, and
+  compares each tick in Arabic with the English one, pixel for pixel, in both themes. Four new fixtures in `tests/size/`:
+  `qr-code.html`, `icon-count.html`, `search-typing.html` and `tick.html`.
+- Two older tests expected the mirrored tick (`port-0.7`, `select-css-0.8`) and now expect one tick. The version check moved here
+  from the 0.16.4 file.
+
 ## 0.16.4
 
 A day heading in a chat thread, a roomy confirm, and the sidebar's sub-items in a group that their item names. Markup from

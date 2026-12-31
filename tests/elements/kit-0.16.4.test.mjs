@@ -131,11 +131,4 @@ test('docs: the elements page shows a thread with day headings and a roomy confi
   assert.match(read('docs/elements.html'), /\$\('#roomyBtn'\)\.onclick = \(\) => \$\('#roomyDlg'\)\.showModal\(\);/);
 });
 
-test('0.16.4: the version, in package.json, the elements and the elements page; the docs bundles are dist’s', () => {
-  assert.equal(JSON.parse(read('package.json')).version, '0.16.4');
-  assert.equal(JSON.parse(read('package-lock.json')).version, '0.16.4');
-  assert.equal(page('').sheenElements.version, '0.16.4');
-  assert.match(read('docs/elements.html'), /sheen elements <span class="sheen-footnote sheen-secondary">0\.16\.4<\/span>/);
-  for (const f of ['sheen.min.css', 'sheen.min.js', 'sheen-elements.min.js']) assert.equal(read('docs/' + f), read('dist/' + f), f);
-  assert.match(read('CHANGELOG.md'), /^# Changelog\n\n## 0\.16\.4\n/);
-});
+// The version check moved to kit-0.17.test.mjs with 0.17.0.

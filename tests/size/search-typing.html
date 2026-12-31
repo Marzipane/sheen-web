@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- 0.17.0 a find row's search box that searches as the person types: each search is a line of #log. ?dir=rtl&theme=dark for
+     Arabic dark, with Arabic words. -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Search as you type</title>
+<link rel="stylesheet" href="../../dist/sheen.css">
+<style>
+  html, body { margin: 0; }
+  body { background: var(--sheen-background); color: var(--sheen-text); padding: 24px; }
+  .sheen-list-kit { max-inline-size: 640px; }
+</style>
+</head>
+<body class="sheen">
+<div class="sheen-list-kit">
+  <div class="sheen-find-row" role="search"><label class="sheen-control sheen-find"><sheen-glyph name="search" size="15"></sheen-glyph><input id="field" type="search" placeholder="Search" aria-label="Search" data-label-ar="بحث"><kbd class="sheen-kbd">/</kbd></label></div>
+</div>
+<ol id="log"></ol>
+<script src="../../dist/sheen-elements.js"></script>
+<script>
+  window.stop = sheenElements.searchAsYouType(document.getElementById('field'), (text) => {
+    const line = document.createElement('li');
+    line.textContent = JSON.stringify(text);
+    document.getElementById('log').append(line);
+  });
+</script>
+<script>
+  const q = new URLSearchParams(location.search);
+  if (q.get('theme')) document.documentElement.setAttribute('data-theme', q.get('theme'));
+  if (q.get('dir') === 'rtl') {
+    document.documentElement.setAttribute('dir', 'rtl');
+    document.documentElement.setAttribute('lang', 'ar');
+    for (const el of document.querySelectorAll('[data-ar]')) el.textContent = el.dataset.ar;
+    for (const el of document.querySelectorAll('[data-label-ar]')) el.setAttribute(el.localName === 'sheen-qr-code' ? 'label' : 'aria-label', el.dataset.labelAr);
+  }
+</script>
+</body>
+</html>
