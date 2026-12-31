@@ -1,0 +1,41 @@
+<!doctype html>
+<!-- 0.17.0 <sheen-qr-code>. #setup a sign-in address (45 modules a side), #long an address of 600 characters (93 modules),
+     #narrow the same in a 180px place, #plain without a label. ?dir=rtl&theme=dark for Arabic dark. -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QR codes</title>
+<link rel="stylesheet" href="../../dist/sheen.css">
+<style>
+  html, body { margin: 0; }
+  body { background: var(--sheen-background); color: var(--sheen-text); padding: 24px; }
+  main { display: grid; justify-items: start; gap: 24px; }
+  .place { inline-size: 180px; }
+</style>
+</head>
+<body class="sheen">
+<main>
+  <sheen-qr-code id="setup" label="QR code of the setup link" data-label-ar="رمز QR لرابط الإعداد"
+    text="otpauth://totp/Example%20App:dana%40example.com?secret=JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP&issuer=Example%20App"></sheen-qr-code>
+  <sheen-qr-code id="long" label="QR code of the long link" data-label-ar="رمز QR للرابط الطويل"></sheen-qr-code>
+  <div class="place"><sheen-qr-code id="narrow" label="QR code of the long link" data-label-ar="رمز QR للرابط الطويل"></sheen-qr-code></div>
+  <sheen-qr-code id="plain" text="https://example.com"></sheen-qr-code>
+</main>
+<script src="../../dist/sheen-elements.js"></script>
+<script>
+  // set as the property: the address stays out of the markup
+  for (const id of ['long', 'narrow']) document.getElementById(id).text = 'https://example.com/book?' + 'area=marina&'.repeat(50).slice(0, 575);
+</script>
+<script>
+  const q = new URLSearchParams(location.search);
+  if (q.get('theme')) document.documentElement.setAttribute('data-theme', q.get('theme'));
+  if (q.get('dir') === 'rtl') {
+    document.documentElement.setAttribute('dir', 'rtl');
+    document.documentElement.setAttribute('lang', 'ar');
+    for (const el of document.querySelectorAll('[data-ar]')) el.textContent = el.dataset.ar;
+    for (const el of document.querySelectorAll('[data-label-ar]')) el.setAttribute(el.localName === 'sheen-qr-code' ? 'label' : 'aria-label', el.dataset.labelAr);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+/* 0.17.0: the count on the corner of an icon button (a bell's unread messages, an inbox).
+
+   <button class="sheen-icon-button" aria-label="Messages, 3 unread"> glyph <span class="sheen-icon-count"
+   aria-hidden="true">3</span></button>: solid red over the button's top end corner, --sheen-size-icon-count tall and at
+   least as wide, wider with more digits. The page writes the number and its own "99+", and says the count in the button's
+   label, so the number here is for the eye alone. The button frames its count, at no specificity: a page that places the
+   button itself keeps its own position. Logical sides: in Arabic the count sits on the left.
+   It is made for the 44px button; on a .sheen-compact one (30px) one figure covers a corner of the glyph, more cover most of it. */
+:where(.sheen-icon-button:has(>.sheen-icon-count)){position:relative}
+.sheen-icon-count{position:absolute;inset-block-start:0;inset-inline-end:0;display:grid;place-items:center;box-sizing:border-box;min-inline-size:var(--sheen-size-icon-count);block-size:var(--sheen-size-icon-count);padding-inline:var(--sheen-space-xs);border-radius:calc(var(--sheen-size-icon-count) / 2);background:var(--sheen-deal-fill);color:var(--sheen-on-accent);font-size:var(--sheen-size-icon-count-text);font-weight:var(--sheen-weight-count);font-variant-numeric:tabular-nums;line-height:1;white-space:nowrap;pointer-events:none}
+.sheen-icon-count[hidden]{display:none}

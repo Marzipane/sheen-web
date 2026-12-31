@@ -8,6 +8,7 @@ export function page(html = '', dir = 'ltr') {
   const virtualConsole = new VirtualConsole(); // jsdom's "not implemented" (media play) stays quiet
   const dom = new JSDOM(`<!doctype html><html dir="${dir}"><body>${html}</body></html>`,
     { runScripts: 'outside-only', virtualConsole, pretendToBeVisual: true });
+  dom.window.TextEncoder = TextEncoder; // every browser has it, jsdom doesn't; the QR code reads its text as UTF-8 with it
   dom.window.eval(bundle);
   return dom.window;
 }

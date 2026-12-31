@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- 0.17.0 the five ticks: a ticked check box, a Filters option, a chosen row of a multiple and of a single select, a picker's chosen
+     option and a date preset. Each [data-tick] holds one tick; the picker draws its own after its words. ?dir=rtl&theme=dark for Arabic dark; ?css=… another
+     stylesheet, to look at an older release. -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ticks</title>
+<link rel="stylesheet" href="../../dist/sheen.css">
+<style>
+  html, body { margin: 0; }
+  body { background: var(--sheen-background); color: var(--sheen-text); padding: 24px; }
+  main { display: grid; justify-items: start; gap: 16px; }
+  [role="listbox"], [role="radiogroup"] { inline-size: 240px; }
+  .sheen-picker-option > span { flex: 1; }
+</style>
+</head>
+<body class="sheen">
+<main>
+  <label class="sheen-check"><input type="checkbox" checked data-tick="check"><span data-ar="أوافق على الشروط">I agree to the terms</span></label>
+  <label class="sheen-filter-option"><input type="checkbox" checked data-tick="filter"><span data-ar="الشمال">North</span></label>
+  <div role="listbox" aria-label="Areas" data-label-ar="المناطق" aria-multiselectable="true" class="sheen-select-list"><div role="option" aria-selected="true" class="sheen-select-option"><span class="sheen-select-check" data-tick="select-many"></span><span class="sheen-select-words" data-ar="الشمال">North</span></div></div>
+  <div role="listbox" aria-label="Area" data-label-ar="المنطقة" class="sheen-select-list"><div role="option" aria-selected="true" class="sheen-select-option"><span class="sheen-select-check" data-tick="select-one"></span><span class="sheen-select-words" data-ar="الشمال">North</span></div></div>
+  <div role="listbox" aria-label="City" data-label-ar="المدينة"><div role="option" aria-selected="true" class="sheen-picker-option"><span data-ar="دبي">Dubai</span></div></div>
+  <div role="radiogroup" aria-label="Period" data-label-ar="الفترة"><button type="button" role="radio" aria-checked="true" class="sheen-date-preset"><span class="sheen-date-tick" data-tick="preset"></span><span data-ar="اليوم">Today</span></button></div>
+</main>
+<script>
+  const css = new URLSearchParams(location.search).get('css');
+  if (css) document.querySelector('link').href = css;
+</script>
+<script>
+  const q = new URLSearchParams(location.search);
+  if (q.get('theme')) document.documentElement.setAttribute('data-theme', q.get('theme'));
+  if (q.get('dir') === 'rtl') {
+    document.documentElement.setAttribute('dir', 'rtl');
+    document.documentElement.setAttribute('lang', 'ar');
+    for (const el of document.querySelectorAll('[data-ar]')) el.textContent = el.dataset.ar;
+    for (const el of document.querySelectorAll('[data-label-ar]')) el.setAttribute(el.localName === 'sheen-qr-code' ? 'label' : 'aria-label', el.dataset.labelAr);
+  }
+</script>
+</body>
+</html>

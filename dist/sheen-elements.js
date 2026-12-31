@@ -5,13 +5,14 @@ if (typeof window === 'undefined' || window.sheenElements) return;
 var GLYPHS = {"arrow-up":"<path d=\"M12 19V5.5\"></path><path d=\"m6 11 6-6 6 6\"></path>","back":"<path d=\"M14.5 5.5 8 12l6.5 6.5\"></path>","bed":"<path d=\"M3 18V7\"></path><path d=\"M3 14h18v4\"></path><path d=\"M21 14v-2.5A2.5 2.5 0 0 0 18.5 9H11v5\"></path><circle cx=\"7\" cy=\"11\" r=\"1.6\"></circle>","bell":"<path d=\"M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15Z\"></path><path d=\"M10 20.5h4\"></path>","calendar-plus":"<rect x=\"4\" y=\"5.5\" width=\"16\" height=\"14\" rx=\"1.5\"></rect><path d=\"M4 10h16\"></path><path d=\"M8.5 3.5v4\"></path><path d=\"M15.5 3.5v4\"></path><path d=\"M12 12.5v5\"></path><path d=\"M9.5 15h5\"></path>","calendar":"<rect x=\"4\" y=\"5.5\" width=\"16\" height=\"14\" rx=\"1.5\"></rect><path d=\"M4 10h16\"></path><path d=\"M8.5 3.5v4\"></path><path d=\"M15.5 3.5v4\"></path>","car":"<path d=\"M5 16.5V12l2-5h10l2 5v4.5\"></path><path d=\"M3.5 12h17v4.5h-17Z\"></path><circle cx=\"7.5\" cy=\"14.3\" r=\".8\"></circle><circle cx=\"16.5\" cy=\"14.3\" r=\".8\"></circle><path d=\"M6 16.5v2\"></path><path d=\"M18 16.5v2\"></path>","card":"<rect x=\"3\" y=\"5.5\" width=\"18\" height=\"13\" rx=\"2\"></rect><path d=\"M3 9.5h18\"></path><path d=\"M6.5 15h4\"></path>","chat":"<path d=\"M4 5.5h16v10H9.5L5 19.5v-4H4Z\"></path><path d=\"M8.5 10.5h7\"></path>","check":"<path d=\"m5 12.5 4.5 4.5L19 7.5\"></path>","chevron-down":"<path d=\"m6 9.5 6 6 6-6\"></path>","chevron":"<path d=\"m9.5 5.5 6.5 6.5-6.5 6.5\"></path>","clock":"<circle cx=\"12\" cy=\"12\" r=\"8.5\"></circle><path d=\"M12 7.5V12l3 2\"></path>","close":"<path d=\"m6.5 6.5 11 11\"></path><path d=\"m17.5 6.5-11 11\"></path>","coin":"<circle cx=\"12\" cy=\"12\" r=\"8.5\"></circle><path d=\"M14.5 9.2c-.5-.9-1.4-1.4-2.5-1.4-1.5 0-2.6.8-2.6 2s1.1 1.6 2.6 1.9 2.6.8 2.6 2-1.1 2-2.6 2c-1.1 0-2-.5-2.5-1.4\"></path><path d=\"M12 6.3v1.5\"></path><path d=\"M12 16.2v1.5\"></path>","compass":"<circle cx=\"12\" cy=\"12\" r=\"8.5\"></circle><path d=\"m15.5 8.5-2 5-5 2 2-5Z\"></path>","compose":"<path d=\"M12 4.5H6.5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V12\"></path><path d=\"M17.5 3.5a1.8 1.8 0 0 1 2.5 2.5L12.5 13.5 9 14.5l1-3.5Z\"></path>","copy":"<rect x=\"8.5\" y=\"8.5\" width=\"11\" height=\"11\" rx=\"2\"></rect><path d=\"M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2\"></path>","directions":"<path d=\"M12 2.8 21.2 12 12 21.2 2.8 12Z\"></path><path d=\"M9.5 14.5v-2.5a1.5 1.5 0 0 1 1.5-1.5h3.5\"></path><path d=\"m13 8.5 2 2-2 2\"></path>","document":"<path d=\"M6 3.5h8l4 4v13H6Z\"></path><path d=\"M14 3.5v4h4\"></path><path d=\"M9 12.5h6\"></path><path d=\"M9 16h6\"></path>","door":"<path d=\"M5 20.5h14\"></path><path d=\"M7 20.5V4.5h10v16\"></path><circle cx=\"14\" cy=\"12.5\" r=\".9\"></circle>","download":"<path d=\"M12 4.5V15\"></path><path d=\"m7.5 10.5 4.5 4.5 4.5-4.5\"></path><path d=\"M5 19.5h14\"></path>","dumbbell":"<path d=\"M6.5 8v8\"></path><path d=\"M17.5 8v8\"></path><path d=\"M3.5 10v4\"></path><path d=\"M20.5 10v4\"></path><path d=\"M6.5 12h11\"></path>","eye":"<path d=\"M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle>","filter":"<path d=\"M4 6.5h16\"></path><path d=\"M7 12h10\"></path><path d=\"M10 17.5h4\"></path>","flag":"<path d=\"M5 20.5v-16\"></path><path d=\"M5 4.5h11l-2 4 2 4H5\"></path>","globe":"<circle cx=\"12\" cy=\"12\" r=\"8.5\"></circle><path d=\"M3.5 12h17\"></path><path d=\"M12 3.5c2.4 2.4 3.5 5.2 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.2-3.5-8.5s1.1-6.1 3.5-8.5Z\"></path>","grid":"<rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.2\"></rect><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.2\"></rect><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.2\"></rect><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.2\"></rect>","heart":"<path d=\"M12 19.5s-7.5-4.4-7.5-10A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7.5 2.5c0 5.6-7.5 10-7.5 10Z\"></path>","help":"<circle cx=\"12\" cy=\"12\" r=\"8.5\"></circle><path d=\"M9.6 9.5a2.5 2.5 0 0 1 4.8.8c0 1.7-2.4 2-2.4 3.6\"></path><path d=\"M12 16.8v.3\"></path>","hourglass":"<path d=\"M7 3.5h10\"></path><path d=\"M7 20.5h10\"></path><path d=\"M8 3.5c0 4 4 5 4 8.5 0-3.5 4-4.5 4-8.5\"></path><path d=\"M8 20.5c0-4 4-5 4-8.5 0 3.5 4 4.5 4 8.5\"></path>","id-card":"<rect x=\"3\" y=\"5.5\" width=\"18\" height=\"13\" rx=\"2\"></rect><circle cx=\"8.5\" cy=\"11\" r=\"2\"></circle><path d=\"M5.8 15.5c.6-1.4 1.6-2 2.7-2s2.1.6 2.7 2\"></path><path d=\"M14 10h4\"></path><path d=\"M14 13.5h3\"></path>","image":"<rect x=\"3.5\" y=\"4.5\" width=\"17\" height=\"15\" rx=\"2.5\"></rect><circle cx=\"9\" cy=\"10\" r=\"1.8\"></circle><path d=\"m4 17.5 5-4.5 4 3.5 2.5-2 4.5 3.5\"></path>","info":"<circle cx=\"12\" cy=\"12\" r=\"8.5\"></circle><path d=\"M12 11v5\"></path><path d=\"M12 7.6v.4\"></path>","key":"<circle cx=\"8\" cy=\"12\" r=\"3.5\"></circle><path d=\"M11.5 12H20.5\"></path><path d=\"M17.5 12v3\"></path><path d=\"M20.5 12v2\"></path>","layers":"<path d=\"m12 4 8.5 4.5L12 13 3.5 8.5Z\"></path><path d=\"m3.5 12.5 8.5 4.5 8.5-4.5\"></path><path d=\"m3.5 16.5 8.5 4.5 8.5-4.5\"></path>","link":"<path d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1\"></path><path d=\"M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1\"></path>","location":"<path d=\"M20 4 4 11l7 2 2 7Z\"></path>","lock":"<rect x=\"5\" y=\"10.5\" width=\"14\" height=\"10\" rx=\"2\"></rect><path d=\"M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5\"></path>","mail":"<rect x=\"3.5\" y=\"5.5\" width=\"17\" height=\"13\" rx=\"2\"></rect><path d=\"m4 7 8 6 8-6\"></path>","map":"<path d=\"M9 4.5 3.5 6.5v13l5.5-2 6 2 5.5-2v-13l-5.5 2-6-2Z\"></path><path d=\"M9 4.5v13\"></path><path d=\"M15 6.5v13\"></path>","mic":"<rect x=\"9\" y=\"3.5\" width=\"6\" height=\"11\" rx=\"3\"></rect><path d=\"M5.5 11.5a6.5 6.5 0 0 0 13 0\"></path><path d=\"M12 18v2.5\"></path>","minus":"<path d=\"M5 12h14\"></path>","more":"<circle cx=\"6\" cy=\"12\" r=\"1.1\"></circle><circle cx=\"12\" cy=\"12\" r=\"1.1\"></circle><circle cx=\"18\" cy=\"12\" r=\"1.1\"></circle>","navigate":"<path d=\"m4 11.5 16-7-7 16-2-7Z\"></path>","passport":"<rect x=\"5.5\" y=\"3.5\" width=\"13\" height=\"17\" rx=\"1.5\"></rect><circle cx=\"12\" cy=\"11\" r=\"3.3\"></circle><path d=\"M8.7 11h6.6\"></path><path d=\"M9 16.5h6\"></path>","people":"<circle cx=\"9\" cy=\"9\" r=\"3\"></circle><path d=\"M3.5 18.5c.8-2.8 3-4.3 5.5-4.3s4.7 1.5 5.5 4.3\"></path><circle cx=\"16.5\" cy=\"9.5\" r=\"2.5\"></circle><path d=\"M16 14.3c2.2.1 3.9 1.5 4.5 4.2\"></path>","phone":"<rect x=\"6.5\" y=\"2.5\" width=\"11\" height=\"19\" rx=\"2.5\"/><path d=\"M10.5 18.5h3\"/>","pin":"<path d=\"M12 21s6.5-6.3 6.5-11A6.5 6.5 0 0 0 5.5 10c0 4.7 6.5 11 6.5 11Z\"></path><circle cx=\"12\" cy=\"10\" r=\"2.3\"></circle>","plane":"<path d=\"M10.5 13.5 4 11l1.5-1.5 7 1L17 6c1-1 2.6-1.3 3-.9.4.4.1 2-.9 3l-4.5 4.5 1 7L14 21l-2.5-6.5-3 3V20L7 21l-1-3-3-1 1-1.5h2.5Z\"></path>","plus":"<path d=\"M12 5v14\"></path><path d=\"M5 12h14\"></path>","pool":"<path d=\"M3 17c1.5 0 1.5-1.2 3-1.2s1.5 1.2 3 1.2 1.5-1.2 3-1.2 1.5 1.2 3 1.2 1.5-1.2 3-1.2 1.5 1.2 3 1.2\"></path><path d=\"M8 14V6a2 2 0 0 1 4 0\"></path><path d=\"M14 14V6a2 2 0 0 1 4 0\"></path><path d=\"M8 9h6\"></path>","refresh":"<path d=\"M19.5 12a7.5 7.5 0 1 1-2.2-5.3\"></path><path d=\"M19.5 4.5v4h-4\"></path>","room-service":"<path d=\"M4 17.5h16\"></path><path d=\"M5.5 17.5a6.5 6.5 0 0 1 13 0\"></path><path d=\"M12 9V7.5\"></path><path d=\"M10.5 7.5h3\"></path>","search":"<circle cx=\"11\" cy=\"11\" r=\"6.5\"></circle><path d=\"M16 16l4.5 4.5\"></path>","share":"<path d=\"M12 15V4.5\"></path><path d=\"m8 8.5 4-4 4 4\"></path><path d=\"M5.5 12.5v6h13v-6\"></path>","shield":"<path d=\"M12 3.5 19 6v5.5c0 4.3-3 7.8-7 9-4-1.2-7-4.7-7-9V6Z\"></path><path d=\"m9 12 2 2 4-4\"></path>","ship":"<path d=\"M3.5 13h17l-2.2 4.5H5.7Z\"></path><path d=\"M7 13V9.5h10V13\"></path><path d=\"M10.5 9.5v-3h3v3\"></path><path d=\"M3 20.5c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1\"></path>","sidebar":"<rect x=\"3.5\" y=\"4.5\" width=\"17\" height=\"15\" rx=\"2.5\"></rect><path d=\"M9.5 4.5v15\"></path>","sign-out":"<path d=\"M14 4.5h4.5a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1-1.5 1.5H14\"></path><path d=\"M10 16.5 5.5 12 10 7.5\"></path><path d=\"M5.5 12H15\"></path>","sliders":"<path d=\"M4 7h10\"></path><path d=\"M18 7h2\"></path><circle cx=\"16\" cy=\"7\" r=\"2\"></circle><path d=\"M4 17h2\"></path><path d=\"M10 17h10\"></path><circle cx=\"8\" cy=\"17\" r=\"2\"></circle>","spa":"<path d=\"M12 20c-4.5 0-8-2.8-8.5-7 2.8 0 5.6 1.2 8.5 4.2 2.9-3 5.7-4.2 8.5-4.2-.5 4.2-4 7-8.5 7Z\"></path><path d=\"M12 17.2c-1.8-2.4-2.5-5-1.9-8C10.6 7 11.2 5.4 12 4c.8 1.4 1.4 3 1.9 5.2.6 3-.1 5.6-1.9 8Z\"></path>","sparkle":"<path d=\"M12 3.5c.6 3.9 2.6 5.9 6.5 6.5-3.9.6-5.9 2.6-6.5 6.5-.6-3.9-2.6-5.9-6.5-6.5 3.9-.6 5.9-2.6 6.5-6.5Z\"></path><path d=\"M18.5 15.5c.3 1.6 1.1 2.4 2.5 2.7-1.4.3-2.2 1.1-2.5 2.6-.3-1.5-1.1-2.3-2.5-2.6 1.4-.3 2.2-1.1 2.5-2.7Z\"></path>","star":"<path d=\"m12 4 2.4 5 5.4.6-4 3.7 1.1 5.4L12 16l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6Z\"></path>","suitcase":"<rect x=\"4\" y=\"7\" width=\"16\" height=\"12\" rx=\"1.5\"></rect><path d=\"M9 7V5h6v2\"></path><path d=\"M4 12h16\"></path>","sun":"<circle cx=\"12\" cy=\"12\" r=\"4\"></circle><path d=\"M12 2.5v2\"></path><path d=\"M12 19.5v2\"></path><path d=\"M2.5 12h2\"></path><path d=\"M19.5 12h2\"></path><path d=\"m5.3 5.3 1.4 1.4\"></path><path d=\"m17.3 17.3 1.4 1.4\"></path><path d=\"m5.3 18.7 1.4-1.4\"></path><path d=\"m17.3 6.7 1.4-1.4\"></path>","swap":"<path d=\"M7 7h11l-3-3\"></path><path d=\"M17 17H6l3 3\"></path>","tag":"<path d=\"M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1 1 0 0 1 0 1.4l-7.3 7.3a1 1 0 0 1-1.4 0Z\"></path><circle cx=\"8\" cy=\"8\" r=\"1.4\"></circle>","trash":"<path d=\"M4.5 6.5h15\"></path><path d=\"M9.5 6.5V4.5h5v2\"></path><path d=\"M6.5 6.5l1 13h9l1-13\"></path>","user":"<circle cx=\"12\" cy=\"8.5\" r=\"3.5\"></circle><path d=\"M5 19.5c1.2-3.3 4-5 7-5s5.8 1.7 7 5\"></path>","wallet":"<rect x=\"3.5\" y=\"6\" width=\"17\" height=\"13\" rx=\"2.5\"></rect><path d=\"M3.5 10h17\"></path><path d=\"M6 6V5a1.5 1.5 0 0 1 1.5-1.5h9A1.5 1.5 0 0 1 18 5v1\"></path>","waves":"<path d=\"M3 9c1.5 0 1.5-1.5 3-1.5S7.5 9 9 9s1.5-1.5 3-1.5S13.5 9 15 9s1.5-1.5 3-1.5S19.5 9 21 9\"></path><path d=\"M3 15c1.5 0 1.5-1.5 3-1.5S7.5 15 9 15s1.5-1.5 3-1.5S13.5 15 15 15s1.5-1.5 3-1.5S19.5 15 21 15\"></path>","wifi":"<path d=\"M3 9a13 13 0 0 1 18 0\"></path><path d=\"M6.2 12.5a8.5 8.5 0 0 1 11.6 0\"></path><path d=\"M9.3 15.8a4 4 0 0 1 5.4 0\"></path><circle cx=\"12\" cy=\"19\" r=\".9\"></circle>","wrench":"<path d=\"M14.5 4a5 5 0 0 0-5.6 6.6L3.8 15.7a1.8 1.8 0 0 0 2.5 2.5l5.1-5.1A5 5 0 0 0 18 7.5l-3 3-2.5-.5-.5-2.5 3-3a5 5 0 0 0-.5-.5Z\"></path>","x-circle":"<circle cx=\"12\" cy=\"12\" r=\"8.5\"></circle><path d=\"m9 9 6 6\"></path><path d=\"m15 9-6 6\"></path>","bolt":"<path d=\"M13 3 5 13.5h6L10.5 21 19 10.5h-6L13 3Z\"/>","captions":"<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"3\"/><path d=\"M10.5 10.3a2.2 2.2 0 1 0 0 3.4M17 10.3a2.2 2.2 0 1 0 0 3.4\"/>","command":"<path d=\"M9 9V6.5A2.5 2.5 0 1 0 6.5 9H9Zm0 0h6m-6 0v6m6-6V6.5A2.5 2.5 0 1 1 17.5 9H15Zm0 0v6m0 0h-6m6 0v2.5a2.5 2.5 0 1 0 2.5-2.5H15Zm-6 0v2.5A2.5 2.5 0 1 1 6.5 15H9Z\"/>","compare":"<rect x=\"3.5\" y=\"4.5\" width=\"17\" height=\"15\" rx=\"2.5\"/><path d=\"M12 2.5v19\"/><path d=\"m8.5 10.5-2 1.5 2 1.5M15.5 10.5l2 1.5-2 1.5\"/>","export":"<path d=\"M12 4.5v11M7.5 11 12 15.5 16.5 11\"/><path d=\"M4.5 15v2.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V15\"/>","eye-off":"<path d=\"M3.5 3.5l17 17M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 8.5 4.5 9.2 6-.3.7-1.2 2-2.6 3.3M6.5 7.6C4.6 8.9 3.3 10.8 2.8 12c.7 1.5 4.2 6 9.2 6a9.6 9.6 0 0 0 4.2-1\"/><path d=\"M9.9 9.9a3 3 0 0 0 4.2 4.2\"/>","film":"<rect x=\"3.5\" y=\"4.5\" width=\"17\" height=\"15\" rx=\"2.5\"/><path d=\"M7.5 4.5v15M16.5 4.5v15M3.5 9.5h4M3.5 14.5h4M16.5 9.5h4M16.5 14.5h4\"/>","folder":"<path d=\"M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z\"/>","gauge":"<path d=\"M4.2 17a8.5 8.5 0 1 1 15.6 0\"/><path d=\"m12 13 3.8-3.8\"/><circle cx=\"12\" cy=\"13\" r=\"1.3\"/>","history":"<path d=\"M4 12a8 8 0 1 0 2.4-5.7L4 8.7\"/><path d=\"M4 4.5v4.2h4.2M12 8v4.5l3 1.8\"/>","home":"<path d=\"M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-5.5H9v5.5H5.5A1.5 1.5 0 0 1 4 19Z\"/>","image-frame":"<rect x=\"3.5\" y=\"4.5\" width=\"17\" height=\"15\" rx=\"2.5\"/><circle cx=\"9\" cy=\"10\" r=\"1.8\"/><path d=\"m4.5 18 5.5-5 3.5 3 2.5-2 4 3.5\"/>","keyboard":"<rect x=\"2.5\" y=\"6\" width=\"19\" height=\"12\" rx=\"2.5\"/><path d=\"M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M8 14.5h8\"/>","list":"<path d=\"M9 6.5h11M9 12h11M9 17.5h11\"/><circle cx=\"4.8\" cy=\"6.5\" r=\".9\"/><circle cx=\"4.8\" cy=\"12\" r=\".9\"/><circle cx=\"4.8\" cy=\"17.5\" r=\".9\"/>","music":"<path d=\"M9 18V6.5l11-2v11\"/><circle cx=\"6.5\" cy=\"18\" r=\"2.5\"/><circle cx=\"17.5\" cy=\"15.5\" r=\"2.5\"/>","mute":"<path d=\"M4.5 9.5h3l4.5-4v13l-4.5-4h-3a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1Z\"/><path d=\"m16 9.5 5 5M21 9.5l-5 5\"/>","nodes":"<rect x=\"3\" y=\"4\" width=\"6.5\" height=\"5\" rx=\"1.5\"/><rect x=\"14.5\" y=\"15\" width=\"6.5\" height=\"5\" rx=\"1.5\"/><path d=\"M9.5 6.5h3a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2\"/>","palette":"<path d=\"M12 3.5a8.5 8.5 0 0 0 0 17c1.1 0 1.7-.8 1.7-1.6 0-.9-.7-1.3-.7-2.2 0-1 .8-1.7 1.8-1.7H17a3.5 3.5 0 0 0 3.5-3.5c0-4.4-3.8-8-8.5-8Z\"/><circle cx=\"7.8\" cy=\"11\" r=\".9\"/><circle cx=\"10.5\" cy=\"7.5\" r=\".9\"/><circle cx=\"15\" cy=\"8\" r=\".9\"/>","pause":"<rect x=\"6.5\" y=\"5\" width=\"3.6\" height=\"14\" rx=\"1.2\"/><rect x=\"13.9\" y=\"5\" width=\"3.6\" height=\"14\" rx=\"1.2\"/>","play":"<path d=\"M7.5 5.2v13.6c0 .8.9 1.3 1.6.9l10.6-6.8c.6-.4.6-1.3 0-1.7L9.1 4.3c-.7-.4-1.6.1-1.6.9Z\"/>","quote":"<path d=\"M9.5 7.5H6a1.5 1.5 0 0 0-1.5 1.5v3A1.5 1.5 0 0 0 6 13.5h3v1a3 3 0 0 1-3 3M19.5 7.5H16a1.5 1.5 0 0 0-1.5 1.5v3a1.5 1.5 0 0 0 1.5 1.5h3v1a3 3 0 0 1-3 3\"/>","redo":"<path d=\"m15 14 4.5-4.5L15 5\"/><path d=\"M19.5 9.5h-9a5.5 5.5 0 0 0 0 11H13\"/>","scissors":"<circle cx=\"6.5\" cy=\"7\" r=\"2.6\"/><circle cx=\"6.5\" cy=\"17\" r=\"2.6\"/><path d=\"M8.6 8.6 19 17.5M8.6 15.4 19 6.5\"/>","skip-back":"<path d=\"M18 6.5v11L10 12l8-5.5Z\"/><path d=\"M6.5 6v12\"/>","skip-forward":"<path d=\"M6 6.5v11l8-5.5-8-5.5Z\"/><path d=\"M17.5 6v12\"/>","split":"<path d=\"M12 3.5v17\"/><path d=\"M4 7.5h5v9H4zM15 7.5h5v9h-5z\"/>","stack":"<path d=\"m12 4 8.5 4.5L12 13 3.5 8.5 12 4Z\"/><path d=\"m3.5 12.5 8.5 4.5 8.5-4.5M3.5 16.5 12 21l8.5-4.5\"/>","sun-moon":"<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4\"/>","template":"<rect x=\"3.5\" y=\"4\" width=\"17\" height=\"16\" rx=\"2.5\"/><path d=\"M3.5 9h17M9.5 9v11\"/>","text":"<path d=\"M5 6.5V5h14v1.5M12 5v14M9 19h6\"/>","timeline":"<rect x=\"3\" y=\"5\" width=\"11\" height=\"4\" rx=\"1.3\"/><rect x=\"8\" y=\"10.5\" width=\"13\" height=\"4\" rx=\"1.3\"/><rect x=\"3\" y=\"16\" width=\"8\" height=\"3.5\" rx=\"1.3\"/>","undo":"<path d=\"M9 14 4.5 9.5 9 5\"/><path d=\"M4.5 9.5h9a5.5 5.5 0 0 1 0 11H11\"/>","upload":"<path d=\"M12 15.5V4.5M7.5 9 12 4.5 16.5 9\"/><path d=\"M4.5 15v2.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V15\"/>","volume":"<path d=\"M4.5 9.5h3l4.5-4v13l-4.5-4h-3a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1Z\"/><path d=\"M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.5a7.8 7.8 0 0 1 0 11\"/>","wand":"<path d=\"m4 20 11-11M13.5 7.5l3 3\"/><path d=\"M18 3.5v3M16.5 5h3M20 9.5v2M19 10.5h2M9.5 3.5v2M8.5 4.5h2\"/>","waveform":"<path d=\"M3.5 12h1.5M7 8.5v7M10.5 5v14M14 8v8M17.5 10v4M20.5 12h0\"/>","zoom-in":"<circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/><path d=\"m20 20-4.8-4.8M10.5 8v5M8 10.5h5\"/>","zoom-out":"<circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/><path d=\"m20 20-4.8-4.8M8 10.5h5\"/>","alert":"<path d=\"M12 4 21 19.5H3Z\"/><path d=\"M12 10v4M12 17h.01\"/>","moon":"<path d=\"M20 14.2A8.5 8.5 0 1 1 9.8 4a7.5 7.5 0 0 0 10.2 10.2Z\"/>","bed-fill":"<path d=\"M2.5 6.5a1 1 0 0 1 2 0V13h7V9.5c0-.6.4-1 1-1h5.5a3.5 3.5 0 0 1 3.5 3.5v7a1 1 0 0 1-2 0v-2h-15v2a1 1 0 0 1-2 0Z\"></path><circle cx=\"7.5\" cy=\"10\" r=\"2\"></circle>","check-circle-fill":"<path fill-rule=\"evenodd\" d=\"M12 2.5a9.5 9.5 0 1 1 0 19 9.5 9.5 0 0 1 0-19Zm4.3 6.3a.9.9 0 0 0-1.3 0l-4.3 4.6-1.8-1.8a.9.9 0 1 0-1.3 1.3l2.5 2.4c.4.4 1 .4 1.3 0l5-5.3c.3-.4.3-.9-.1-1.2Z\"></path>","compass-fill":"<path fill-rule=\"evenodd\" d=\"M12 2.4a9.6 9.6 0 1 1 0 19.2 9.6 9.6 0 0 1 0-19.2Zm4.1 5.5-5.6 2.6-2.6 5.6 5.6-2.6Z\"></path>","heart-fill":"<path d=\"M12 20.3S3.5 15.5 3.5 9.3A4.6 4.6 0 0 1 12 6.8a4.6 4.6 0 0 1 8.5 2.5c0 6.2-8.5 11-8.5 11Z\"></path>","home-fill":"<path d=\"M12 3.1 2.8 10.4a.9.9 0 0 0 .6 1.6H5v7.6c0 .8.6 1.4 1.4 1.4h3.8v-5.6h3.6V21h3.8c.8 0 1.4-.6 1.4-1.4V12h1.6a.9.9 0 0 0 .6-1.6Z\"></path>","map-fill":"<path d=\"M8.6 3.6 3.9 5.4a1.4 1.4 0 0 0-.9 1.3v12.6c0 .7.7 1.2 1.3.9l4.3-1.6Z\"></path><path d=\"M10.2 3.6v15l4.6 2V5.6Z\"></path><path d=\"M16.4 5.6v15l4.7-1.8c.5-.2.9-.7.9-1.3V4.9c0-.7-.7-1.2-1.3-.9Z\"></path>","star-fill":"<path d=\"m12 3.6 2.5 5.2 5.6.6-4.2 3.8 1.2 5.6L12 16l-5.1 2.8 1.2-5.6L3.9 9.4l5.6-.6Z\"></path>","user-fill":"<circle cx=\"12\" cy=\"7.6\" r=\"4.1\"></circle><path d=\"M3.9 20c.7-4 4.1-6.6 8.1-6.6s7.4 2.6 8.1 6.6c.1.6-.4 1.1-1 1.1H4.9c-.6 0-1.1-.5-1-1.1Z\"></path>"};
 var FILLED = {"bed-fill":1,"check-circle-fill":1,"compass-fill":1,"heart-fill":1,"home-fill":1,"map-fill":1,"star-fill":1,"user-fill":1};
 var TINTS = ["blue","red","green","orange","purple","teal","violet","gray"];
+var TYPING_PAUSE_MS = 250;
 // ---- 00-core.js
 // Shared helpers for the sheen elements. Every element:
 // - draws in the light DOM, so sheen.css styles it and pages can restyle it;
 // - takes all of its words from attributes (already translated); it never renders text of its own;
 // - mirrors for dir="rtl" (positions use inset-inline-start, keys follow the reading direction);
 // - follows light/dark through the sheen tokens and stops motion under prefers-reduced-motion.
-var VERSION = '0.16.4';
+var VERSION = '0.17.0';
 
 function define(tag, cls) {
   if (!window.customElements.get(tag)) window.customElements.define(tag, cls);
@@ -297,6 +298,83 @@ function cssVar(el, name, fallback) {
   document.addEventListener('keydown', function (e) { if (e.key === 'Tab') root.setAttribute('data-sheen-keyboard', ''); }, true);
   document.addEventListener('pointerdown', function () { root.removeAttribute('data-sheen-keyboard'); }, true);
 })();
+
+// ---- 05-typing.js
+// Typing that asks something (0.17.0): a search box, a lookup, a field whose value a server answers. One pause and one way
+// with input methods for them all. This file is also the module dist/sheen-typing.mjs (build.mjs), for a page's own code
+// and its tests:
+//   import { TYPING_PAUSE_MS, searchAsYouType } from '@marzipane/sheen-web/dist/sheen-typing.mjs';
+// TYPING_PAUSE_MS: how long the typing pauses before it asks, tokens.json's time.typingPause (--sheen-time-typing-pause).
+
+// An element's own pause: its delay attribute in ms, or the default when it has none or a wrong one.
+function typingPause(el) {
+  var d = parseFloat(el.getAttribute('delay'));
+  return isFinite(d) && d >= 0 ? d : TYPING_PAUSE_MS;
+}
+
+// Whether a keydown belongs to an input method: Enter there ends the word and asks for nothing.
+function ofInputMethod(e) { return e.isComposing || e.keyCode === 229; }
+
+// Calls typed() after each change a person makes in the field. While an input method composes a word nothing is called; the
+// finished word is one change. A script that changes or moves the field in the middle of a word ends it with no
+// compositionend; leaving the field, or a key of no input method, shows that it is over. Returns a function that stops it.
+function whenTyped(field, typed) {
+  var composing = false;
+  function onStart() { composing = true; }
+  function onEnd() { composing = false; typed(); }
+  function onInput(e) { if (!composing && !e.isComposing) typed(); }
+  function onOver(e) { if (composing && !ofInputMethod(e)) onEnd(); }
+  field.addEventListener('compositionstart', onStart);
+  field.addEventListener('compositionend', onEnd);
+  field.addEventListener('blur', onOver);
+  field.addEventListener('keydown', onOver);
+  field.addEventListener('input', onInput);
+  return function () {
+    field.removeEventListener('compositionstart', onStart);
+    field.removeEventListener('compositionend', onEnd);
+    field.removeEventListener('blur', onOver);
+    field.removeEventListener('keydown', onOver);
+    field.removeEventListener('input', onInput);
+  };
+}
+
+// A search box that searches as the person types: search(text) once the typing pauses (options.pause ms, TYPING_PAUSE_MS by
+// default), and at once on Enter and on the field's own clear button. The text comes as typed, spaces included. Returns a
+// function that stops it: the pause that is out ends without a search.
+function searchAsYouType(field, search, options) {
+  var pause = options && options.pause != null ? options.pause : TYPING_PAUSE_MS;
+  var timer = null, entered = null;
+  function now() {
+    clearTimeout(timer);
+    timer = null;
+    search(field.value);
+  }
+  var stopTyped = whenTyped(field, function () {
+    entered = null;
+    clearTimeout(timer);
+    timer = setTimeout(now, pause);
+  });
+  function onKey(e) {
+    if (e.key !== 'Enter' || ofInputMethod(e)) return;
+    now();
+    entered = field.value; // read after the search, which may trim or empty the field
+  }
+  // Chromium and Safari fire "search" on a type="search" field for its clear button, and for Enter too, which has just asked
+  // for the same text.
+  function onSearch() {
+    var asked = entered === field.value;
+    entered = null;
+    if (!asked) now();
+  }
+  field.addEventListener('keydown', onKey);
+  field.addEventListener('search', onSearch);
+  return function () {
+    clearTimeout(timer);
+    stopTyped();
+    field.removeEventListener('keydown', onKey);
+    field.removeEventListener('search', onSearch);
+  };
+}
 
 // ---- 10-basics.js
 // <sheen-glyph name="play" size="20" label="Play">
@@ -1746,7 +1824,7 @@ define('sheen-side-panel', SheenSidePanel);
 //   shown" button of 0.4.0; without it the button stays hidden.
 //   Lists that grow: a group's total is how many members it has in all, so a group the page loaded only in part still
 //   counts "1 / 12" and picking every row it shows never turns into the whole group. Typing fires sheen-scope-query
-//   {query, signal, respond} once the person stops for delay ms (250 by default; the first ask goes at once). A handler
+//   {query, signal, respond} once the person stops for delay ms (TYPING_PAUSE_MS by default, 05-typing.js; the first ask goes at once). A handler
 //   that calls respond(groups), or respond with a promise of them, during the event takes the search over: the picker
 //   shows the groups it is given and no longer filters its own. An async handler that answers after an await calls
 //   event.preventDefault() first. A newer ask aborts the signal and drops the older answer. While an answer is
@@ -1771,8 +1849,8 @@ class SheenScopePicker extends HTMLElement {
       return h('label', { class: 'sheen-scope-mode' }, h('input', { type: 'radio', name: name, value: m[0], onchange: function () { self.setMode(m[0]); } }), h('span', { text: self.getAttribute(m[1]) || '' }));
     });
     this.search = h('input', { type: 'search', class: 'sheen-scope-search', autocomplete: 'off', 'aria-label': this.getAttribute('search-label') || '', placeholder: this.getAttribute('search-label') || '',
-      oninput: function (e) { self.typed(e.target.value); },
-      onkeydown: function (e) { if (e.key === 'Enter' && self.failed) { e.preventDefault(); self.ask(); } } });
+      onkeydown: function (e) { if (e.key === 'Enter' && self.failed && !ofInputMethod(e)) { e.preventDefault(); self.ask(); } } });
+    whenTyped(this.search, function () { self.askSoon(self.search.value); });
     this.shown = h('button', { type: 'button', class: 'sheen-button sheen-small sheen-scope-shown', text: this.getAttribute('select-shown-label') || '', onclick: function () { self.selectShown(); } });
     this.shown.hidden = !this.getAttribute('select-shown-label');
     this.tools = h('div', { class: 'sheen-scope-tools' }, this.search, this.shown);
@@ -1900,17 +1978,17 @@ class SheenScopePicker extends HTMLElement {
     this.changed();
   }
   // ---- the search the page answers
-  typed(text) {
+  askSoon(text) {
     this.query = text.trim().toLowerCase();
     this.asked = text.trim();
     this.halt();
     this.failed = false;
     if (!this.asked) { this.answer = null; this.busy = false; this.draw(); return; }
     if (!this.remote) { if (!this.ask()) this.draw(); return; }
-    var self = this, delay = parseInt(this.getAttribute('delay'), 10);
+    var self = this;
     this.busy = true;
     this.draw();
-    this.timer = setTimeout(function () { self.timer = null; self.ask(); }, isNaN(delay) ? 250 : Math.max(0, delay));
+    this.timer = setTimeout(function () { self.timer = null; self.ask(); }, typingPause(this));
   }
   // Fires one ask; true when a handler took it: it answered (at once or with a promise), or it called preventDefault()
   // and will answer later, as an async handler does after its await.
@@ -2814,7 +2892,7 @@ if (typeof SheenSelect === 'function' && typeof selectFold === 'function') (func
       'aria-autocomplete': 'list', 'aria-controls': this.list.id, autocomplete: 'off', spellcheck: 'false' });
     input.addEventListener('keydown', function (e) {
       // A key that ends a composition (IME) belongs to the input method.
-      if (e.isComposing || e.keyCode === 229) return;
+      if (ofInputMethod(e)) return;
       self.onKey(e);
       // A search box inside a form never submits it, even with nothing to pick.
       if (e.key === 'Enter') e.preventDefault();
@@ -3512,7 +3590,7 @@ define('sheen-date-range', SheenDateRange);
 //   API over 10 000 rows). It is <sheen-select> (75-select.js, 76-select-more.js) with the same field, list, keys, ARIA,
 //   chips, clear button, looks and native select (the form value); only where the options come from differs.
 //   The list always opens with a search box. Opening asks for "" at once; typing asks for the trimmed query once the
-//   person stops typing for delay ms (250 by default), and never while an input method composes. Each ask fires
+//   person stops typing for delay ms (TYPING_PAUSE_MS by default, 05-typing.js), and never while an input method composes. Each ask fires
 //   sheen-lookup-query {query, signal, respond} on the element. Call respond(answer) with the options
 //   [{value, label, disabled, hint, meta, group}] (meta, 0.9.1: a short text at the row's end edge, such as a count), with {options, total} (total: how many match in all), or with a promise of
 //   either, and pass signal to fetch(). A newer ask, closing the list or leaving the page aborts the signal, and the
@@ -3533,8 +3611,6 @@ define('sheen-date-range', SheenDateRange);
 //   chosen options are the starting choice and the others go. A single lookup keeps a hidden "" option first, so
 //   nothing chosen is the value "" and required works as on a select with a placeholder option.
 if (typeof SheenSelect === 'function' && typeof SheenSelect.prototype.buildSearch === 'function') (function () {
-  var LOOKUP_DELAY = 250;
-
   // The entries of an answer or a choice, by their value as text: a value twice keeps its first entry, and "" (nothing
   // chosen) is no entry.
   function lookupEntries(list) {
@@ -3703,10 +3779,7 @@ if (typeof SheenSelect === 'function' && typeof SheenSelect.prototype.buildSearc
       this.status();
     }
 
-    delay() {
-      var d = parseFloat(this.getAttribute('delay'));
-      return isFinite(d) && d >= 0 ? d : LOOKUP_DELAY;
-    }
+    delay() { return typingPause(this); }
 
     // Asks the page for the options that match the query, now.
     ask(query) {
@@ -3762,9 +3835,12 @@ if (typeof SheenSelect === 'function' && typeof SheenSelect.prototype.buildSearc
     hasSearch() { return true; }
     filter() {}
 
-    // The typing: an ask once the person pauses; back to the query asked last, nothing new.
-    searched(e) {
-      if ((e && e.isComposing) || this.composing) return;
+    // The typing comes through whenTyped (buildMore), which waits for an input method's word.
+    searched() {}
+
+    // The typing: an ask once the person pauses; back to the query asked last, nothing new. (Not typed(): the select keeps
+    // its type-ahead letters in this.typed.)
+    askSoon() {
       var self = this, q = this.searchInput.value.trim();
       clearTimeout(this.timer);
       this.timer = null;
@@ -3783,8 +3859,7 @@ if (typeof SheenSelect === 'function' && typeof SheenSelect.prototype.buildSearc
         this.spin.classList.add('sheen-lookup-spin');
         this.spin.setAttribute('hidden', '');
         input.parentElement.insertBefore(this.spin, input);
-        input.addEventListener('compositionstart', function () { self.composing = true; });
-        input.addEventListener('compositionend', function () { self.composing = false; self.searched(); });
+        whenTyped(input, function () { self.askSoon(); });
       }
       if (!this.statusLine) {
         this.statusWords = h('span', { class: 'sheen-lookup-words' });
@@ -3998,6 +4073,340 @@ class SheenChart extends HTMLElement {
 }
 define('sheen-chart', SheenChart);
 
+// ---- 80-qr-code.js
+// <sheen-qr-code text="https://example.com/setup" label="QR code of the setup link"></sheen-qr-code> (0.17.0)
+//   A QR code of a text, drawn here in the browser: the text goes to no server and no image service. ISO/IEC 18004, byte mode
+//   (UTF-8), correction level M (15 % of the code may be unreadable), the smallest version that holds the text, with the
+//   quiet zone of four light modules readers need around it. The modules are dark on a light ground in both themes, in
+//   forced colours and in print (30-qr-code.css).
+//   text      what the code holds, an attribute or the property. A text set as the property (el.text = …) stays out of the
+//             markup, for a key or another secret.
+//   label     the words a screen reader says for the picture; it can't read the text, so a page that asks for a scan also
+//             offers the text or a link. Without a label the picture is decorative.
+//   A code grows with its text: from 57 modules a side on, the picture grows too, so a module never falls under
+//   --sheen-size-qr-module while the place is wide enough. A text over 2331 bytes fits no code: the element stays empty and
+//   fires sheen-qr-error {bytes, most}.
+//   sheenElements.qrModules(text) → the dark modules, true for dark, row by row, without the quiet zone.
+var qrModules = (function () {
+  // Correction bytes per block and blocks per code at level M, by version 1 to 40 (the standard's table 9)
+  var CORRECTION = [10, 16, 26, 18, 24, 16, 18, 22, 22, 26, 30, 22, 22, 24, 24, 28, 28, 26, 26, 26, 26, 28, 28, 28, 28, 28, 28, 28, 28, 28,
+    28, 28, 28, 28, 28, 28, 28, 28, 28, 28];
+  var BLOCKS = [1, 1, 1, 2, 2, 4, 4, 4, 5, 5, 5, 8, 9, 9, 10, 10, 11, 13, 14, 16, 17, 17, 18, 20, 21, 23, 25, 26, 28, 29, 31, 33, 35, 37,
+    38, 40, 43, 45, 47, 49];
+  // level M's two bits in the format information
+  var LEVEL_M = 0;
+  // the modules a mask turns round, by the standard's eight patterns
+  var MASKS = [
+    function (r, c) { return (r + c) % 2 === 0; },
+    function (r) { return r % 2 === 0; },
+    function (r, c) { return c % 3 === 0; },
+    function (r, c) { return (r + c) % 3 === 0; },
+    function (r, c) { return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0; },
+    function (r, c) { return ((r * c) % 2) + ((r * c) % 3) === 0; },
+    function (r, c) { return (((r * c) % 2) + ((r * c) % 3)) % 2 === 0; },
+    function (r, c) { return (((r + c) % 2) + ((r * c) % 3)) % 2 === 0; }
+  ];
+
+  // Where the alignment patterns' centres sit, along each side.
+  function alignment(version) {
+    if (version === 1) return [];
+    var count = Math.floor(version / 7) + 2, last = version * 4 + 10;
+    var step = version === 32 ? 26 : Math.ceil((version * 4 + 4) / (count * 2 - 2)) * 2;
+    var centres = [6];
+    for (var i = 0; i < count - 1; i++) centres.push(last - step * (count - 2 - i));
+    return centres;
+  }
+
+  // The modules a version has for data and correction, all but its fixed patterns.
+  function roomBits(version) {
+    var side = version * 4 + 17, bits = side * side - 3 * 64 - 2 * 15 - 1 - 2 * (side - 16);
+    if (version > 1) {
+      // each alignment pattern but the three under the finders; those on the timing lines share five modules with them
+      var n = alignment(version).length;
+      bits -= (n * n - 3) * 25 - 2 * (n - 2) * 5;
+    }
+    if (version >= 7) bits -= 2 * 18;
+    return bits;
+  }
+  function dataRoom(version) { return Math.floor(roomBits(version) / 8) - CORRECTION[version - 1] * BLOCKS[version - 1]; }
+
+  // Byte mode counts its bytes in 8 bits up to version 9 and in 16 above.
+  function countBits(version) { return version < 10 ? 8 : 16; }
+  function versionFor(length) {
+    for (var version = 1; version <= CORRECTION.length; version++) {
+      if (4 + countBits(version) + length * 8 <= dataRoom(version) * 8) return version;
+    }
+    throw new RangeError('The text is too long for a QR code');
+  }
+
+  // The mode, the count and the text, closed and padded as the standard says.
+  function dataBytes(text, version) {
+    var bits = [], bytes = [], room = dataRoom(version);
+    function add(value, length) { for (var i = length - 1; i >= 0; i--) bits.push((value >>> i) & 1); }
+    add(4, 4);
+    add(text.length, countBits(version));
+    text.forEach(function (byte) { add(byte, 8); });
+    add(0, Math.min(4, room * 8 - bits.length));
+    add(0, (8 - (bits.length % 8)) % 8);
+    for (var i = 0; i < bits.length; i += 8) bytes.push(parseInt(bits.slice(i, i + 8).join(''), 2));
+    for (var pad = 0xec; bytes.length < room; pad ^= 0xec ^ 0x11) bytes.push(pad);
+    return bytes;
+  }
+
+  // A product in the Reed-Solomon field of 256 numbers, modulo x^8 + x^4 + x^3 + x^2 + 1.
+  function times(a, b) {
+    var product = 0;
+    for (var bit = 7; bit >= 0; bit--) {
+      product = (product << 1) ^ ((product >>> 7) * 0x11d);
+      product ^= ((b >>> bit) & 1) * a;
+    }
+    return product;
+  }
+
+  // The generator polynomial (x - 1)(x - 2)(x - 4)… of this degree, its leading 1 left out.
+  function generator(degree) {
+    var terms = [];
+    for (var t = 0; t < degree; t++) terms.push(t === degree - 1 ? 1 : 0);
+    for (var i = 0, root = 1; i < degree; i++, root = times(root, 2)) {
+      for (var j = 0; j < degree; j++) terms[j] = times(terms[j], root) ^ (j + 1 < degree ? terms[j + 1] : 0);
+    }
+    return terms;
+  }
+  function remainder(data, divisor) {
+    var rest = divisor.map(function () { return 0; });
+    data.forEach(function (byte) {
+      var factor = byte ^ rest.shift();
+      rest.push(0);
+      divisor.forEach(function (term, i) { rest[i] ^= times(term, factor); });
+    });
+    return rest;
+  }
+
+  // The blocks with their correction: the first byte of each, then the second, and so on.
+  function interleaved(data, version) {
+    var count = BLOCKS[version - 1], parity = CORRECTION[version - 1], divisor = generator(parity);
+    var short = Math.floor(data.length / count), long = data.length % count, blocks = [], mixed = [], i;
+    for (var b = 0, at = 0; b < count; b++) {
+      var size = short + (b < count - long ? 0 : 1);
+      blocks.push(data.slice(at, at + size));
+      at += size;
+    }
+    var checks = blocks.map(function (block) { return remainder(block, divisor); });
+    for (i = 0; i <= short; i++) blocks.forEach(function (block) { if (i < block.length) mixed.push(block[i]); });
+    for (i = 0; i < parity; i++) checks.forEach(function (check) { mixed.push(check[i]); });
+    return mixed;
+  }
+
+  // A value with the check bits of a BCH code behind it.
+  function checked(value, checks, polynomial) {
+    var rest = value;
+    for (var i = 0; i < checks; i++) rest = (rest << 1) ^ ((rest >>> (checks - 1)) * polynomial);
+    return (value << checks) | rest;
+  }
+
+  function square(side) {
+    var rows = [];
+    for (var r = 0; r < side; r++) { rows.push([]); for (var c = 0; c < side; c++) rows[r].push(false); }
+    return rows;
+  }
+
+  // The square of modules: its fixed patterns, then the data around them.
+  class Drawing {
+    constructor(version) {
+      this.side = version * 4 + 17;
+      this.dark = square(this.side);
+      // the modules of the fixed patterns and of the format: no data goes there and no mask turns them
+      this.fixed = square(this.side);
+      for (var i = 0; i < this.side; i++) {
+        this.set(6, i, 1 - (i % 2));
+        this.set(i, 6, 1 - (i % 2));
+      }
+      var self = this, end = this.side - 4, centres = alignment(version), last = centres.length - 1;
+      [[3, 3], [3, end], [end, 3]].forEach(function (at) {
+        self.rings(at[0], at[1], 4, function (ring) { return ring !== 2 && ring !== 4; });
+      });
+      centres.forEach(function (row, r) {
+        centres.forEach(function (col, c) {
+          var underFinder = (r === 0 && (c === 0 || c === last)) || (r === last && c === 0);
+          if (!underFinder) self.rings(row, col, 2, function (ring) { return ring !== 1; });
+        });
+      });
+      this.format(this.dark, 0);
+      if (version >= 7) {
+        var bits = checked(version, 12, 0x1f25);
+        for (var b = 0; b < 18; b++) {
+          var near = this.side - 11 + (b % 3);
+          this.set(Math.floor(b / 3), near, (bits >>> b) & 1);
+          this.set(near, Math.floor(b / 3), (bits >>> b) & 1);
+        }
+      }
+    }
+
+    // One module of the fixed marks: 1 is dark, 0 light.
+    set(row, col, bit) {
+      this.dark[row][col] = bit === 1;
+      this.fixed[row][col] = true;
+    }
+
+    // Rings around a centre, cut off at the edges.
+    rings(row, col, reach, dark) {
+      for (var r = row - reach; r <= row + reach; r++) {
+        for (var c = col - reach; c <= col + reach; c++) {
+          if (r < 0 || c < 0 || r >= this.side || c >= this.side) continue;
+          this.set(r, c, dark(Math.max(Math.abs(r - row), Math.abs(c - col))) ? 1 : 0);
+        }
+      }
+    }
+
+    // The level and the mask, twice, around the finders; and the one module that is always dark.
+    format(target, mask) {
+      var bits = checked((LEVEL_M << 3) | mask, 10, 0x537) ^ 0x5412, fixed = this.fixed, side = this.side;
+      function put(row, col, bit) {
+        target[row][col] = bit === 1;
+        fixed[row][col] = true;
+      }
+      for (var i = 0; i < 15; i++) {
+        put(i < 6 ? i : i < 8 ? i + 1 : side - 15 + i, 8, (bits >>> i) & 1);
+        put(8, i < 8 ? side - 1 - i : i === 8 ? 7 : 14 - i, (bits >>> i) & 1);
+      }
+      put(side - 8, 8, 1);
+    }
+
+    // The bits up and down in columns two wide, from the bottom right corner, past the fixed patterns.
+    fill(bytes) {
+      var bit = 0;
+      for (var right = this.side - 1; right > 0; right -= 2) {
+        if (right === 6) right = 5; // the upright timing line has no column pair of its own
+        var upward = ((right + 1) & 2) === 0;
+        for (var step = 0; step < this.side; step++) {
+          var row = upward ? this.side - 1 - step : step;
+          for (var col = right; col >= right - 1; col--) {
+            if (this.fixed[row][col] || bit >= bytes.length * 8) continue;
+            this.dark[row][col] = ((bytes[bit >>> 3] >>> (7 - (bit & 7))) & 1) === 1;
+            bit++;
+          }
+        }
+      }
+    }
+
+    // A copy with this mask on the data and named in the format.
+    masked(mask) {
+      var fixed = this.fixed;
+      var turned = this.dark.map(function (row, r) {
+        return row.map(function (dark, c) { return fixed[r][c] ? dark : dark !== MASKS[mask](r, c); });
+      });
+      this.format(turned, mask);
+      return turned;
+    }
+  }
+
+  // How hard the code is to read, by the standard's four rules: the mask with the lowest sum is the one to use.
+  function penalty(modules) {
+    var side = modules.length, sum = 0, count = 0;
+    var columns = modules.map(function (_, c) { return modules.map(function (row) { return row[c]; }); });
+    modules.concat(columns).forEach(function (line) {
+      var length = 0;
+      line.forEach(function (dark, i) {
+        length = dark === line[i - 1] ? length + 1 : 1;
+        if (length === 5) sum += 3;
+        else if (length > 5) sum += 1;
+      });
+      var text = line.map(function (dark) { return dark ? '1' : '0'; }).join('');
+      ['10111010000', '00001011101'].forEach(function (finder) {
+        for (var at = text.indexOf(finder); at >= 0; at = text.indexOf(finder, at + 1)) sum += 40;
+      });
+    });
+    modules.forEach(function (row, r) {
+      row.forEach(function (dark, c) {
+        if (dark) count++;
+        if (r > 0 && c > 0 && dark === row[c - 1] && dark === modules[r - 1][c] && dark === modules[r - 1][c - 1]) sum += 3;
+      });
+    });
+    return sum + Math.floor(Math.abs((count * 100) / (side * side) - 50) / 5) * 10;
+  }
+
+  return function (text) {
+    var bytes = Array.from(new TextEncoder().encode(text)), version = versionFor(bytes.length), code = new Drawing(version);
+    code.fill(interleaved(dataBytes(bytes, version), version));
+    var best = null, least = Infinity;
+    MASKS.forEach(function (_, mask) {
+      var next = code.masked(mask), hard = penalty(next);
+      if (hard < least) { best = next; least = hard; }
+    });
+    return best;
+  };
+})();
+
+// The most bytes a code of level M holds, and the light modules around it.
+var QR_MOST_BYTES = 2331, QR_QUIET = 4;
+
+// The dark modules as one SVG path, a unit a module and one box per run in a row, inside the quiet zone.
+function qrPath(modules) {
+  var d = '';
+  modules.forEach(function (row, r) {
+    for (var c = 0; c < row.length; c++) {
+      var from = c;
+      while (row[c]) c++;
+      if (c > from) d += 'M' + (from + QR_QUIET) + ' ' + (r + QR_QUIET) + 'h' + (c - from) + 'v1h-' + (c - from) + 'z';
+    }
+  });
+  return d;
+}
+
+class SheenQrCode extends HTMLElement {
+  static get observedAttributes() { return ['text', 'label']; }
+
+  connectedCallback() {
+    // A text a framework set before this element was defined sits on the instance: set it again.
+    if (Object.prototype.hasOwnProperty.call(this, 'text')) {
+      var v = this.text;
+      delete this.text;
+      this.text = v;
+      return;
+    }
+    this.draw();
+  }
+
+  attributeChangedCallback(name) {
+    if (name === 'label') { this.name(); return; }
+    this._text = null;
+    this.draw();
+  }
+
+  get text() { return this._text != null ? this._text : this.getAttribute('text') || ''; }
+  set text(v) {
+    this._text = v == null ? '' : String(v);
+    this.draw();
+  }
+
+  draw() {
+    if (!this.isConnected) return;
+    var text = this.text;
+    if (this.svg && this.drawn === text) return;
+    this.drawn = text;
+    this.svg = null;
+    this.replaceChildren();
+    if (!text) return;
+    var bytes = new TextEncoder().encode(text).length;
+    if (bytes > QR_MOST_BYTES) { emit(this, 'sheen-qr-error', { bytes: bytes, most: QR_MOST_BYTES }); return; }
+    var modules = qrModules(text), side = modules.length + 2 * QR_QUIET;
+    this.svg = svgEl('svg', { viewBox: '0 0 ' + side + ' ' + side, 'shape-rendering': 'crispEdges', focusable: 'false' });
+    this.svg.appendChild(svgEl('rect', { class: 'sheen-qr-ground', width: side, height: side }));
+    this.svg.appendChild(svgEl('path', { class: 'sheen-qr-modules', d: qrPath(modules) }));
+    this.style.setProperty('--sheen-qr-side', side);
+    this.name();
+    this.appendChild(this.svg);
+  }
+
+  name() {
+    if (!this.svg) return;
+    var label = this.getAttribute('label');
+    if (label) { this.svg.setAttribute('role', 'img'); this.svg.setAttribute('aria-label', label); this.svg.removeAttribute('aria-hidden'); }
+    else { this.svg.setAttribute('aria-hidden', 'true'); this.svg.removeAttribute('role'); this.svg.removeAttribute('aria-label'); }
+  }
+}
+define('sheen-qr-code', SheenQrCode);
+
 // ---- 99-api.js
 // window.sheenElements: the version, the glyphs and a toast shortcut.
 //   sheenElements.glyph(name, size?, label?) → <svg>    sheenElements.glyphNames() → [names]
@@ -4005,6 +4414,9 @@ define('sheen-chart', SheenChart);
 //   sheenElements.fmtTime(seconds, precise?) → "1:05"
 //   sheenElements.isCommandKey(keydownEvent) → true for Ctrl K or ⌘K, by the key's place, as the palette's hotkey reads
 //   it (0.16.0): a page that makes its palette on the first press calls preventDefault() on that press itself.
+//   sheenElements.searchAsYouType(field, search, {pause}) → stop (0.17.0): search(text) once the typing pauses, on Enter and
+//   on the field's clear button (05-typing.js); sheenElements.TYPING_PAUSE_MS is that pause.
+//   sheenElements.qrModules(text) → a QR code's modules, row by row, true for dark (0.17.0, 80-qr-code.js).
 //   sheenElements.paintRange(input) sets --sheen-range-fill from the value; every <input class="sheen-range"> on the
 //   page is painted this way on its own (when added and on each input), so the filled part follows the thumb.
 //   A busy table (0.16.0): while a .sheen-table has aria-busy="true", its rows hold shimmer shapes or old values, so each
@@ -4104,6 +4516,9 @@ window.sheenElements = {
   fmtTime: fmtTime,
   paintRange: paintRange,
   isCommandKey: isCommandKey,
+  TYPING_PAUSE_MS: TYPING_PAUSE_MS,
+  searchAsYouType: searchAsYouType,
+  qrModules: qrModules,
   toast: function (opts) {
     var t = document.querySelector('sheen-toaster');
     if (!t) { t = document.createElement('sheen-toaster'); document.body.appendChild(t); }

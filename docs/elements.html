@@ -15,7 +15,7 @@
 <div class="sheen-aurora" aria-hidden="true"></div>
 <main class="sheen-container" style="padding-block:32px">
   <header class="sheen-topbar sheen-glass">
-    <h1 class="sheen-topbar-title">sheen elements <span class="sheen-footnote sheen-secondary">0.16.4</span></h1>
+    <h1 class="sheen-topbar-title">sheen elements <span class="sheen-footnote sheen-secondary">0.17.0</span></h1>
     <button class="sheen-button sheen-small" id="theme" type="button">Light / dark</button>
     <button class="sheen-button sheen-small" id="dir" type="button">LTR / RTL</button>
     <button class="sheen-search-trigger" id="openCmd" type="button"><sheen-glyph name="search"></sheen-glyph><span>Command palette</span><kbd class="sheen-kbd">⌘K</kbd></button>
@@ -30,6 +30,8 @@
       <span class="sheen-badge sheen-ok">Done</span><span class="sheen-badge sheen-run">Running</span><span class="sheen-badge sheen-bad">Failed</span>
       <kbd class="sheen-kbd">⌘</kbd><kbd class="sheen-kbd">K</kbd>
       <label class="sheen-switch"><input type="checkbox" role="switch" checked> Notifications</label>
+      <!-- The count on an icon button's corner (0.17.0): for the eye alone, the button's label says it. -->
+      <button class="sheen-icon-button" type="button" aria-label="Messages, 3 unread"><sheen-glyph name="bell" size="20"></sheen-glyph><span class="sheen-icon-count" aria-hidden="true">3</span></button>
     </div>
   </section>
 
@@ -77,8 +79,8 @@
         <div class="sheen-view-tabs" role="tablist" aria-label="Status"><button class="sheen-view-tab" role="tab" aria-selected="false" type="button">All <small>10</small></button><button class="sheen-view-tab" role="tab" aria-selected="true" type="button">Active <small>9</small></button><button class="sheen-view-tab" role="tab" aria-selected="false" type="button">Paused <small>1</small></button></div>
         <div class="sheen-views-end"><button class="sheen-link-button" type="button">Save view</button><sheen-menu-button id="viewsBtn" label="Views"></sheen-menu-button></div>
       </div>
-      <div class="sheen-find-row" role="search"><label class="sheen-control sheen-find"><sheen-glyph name="search" size="15"></sheen-glyph><input type="search" placeholder="Search" aria-label="Search"><kbd class="sheen-kbd">/</kbd></label><button class="sheen-control sheen-compact-glyph" type="button" aria-haspopup="dialog"><sheen-glyph name="sliders" size="15"></sheen-glyph><span>Filters</span><span class="sheen-control-count">2</span></button></div>
-      <div class="sheen-applied-row" aria-live="polite"><span class="sheen-filter-chip"><span>Hub</span><b>North</b><button class="sheen-chip-remove" type="button" aria-label="Remove this filter"><sheen-glyph name="close" size="12"></sheen-glyph></button></span><button class="sheen-link-button" type="button">Clear all</button><span class="sheen-result-count">4 results</span></div>
+      <div class="sheen-find-row" role="search"><label class="sheen-control sheen-find"><sheen-glyph name="search" size="15"></sheen-glyph><input type="search" id="find" placeholder="Search" aria-label="Search"><kbd class="sheen-kbd">/</kbd></label><button class="sheen-control sheen-compact-glyph" type="button" aria-haspopup="dialog"><sheen-glyph name="sliders" size="15"></sheen-glyph><span>Filters</span><span class="sheen-control-count">2</span></button></div>
+      <div class="sheen-applied-row" aria-live="polite"><span class="sheen-filter-chip"><span>Hub</span><b>North</b><button class="sheen-chip-remove" type="button" aria-label="Remove this filter"><sheen-glyph name="close" size="12"></sheen-glyph></button></span><button class="sheen-link-button" type="button">Clear all</button><span class="sheen-result-count" id="found">4 results</span></div>
     </div>
     <div class="sheen-table-wrap" style="margin-block-start:12px">
       <div class="sheen-bulk-bar" role="region" aria-label="Bulk actions"><span class="sheen-bulk-count"><b>2</b> selected</span><button class="sheen-link-button" type="button">Select all 4</button><span class="sheen-bulk-actions"><button class="sheen-button sheen-small" type="button">Export selected</button><sheen-menu-button class="sheen-small" label="More actions"></sheen-menu-button></span><button class="sheen-link-button sheen-bulk-clear" type="button">Clear <kbd class="sheen-kbd">Esc</kbd></button></div>
@@ -143,6 +145,11 @@
     <p class="sheen-visually-hidden" role="status">Loading photos</p>
     <div class="sheen-skeleton" style="margin-block-start:16px;max-inline-size:320px" aria-hidden="true"><div class="sheen-skeleton-image"></div><div class="sheen-skeleton-line"></div><div class="sheen-skeleton-line sheen-short"></div></div>
     <p class="sheen-row" style="margin-block-start:16px"><button class="sheen-button sheen-glass-prominent" id="toastBtn" type="button">Show a toast</button><button class="sheen-button" id="tourBtn" type="button">Start the tour</button><button class="sheen-button" id="dialogBtn" type="button">Open a dialog</button></p>
+  </section>
+
+  <section id="s-qr"><h2 class="sheen-title">QR code</h2>
+    <!-- Drawn here from its text (0.17.0), dark on light in both themes and in print. The words beside it say what a camera reads. -->
+    <div class="demo-row"><sheen-qr-code text="https://github.com/Marzipane/sheen-web" label="QR code of the link beside it"></sheen-qr-code><a href="https://github.com/Marzipane/sheen-web">github.com/Marzipane/sheen-web</a></div>
   </section>
 
   <section id="s-sidebar"><h2 class="sheen-title">Sidebar: items and sub-items</h2>
@@ -218,6 +225,8 @@ addEventListener('DOMContentLoaded', () => {
     { target: '#openCmd', title: 'One box for everything', text: 'Press ⌘K and type what you want.' },
     { target: '#s-edit sheen-transcript', title: 'Edit by text', text: 'Delete words to cut the video.' }];
   $('#tourBtn').onclick = () => $('#tour').start();
+  // search as you type (0.17.0): once the typing pauses, on Enter and on the field's clear button
+  sheenElements.searchAsYouType($('#find'), (text) => { $('#found').textContent = text ? '4 results for “' + text + '”' : '4 results'; });
   // <sheen-lookup>: a fake API over 10 000 customers, 20 a page, 300 ms away, that stops when the signal aborts
   const first = ['Maria', 'Omar', 'Lina', 'Sam', 'Noor', 'Ali', 'Rita', 'Yusuf', 'Hana', 'Karim'];
   const last = ['Santos', 'Haddad', 'Khan', 'Park', 'Rossi', 'Novak', 'Silva', 'Ito', 'Brown', 'Mensah'];

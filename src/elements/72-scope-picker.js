@@ -13,7 +13,7 @@
 //   shown" button of 0.4.0; without it the button stays hidden.
 //   Lists that grow: a group's total is how many members it has in all, so a group the page loaded only in part still
 //   counts "1 / 12" and picking every row it shows never turns into the whole group. Typing fires sheen-scope-query
-//   {query, signal, respond} once the person stops for delay ms (250 by default; the first ask goes at once). A handler
+//   {query, signal, respond} once the person stops for delay ms (TYPING_PAUSE_MS by default, 05-typing.js; the first ask goes at once). A handler
 //   that calls respond(groups), or respond with a promise of them, during the event takes the search over: the picker
 //   shows the groups it is given and no longer filters its own. An async handler that answers after an await calls
 //   event.preventDefault() first. A newer ask aborts the signal and drops the older answer. While an answer is
@@ -38,8 +38,8 @@ class SheenScopePicker extends HTMLElement {
       return h('label', { class: 'sheen-scope-mode' }, h('input', { type: 'radio', name: name, value: m[0], onchange: function () { self.setMode(m[0]); } }), h('span', { text: self.getAttribute(m[1]) || '' }));
     });
     this.search = h('input', { type: 'search', class: 'sheen-scope-search', autocomplete: 'off', 'aria-label': this.getAttribute('search-label') || '', placeholder: this.getAttribute('search-label') || '',
-      oninput: function (e) { self.typed(e.target.value); },
-      onkeydown: function (e) { if (e.key === 'Enter' && self.failed) { e.preventDefault(); self.ask(); } } });
+      onkeydown: function (e) { if (e.key === 'Enter' && self.failed && !ofInputMethod(e)) { e.preventDefault(); self.ask(); } } });
+    whenTyped(this.search, function () { self.askSoon(self.search.value); });
     this.shown = h('button', { type: 'button', class: 'sheen-button sheen-small sheen-scope-shown', text: this.getAttribute('select-shown-label') || '', onclick: function () { self.selectShown(); } });
     this.shown.hidden = !this.getAttribute('select-shown-label');
     this.tools = h('div', { class: 'sheen-scope-tools' }, this.search, this.shown);
@@ -167,17 +167,17 @@ class SheenScopePicker extends HTMLElement {
     this.changed();
   }
   // ---- the search the page answers
-  typed(text) {
+  askSoon(text) {
     this.query = text.trim().toLowerCase();
     this.asked = text.trim();
     this.halt();
     this.failed = false;
     if (!this.asked) { this.answer = null; this.busy = false; this.draw(); return; }
     if (!this.remote) { if (!this.ask()) this.draw(); return; }
-    var self = this, delay = parseInt(this.getAttribute('delay'), 10);
+    var self = this;
     this.busy = true;
     this.draw();
-    this.timer = setTimeout(function () { self.timer = null; self.ask(); }, isNaN(delay) ? 250 : Math.max(0, delay));
+    this.timer = setTimeout(function () { self.timer = null; self.ask(); }, typingPause(this));
   }
   // Fires one ask; true when a handler took it: it answered (at once or with a promise), or it called preventDefault()
   // and will answer later, as an async handler does after its await.

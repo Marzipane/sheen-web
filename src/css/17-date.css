@@ -36,8 +36,7 @@ sheen-date-range[data-presets] .sheen-date-body{display:grid;grid-template-colum
 .sheen-date-preset:hover{background:var(--sheen-tonal)}
 .sheen-date-preset[aria-checked="true"]{background:color-mix(in srgb,var(--sheen-accent) 10%,transparent);font-weight:600}
 .sheen-date-tick{flex:none;inline-size:18px;block-size:18px;display:inline-grid;place-content:center}
-.sheen-date-preset[aria-checked="true"]>.sheen-date-tick::after{content:"";inline-size:9px;block-size:5px;border-inline-start:2px solid var(--sheen-accent-text);border-block-end:2px solid var(--sheen-accent-text);transform:translateY(-1px) rotate(-45deg)}
-[dir="rtl"] .sheen-date-preset[aria-checked="true"]>.sheen-date-tick::after{transform:translateY(-1px) rotate(45deg)}
+.sheen-date-preset[aria-checked="true"]>.sheen-date-tick::after{content:"";direction:ltr;inline-size:9px;block-size:5px;border-inline-start:2px solid var(--sheen-accent-text);border-block-end:2px solid var(--sheen-accent-text);transform:translateY(-1px) rotate(-45deg)}
 
 /* the calendar: the month between its arrows, the weekday names, the days */
 .sheen-cal{display:flex;flex-direction:column;gap:8px;min-inline-size:0;padding:4px;font-size:13.5px}

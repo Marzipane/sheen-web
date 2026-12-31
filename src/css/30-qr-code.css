@@ -1,0 +1,10 @@
+/* 0.17.0: <sheen-qr-code> (80-qr-code.js). Phone cameras read dark modules on a light ground, so both colours are the same
+   in light and dark (--sheen-qr-module, --sheen-qr-ground) and stay in forced colours. The ground is a shape of the
+   picture, not a background, so a printer draws it too, from a dark page as well. The picture is --sheen-size-qr-code wide;
+   a longer text has more modules, and the picture grows to give each one --sheen-size-qr-module, up to the width of its
+   place. The quiet zone is part of the picture. */
+sheen-qr-code{display:block;flex:none;inline-size:max(var(--sheen-size-qr-code),calc(var(--sheen-qr-side,0) * var(--sheen-size-qr-module)));max-inline-size:100%;break-inside:avoid;forced-color-adjust:none}
+sheen-qr-code:empty,sheen-qr-code[hidden]{display:none}
+sheen-qr-code>svg{display:block;inline-size:100%;block-size:auto;border-radius:var(--sheen-radius-field)}
+.sheen-qr-ground{fill:var(--sheen-qr-ground)}
+.sheen-qr-modules{fill:var(--sheen-qr-module)}

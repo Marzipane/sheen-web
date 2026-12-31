@@ -53,7 +53,8 @@ test('confirm: sheen-roomy gives the confirm 24px of room and 24px corners; the 
   assert.match(read('README.md'), /`\.sheen-confirm\.sheen-roomy` \(0\.16\.4\)/);
 });
 
-const GROUP = '.sheen-sidebar-subitems{display:flex;flex-direction:column;gap:1px}';
+// 0.17.0: the group takes the gap of the nav or the nav's group it sits in, both 1px
+const GROUP = '.sheen-sidebar-subitems{display:flex;flex-direction:column;gap:inherit}';
 
 test('sidebar: a group of sub-items stacks them 1px apart as the nav does; the docs and the fixture name each group by its item', () => {
   at(GROUP);
@@ -131,11 +132,4 @@ test('docs: the elements page shows a thread with day headings and a roomy confi
   assert.match(read('docs/elements.html'), /\$\('#roomyBtn'\)\.onclick = \(\) => \$\('#roomyDlg'\)\.showModal\(\);/);
 });
 
-test('0.16.4: the version, in package.json, the elements and the elements page; the docs bundles are dist’s', () => {
-  assert.equal(JSON.parse(read('package.json')).version, '0.16.4');
-  assert.equal(JSON.parse(read('package-lock.json')).version, '0.16.4');
-  assert.equal(page('').sheenElements.version, '0.16.4');
-  assert.match(read('docs/elements.html'), /sheen elements <span class="sheen-footnote sheen-secondary">0\.16\.4<\/span>/);
-  for (const f of ['sheen.min.css', 'sheen.min.js', 'sheen-elements.min.js']) assert.equal(read('docs/' + f), read('dist/' + f), f);
-  assert.match(read('CHANGELOG.md'), /^# Changelog\n\n## 0\.16\.4\n/);
-});
+// The version check moved to kit-0.17.test.mjs with 0.17.0.

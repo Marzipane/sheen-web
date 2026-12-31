@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- 0.17.0 the count on the corner of an icon button: a 44px button with 3, a compact one with 12 and one with 99+, one
+     without a count, and one the page places itself. ?dir=rtl&theme=dark for Arabic dark. -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Counts on icon buttons</title>
+<link rel="stylesheet" href="../../dist/sheen.css">
+<style>
+  html, body { margin: 0; }
+  body { background: var(--sheen-background); color: var(--sheen-text); padding: 24px; }
+  main { display: flex; align-items: center; gap: 24px; }
+  .corner { position: absolute; inset-block-end: 24px; inset-inline-start: 24px; }
+</style>
+</head>
+<body class="sheen">
+<main>
+  <button type="button" class="sheen-icon-button" id="regular" aria-label="Messages, 3 unread" data-label-ar="الرسائل، 3 غير مقروءة"><sheen-glyph name="bell" size="20"></sheen-glyph><span class="sheen-icon-count" aria-hidden="true">3</span></button>
+  <button type="button" class="sheen-icon-button sheen-compact" id="compact" aria-label="Messages, 12 unread" data-label-ar="الرسائل، 12 غير مقروءة"><sheen-glyph name="bell" size="18"></sheen-glyph><span class="sheen-icon-count" aria-hidden="true">12</span></button>
+  <button type="button" class="sheen-icon-button sheen-compact" id="many" aria-label="Messages, 1,204 unread" data-label-ar="الرسائل، 1,204 غير مقروءة"><sheen-glyph name="bell" size="18"></sheen-glyph><span class="sheen-icon-count" aria-hidden="true">99+</span></button>
+  <button type="button" class="sheen-icon-button sheen-compact" id="none" aria-label="Messages" data-label-ar="الرسائل"><sheen-glyph name="bell" size="18"></sheen-glyph></button>
+  <button type="button" class="sheen-icon-button corner" id="placed" aria-label="Messages, 3 unread" data-label-ar="الرسائل، 3 غير مقروءة"><sheen-glyph name="bell" size="20"></sheen-glyph><span class="sheen-icon-count" aria-hidden="true">3</span></button>
+</main>
+<script src="../../dist/sheen-elements.js"></script>
+<script>
+  const q = new URLSearchParams(location.search);
+  if (q.get('theme')) document.documentElement.setAttribute('data-theme', q.get('theme'));
+  if (q.get('dir') === 'rtl') {
+    document.documentElement.setAttribute('dir', 'rtl');
+    document.documentElement.setAttribute('lang', 'ar');
+    for (const el of document.querySelectorAll('[data-ar]')) el.textContent = el.dataset.ar;
+    for (const el of document.querySelectorAll('[data-label-ar]')) el.setAttribute(el.localName === 'sheen-qr-code' ? 'label' : 'aria-label', el.dataset.labelAr);
+  }
+</script>
+</body>
+</html>

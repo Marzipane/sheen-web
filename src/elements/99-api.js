@@ -4,6 +4,9 @@
 //   sheenElements.fmtTime(seconds, precise?) → "1:05"
 //   sheenElements.isCommandKey(keydownEvent) → true for Ctrl K or ⌘K, by the key's place, as the palette's hotkey reads
 //   it (0.16.0): a page that makes its palette on the first press calls preventDefault() on that press itself.
+//   sheenElements.searchAsYouType(field, search, {pause}) → stop (0.17.0): search(text) once the typing pauses, on Enter and
+//   on the field's clear button (05-typing.js); sheenElements.TYPING_PAUSE_MS is that pause.
+//   sheenElements.qrModules(text) → a QR code's modules, row by row, true for dark (0.17.0, 80-qr-code.js).
 //   sheenElements.paintRange(input) sets --sheen-range-fill from the value; every <input class="sheen-range"> on the
 //   page is painted this way on its own (when added and on each input), so the filled part follows the thumb.
 //   A busy table (0.16.0): while a .sheen-table has aria-busy="true", its rows hold shimmer shapes or old values, so each
@@ -103,6 +106,9 @@ window.sheenElements = {
   fmtTime: fmtTime,
   paintRange: paintRange,
   isCommandKey: isCommandKey,
+  TYPING_PAUSE_MS: TYPING_PAUSE_MS,
+  searchAsYouType: searchAsYouType,
+  qrModules: qrModules,
   toast: function (opts) {
     var t = document.querySelector('sheen-toaster');
     if (!t) { t = document.createElement('sheen-toaster'); document.body.appendChild(t); }

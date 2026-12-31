@@ -158,7 +158,7 @@ test('a multiple list draws an 18px box with a 5px radius, filled in the accent 
   assert.equal(ruleOf('.sheen-select-check'), 'inline-size:18px;block-size:18px;margin:0;accent-color:var(--sheen-accent);flex:none;display:inline-grid;place-content:center');
   assert.match(ruleOf('[aria-multiselectable="true"] .sheen-select-check'), /border-radius:5px;box-shadow:inset 0 0 0 1\.5px var\(--sheen-text-tertiary\)/);
   assert.equal(ruleOf('[aria-multiselectable="true"] [aria-selected="true"]>.sheen-select-check'), 'background:var(--sheen-accent);box-shadow:none');
-  assert.equal(ruleOf('[aria-selected="true"]>.sheen-select-check::after'), 'content:"";inline-size:9px;block-size:5px;border-inline-start:2px solid var(--sheen-on-accent);border-block-end:2px solid var(--sheen-on-accent);transform:translateY(-1px) rotate(-45deg)');
+  assert.equal(ruleOf('[aria-selected="true"]>.sheen-select-check::after'), 'content:"";direction:ltr;inline-size:9px;block-size:5px;border-inline-start:2px solid var(--sheen-on-accent);border-block-end:2px solid var(--sheen-on-accent);transform:translateY(-1px) rotate(-45deg)');
   const w = page(DRAWN(true));
   assert.ok(w.document.querySelector('#o1 .sheen-select-check').matches('[aria-multiselectable="true"] [aria-selected="true"]>.sheen-select-check'));
   assert.ok(!w.document.querySelector('#o2 .sheen-select-check').matches('[aria-multiselectable="true"] [aria-selected="true"]>.sheen-select-check'));
@@ -173,10 +173,10 @@ test('a single list draws no box, only the tick in the accent text colour on the
   assert.ok(!w.document.querySelector('#o2 .sheen-select-check').matches('[aria-selected="true"]>.sheen-select-check'));
 });
 
-test('in Arabic the tick mirrors, and every side is logical', () => {
-  assert.equal(ruleOf('[dir="rtl"] [aria-selected="true"]>.sheen-select-check::after'), 'transform:translateY(-1px) rotate(45deg)');
+test('in Arabic the tick is the same tick (0.17.0), and every side is logical', () => {
+  assert.ok(!css.includes('[dir="rtl"] [aria-selected="true"]>.sheen-select-check::after'), 'no rule of its own for Arabic');
   const w = page(DRAWN(true), 'rtl');
-  assert.ok(w.document.querySelector('#o1 .sheen-select-check').matches('[dir="rtl"] [aria-selected="true"]>.sheen-select-check'));
+  assert.ok(w.document.querySelector('#o1 .sheen-select-check').matches('[aria-selected="true"]>.sheen-select-check'));
   assert.ok(!/(?:^|[;{])(?:margin|padding|border)-(?:left|right)|(?:^|[;{])(?:left|right):|text-align:(?:left|right)/.test(own), '16-select.css uses logical sides only');
 });
 
