@@ -37,9 +37,9 @@
 .sheen .sheen-sidebar-subitem:hover{background:var(--sheen-tonal)}
 .sheen .sheen-sidebar-subitem:is([aria-current="true"],[aria-current="page"]){color:var(--sheen-accent-text);font-weight:600}
 /* An item's sub-items as a group (0.16.4): <div class="sheen-sidebar-subitems" role="group" aria-labelledby="<the item's
-   id>"> right after the item holds them, so a screen reader names the set by its item. It stacks them 1px apart, as the
-   nav does, and draws nothing of its own. */
-.sheen-sidebar-subitems{display:flex;flex-direction:column;gap:1px}
+   id>"> right after the item holds them, so a screen reader names the set by its item. It stacks them with the
+   gap of the nav, or of the nav's group, it sits in (0.17.0; 1px of its own before), and draws nothing of its own. */
+.sheen-sidebar-subitems{display:flex;flex-direction:column;gap:inherit}
 .sheen-sidebar-foot{display:flex;flex-direction:column;gap:8px;padding:12px 16px;border-block-start:1px solid var(--sheen-separator);font-size:13px}
 .sheen-sidebar-foot>span{overflow-wrap:anywhere}
 .sheen-app-main{display:flex;flex-direction:column;min-inline-size:0;min-block-size:0}

@@ -1,5 +1,6 @@
 // 0.17.0 in Chromium, each in English light and Arabic dark: a QR code's size, colours and name, the count on an icon
-// button's corner, one tick for both directions, and a search box under real keys and a real input method. npm run
+// button's corner, one tick for both directions, a search box under real keys and a real input method, and a lookup and a
+// scope picker searched three times over. npm run
 // test:browser (needs `npx playwright install chromium` once). The codes and the rules: tests/elements/kit-0.17.test.mjs.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
@@ -47,6 +48,10 @@ for (const [query, lang, rtl] of LANGS) {
       await page.emulateMedia({ media: 'screen', forcedColors: 'none' });
       assert.equal(await page.getByRole('img', { name: rtl ? 'رمز QR لرابط الإعداد' : 'QR code of the setup link' }).count(), 1);
       assert.equal(await page.getByRole('img').count(), 3, 'the one without a label is decorative');
+      // a page hides the setup code once it is used
+      await page.evaluate(() => { document.getElementById('setup').hidden = true; });
+      assert.equal(await page.locator('#setup').isVisible(), false);
+      assert.equal(await page.getByRole('img').count(), 2);
     } finally { await page.close(); }
   });
 
@@ -108,6 +113,124 @@ for (const [query, lang, rtl] of LANGS) {
       await cdp.send('Input.insertText', { text: 'مرحبا' });
       await page.waitForFunction(() => document.querySelectorAll('#log li').length > 0);
       assert.deepEqual(await said(), ['مرحبا']);
+    } finally { await page.close(); }
+  });
+
+  test(`search as you type (${lang}): a field changed or moved in the middle of a word still searches the next one`, async () => {
+    for (const change of ['changed', 'moved']) {
+      const page = await open('tests/size/search-typing.html', query);
+      try {
+        const cdp = await page.context().newCDPSession(page);
+        await page.click('#field');
+        await cdp.send('Input.imeSetComposition', { text: 'ma', selectionStart: 2, selectionEnd: 2 });
+        await page.evaluate((what) => {
+          const field = document.getElementById('field');
+          if (what === 'changed') field.value = '';
+          else { field.parentNode.append(field); field.value = ''; }
+        }, change);
+        await page.mouse.click(600, 600);
+        await page.click('#field');
+        await page.keyboard.type('omar');
+        await page.waitForFunction(() => document.querySelector('#log li:last-child')?.textContent === '"omar"', null, { timeout: 5000 }).catch(() => assert.fail(`${change}: no search came`));
+      } finally { await page.close(); }
+    }
+  });
+
+  test(`search as you type (${lang}): Enter asks once when the search trims the field`, async () => {
+    const page = await open('tests/size/search-typing.html', query);
+    try {
+      await page.evaluate(() => {
+        window.stop();
+        window.said = [];
+        const field = document.getElementById('field');
+        sheenElements.searchAsYouType(field, (text) => { window.said.push(text); field.value = text.trim(); }, { pause: 60000 });
+        window.searched = new Promise((resolve) => { field.addEventListener('search', resolve, { once: true }); });
+      });
+      await page.click('#field');
+      await page.keyboard.type('abc ');
+      await page.keyboard.press('Enter');
+      await page.evaluate(() => window.searched.then(() => null)); // the browser's own event for Enter
+      assert.equal(await page.inputValue('#field'), 'abc');
+      assert.deepEqual(await page.evaluate(() => window.said), ['abc ']);
+    } finally { await page.close(); }
+  });
+
+  // Four people a search narrows; the page's answers and its errors are kept.
+  const people = async (page, event, answer) => {
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    page.setDefaultTimeout(10000);
+    await page.evaluate(([type, shape]) => {
+      const all = [['a', 'Aaron'], ['b', 'Bella'], ['o', 'Omar'], ['r', 'Rosa']];
+      window.asked = [];
+      window.addEventListener(type, (e) => {
+        e.stopPropagation();
+        window.asked.push(e.detail.query);
+        const found = all.filter(([, name]) => name.toLowerCase().includes(e.detail.query));
+        e.detail.respond(shape === 'groups' ? [{ id: 'people', label: 'People', total: 4, items: found.map(([id, label]) => ({ id, label })) }] : found.map(([value, label]) => ({ value, label })));
+      }, true);
+    }, [event, answer]);
+    return errors;
+  };
+  const ROUNDS = [['om', 'o', 'Omar', 'Escape'], ['rosa', 'r', 'Rosa', 'Tab'], ['bel', 'b', 'Bella', 'Escape']];
+  const size = rtl ? '?lang=ar&theme=dark' : '';
+
+  for (const probe of ['single', 'multiple']) {
+    test(`lookup (${lang}, ${probe}): opened, closed and opened again, it searches each time and Enter picks what it found`, async () => {
+      const page = await open('tests/size/lookup.html', size);
+      try {
+        const errors = await people(page, 'sheen-lookup-query', 'options');
+        const field = page.locator(`[data-probe="${probe}"]`), rows = field.getByRole('option');
+        await field.evaluate((el) => { el.values = []; });
+        const picked = [];
+        for (const [text, value, name, leave] of ROUNDS) {
+          // closed after a look, without a choice, and opened again
+          await field.locator('.sheen-select-trigger').click();
+          await rows.nth(3).waitFor();
+          await page.keyboard.press(leave);
+          await field.locator('.sheen-select-pop').waitFor({ state: 'hidden' });
+          await field.locator('.sheen-select-trigger').click();
+          await rows.nth(3).waitFor();
+          await page.keyboard.type(text);
+          await page.waitForFunction((q) => window.asked.at(-1) === q, text).catch(() => assert.fail(`${text}: asked ${JSON.stringify(errors)}`));
+          assert.deepEqual(await rows.evaluateAll((all) => all.map((r) => r.querySelector('.sheen-select-label').textContent)), [name]);
+          await page.keyboard.press('Enter');
+          picked.push(value);
+          assert.deepEqual((await field.evaluate((el) => el.values)).sort(), probe === 'multiple' ? [...picked].sort() : [value]);
+          if (probe === 'multiple') await page.keyboard.press('Escape');
+        }
+        assert.deepEqual(errors, []);
+      } finally { await page.close(); }
+    });
+  }
+
+  test(`scope picker (${lang}): closed with All and opened again, it searches each time; an input method's half words ask nothing`, async () => {
+    const page = await open('tests/size/scope.html', size);
+    try {
+      const errors = await people(page, 'sheen-scope-query', 'groups');
+      const picker = page.locator('sheen-scope-picker').first(), field = picker.locator('.sheen-scope-search');
+      for (const [text, , name] of ROUNDS) {
+        await picker.locator('.sheen-scope-mode').nth(1).click();
+        await field.click();
+        await page.keyboard.press('ControlOrMeta+a');
+        await page.keyboard.type(text);
+        await page.waitForFunction((q) => window.asked.at(-1) === q, text);
+        assert.deepEqual(await picker.locator('.sheen-scope-item').allTextContents(), [name]);
+        await picker.locator('.sheen-scope-mode').first().click();
+        await field.waitFor({ state: 'hidden' });
+      }
+      await picker.locator('.sheen-scope-mode').nth(1).click();
+      await field.fill('');
+      const before = await page.evaluate(() => window.asked.length);
+      await field.click();
+      const cdp = await page.context().newCDPSession(page);
+      for (const half of ['に', 'にほ', 'にほん']) await cdp.send('Input.imeSetComposition', { text: half, selectionStart: half.length, selectionEnd: half.length });
+      await page.waitForTimeout(500);
+      assert.equal(await page.evaluate(() => window.asked.length), before);
+      await cdp.send('Input.insertText', { text: '日本' });
+      await page.waitForFunction(() => window.asked.at(-1) === '日本');
+      assert.equal(await page.evaluate(() => window.asked.length), before + 1);
+      assert.deepEqual(errors, []);
     } finally { await page.close(); }
   });
 }

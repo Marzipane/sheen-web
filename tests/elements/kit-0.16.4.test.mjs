@@ -53,7 +53,8 @@ test('confirm: sheen-roomy gives the confirm 24px of room and 24px corners; the 
   assert.match(read('README.md'), /`\.sheen-confirm\.sheen-roomy` \(0\.16\.4\)/);
 });
 
-const GROUP = '.sheen-sidebar-subitems{display:flex;flex-direction:column;gap:1px}';
+// 0.17.0: the group takes the gap of the nav or the nav's group it sits in, both 1px
+const GROUP = '.sheen-sidebar-subitems{display:flex;flex-direction:column;gap:inherit}';
 
 test('sidebar: a group of sub-items stacks them 1px apart as the nav does; the docs and the fixture name each group by its item', () => {
   at(GROUP);

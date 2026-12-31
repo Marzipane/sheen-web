@@ -152,6 +152,11 @@ test('QR code: dark on light by two tokens that are the same in both themes; the
   assert.match(css, /sheen-qr-code\{[^}]*forced-color-adjust:none/);
 });
 
+test('QR code and icon count: hidden, neither shows (a page hides a secret\'s code once it is used)', () => {
+  has('sheen-qr-code:empty,sheen-qr-code[hidden]{display:none}');
+  has('.sheen-icon-count[hidden]{display:none}');
+});
+
 // ---- the count on an icon button
 
 test('icon count: its size, weight and colours are tokens; the button frames it and a page\'s own position wins', () => {
@@ -243,6 +248,44 @@ for (const home of Object.keys(HOMES)) {
     assert.deepEqual(t.said, ['مرحبا']);
   });
 
+  test(`search as you type (${home}): Enter asks once when the search writes the field, trimmed or empty`, async () => {
+    for (const [write, left] of [[(text) => text.trim(), 'abc'], [() => '', '']]) {
+      const w = page('<input type="search">'), field = w.document.querySelector('input'), said = [];
+      HOMES[home](w)(field, (text) => { said.push(text); field.value = write(text); }, { pause: 20 });
+      field.value = 'abc ';
+      field.dispatchEvent(new w.InputEvent('input', { bubbles: true }));
+      field.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+      field.dispatchEvent(new w.Event('search'));
+      await wait(50);
+      assert.deepEqual([said, field.value], [['abc '], left]);
+    }
+  });
+
+  test(`search as you type (${home}): a word the browser never ends is ended by leaving the field or by a plain key`, async () => {
+    // a script that sets another text, or moves the field, stops the input method and no compositionend comes
+    for (const end of [(t) => t.fire('blur'), (t) => t.press('o')]) {
+      const t = typing(home, { pause: 20 });
+      t.compose('compositionstart');
+      t.type('ma', { isComposing: true });
+      t.field.value = '';
+      end(t);
+      t.type('omar');
+      await wait(50);
+      assert.deepEqual(t.said, ['omar']);
+    }
+  });
+
+  test(`search as you type (${home}): leaving the field after a finished word asks nothing more`, async () => {
+    const t = typing(home, { pause: 20 });
+    t.compose('compositionstart');
+    t.type('مرحبا', { isComposing: true });
+    t.compose('compositionend');
+    await wait(50);
+    t.fire('blur');
+    await wait(50);
+    assert.deepEqual(t.said, ['مرحبا']);
+  });
+
   test(`search as you type (${home}): stopped, it ends the pause that is out and hears nothing more`, async () => {
     const t = typing(home, { pause: 20 });
     t.type('ro');
@@ -280,6 +323,107 @@ test('typing: one pause for the module, the elements, the lookup and the scope p
   w.start(two, { pause: 0 });
   for (const el of [one, two]) el.dispatchEvent(new w.InputEvent('input'));
   assert.deepEqual(seen, [pause, 0]);
+});
+
+// ---- a lookup and a scope picker used more than once
+
+test('elements: no field takes the name of a method of its class or of a class it extends', () => {
+  // A field set to a string hides the method behind it: 0.17.0's lookup had a method the select's type-ahead overwrote.
+  const classes = new Map();
+  let written = 0;
+  for (const f of readdirSync(new URL('../../src/elements', import.meta.url))) {
+    const code = read('src/elements/' + f).replace(/^\s*\/\/.*$/gm, '');
+    written += code.match(/^\s*class \w+ extends/gm)?.length ?? 0;
+    for (const [, pad, name, parent, body] of code.matchAll(/^( *)class (\w+) extends (\w+) \{\n([\s\S]*?)\n\1\}/gm)) {
+      const own = (start) => [...body.matchAll(new RegExp(`^${pad}  ${start}(\\w+)\\(`, 'gm'))].map((m) => m[1]);
+      const setters = own('set ');
+      classes.set(name, { parent, methods: [...own('(?:async )?'), ...own('get ').filter((g) => !setters.includes(g))],
+        fields: [...body.matchAll(/\b(?:this|self)\.(\w+)\s*=(?!=)/g)].map((m) => m[1]) });
+    }
+  }
+  assert.equal(classes.size, written, 'every class is read');
+  assert.ok(classes.get('SheenLookup').methods.includes('ask') && classes.get('SheenSelect').fields.includes('typed'), 'methods and fields are read');
+  for (const name of classes.keys()) {
+    const chain = [];
+    for (let c = name; classes.has(c); c = classes.get(c).parent) chain.push(classes.get(c));
+    const methods = new Set(chain.flatMap((c) => c.methods));
+    assert.deepEqual([...new Set(chain.flatMap((c) => c.fields))].filter((f) => methods.has(f)), [], name);
+  }
+});
+
+const PEOPLE = [['a', 'Aaron'], ['b', 'Bella'], ['o', 'Omar'], ['r', 'Rosa']].map(([value, label]) => ({ value, label }));
+for (const many of [false, true]) {
+  test(`lookup (${many ? 'multiple' : 'single'}): opened, closed and opened again, it searches each time and Enter picks what it found`, async () => {
+    const w = page(`<sheen-lookup name="who" label="Who" delay="5"${many ? ' multiple' : ''}></sheen-lookup>`);
+    const el = w.document.querySelector('sheen-lookup'), asked = [];
+    el.addEventListener('sheen-lookup-query', (e) => {
+      asked.push(e.detail.query);
+      e.detail.respond(PEOPLE.filter((p) => p.label.toLowerCase().includes(e.detail.query)));
+    });
+    await wait(0);
+    const picked = [];
+    for (const [text, value] of [['om', 'o'], ['rosa', 'r'], ['be', 'b']]) {
+      el.open();
+      const input = el.querySelector('.sheen-select-input');
+      input.value = text;
+      input.dispatchEvent(new w.InputEvent('input', { bubbles: true }));
+      await wait(40);
+      assert.equal(el.querySelectorAll('.sheen-select-option').length, 1, `${text}: the rows it found`);
+      input.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+      picked.push(value);
+      assert.deepEqual(plain(el.values).sort(), many ? [...picked].sort() : [value]);
+      el.close();
+    }
+    assert.deepEqual(asked, ['', 'om', '', 'rosa', '', 'be']);
+  });
+}
+
+function scope() {
+  const w = page('<div id="one"><sheen-scope-picker label="Who" all-label="All" chosen-label="Only" except-label="Except" search-label="Search" delay="5"></sheen-scope-picker></div><div id="two"></div>');
+  const el = w.document.querySelector('sheen-scope-picker'), asked = [];
+  const found = (q) => [{ id: 'g', label: 'People', total: 4, items: PEOPLE.map((p) => ({ id: p.value, label: p.label })).filter((i) => i.label.toLowerCase().includes(q)) }];
+  el.groups = found('');
+  el.addEventListener('sheen-scope-query', (e) => { asked.push(e.detail.query); e.detail.respond(found(e.detail.query)); });
+  return { w, el, asked, input: el.querySelector('.sheen-scope-search'), mode: (m) => { const r = el.querySelector(`input[value="${m}"]`); r.checked = true; r.dispatchEvent(new w.Event('change', { bubbles: true })); },
+    type(text, init = {}) { this.input.value = text; this.input.dispatchEvent(new w.InputEvent('input', { bubbles: true, ...init })); },
+    names: () => [...el.querySelectorAll('.sheen-scope-item')].map((r) => r.textContent) };
+}
+
+test('scope picker: its search closed with All and opened again, or moved on the page, asks each time', async () => {
+  const s = scope();
+  for (const [text, name, home] of [['om', 'Omar', 'two'], ['rosa', 'Rosa', 'one'], ['be', 'Bella', 'two']]) {
+    s.mode('only');
+    s.type(text);
+    await wait(40);
+    assert.deepEqual(s.names(), [name]);
+    s.mode('all');
+    assert.equal(s.el.querySelector('.sheen-scope-body').hidden, true);
+    s.w.document.getElementById(home).append(s.el);
+  }
+  assert.deepEqual(s.asked, ['om', 'rosa', 'be']);
+});
+
+test('scope picker: an input method\'s word is one change, and its Enter asks nothing again', async () => {
+  const s = scope();
+  s.mode('only');
+  s.input.dispatchEvent(new s.w.CompositionEvent('compositionstart', { bubbles: true }));
+  for (const half of ['o', 'om']) s.type(half, { isComposing: true });
+  await wait(40);
+  assert.deepEqual(s.asked, []);
+  s.input.value = 'omar';
+  s.input.dispatchEvent(new s.w.CompositionEvent('compositionend', { bubbles: true }));
+  await wait(40);
+  assert.deepEqual(s.asked, ['omar']);
+  // after an error Enter asks again; the Enter that ends a word doesn't
+  s.el.addEventListener('sheen-scope-query', (e) => { e.stopImmediatePropagation(); s.asked.push(e.detail.query); e.detail.respond(Promise.reject(new Error('offline'))); }, { capture: true });
+  s.type('rosa');
+  await wait(40);
+  const enter = (init) => s.input.dispatchEvent(new s.w.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true, ...init }));
+  enter({ isComposing: true });
+  enter({ keyCode: 229 });
+  assert.deepEqual(s.asked, ['omar', 'rosa']);
+  enter({});
+  assert.deepEqual(s.asked, ['omar', 'rosa', 'rosa']);
 });
 
 test('typing: the module\'s types name what it exports', async () => {
@@ -327,4 +471,13 @@ test('0.17.0: the version, in package.json, the elements and the elements page; 
   assert.match(read('docs/elements.html'), /sheen elements <span class="sheen-footnote sheen-secondary">0\.17\.0<\/span>/);
   for (const f of ['sheen.min.css', 'sheen.min.js', 'sheen-elements.min.js']) assert.equal(read('docs/' + f), read('dist/' + f), f);
   assert.match(read('CHANGELOG.md'), /^# Changelog\n\n## 0\.17\.0\n/);
+});
+
+test('CI: no checkout keeps its token for the steps after it, and CI may only read the repo', () => {
+  for (const f of ['ci.yml', 'release.yml']) {
+    const steps = read('.github/workflows/' + f).split(/\n\s+- (?=uses|run|name|if)/).filter((s) => s.startsWith('uses: actions/checkout@'));
+    assert.ok(steps.length > 0, f);
+    for (const step of steps) assert.match(step, /with: \{ persist-credentials: false \}/, f);
+  }
+  assert.match(read('.github/workflows/ci.yml'), /\npermissions:\n  contents: read\n/);
 });

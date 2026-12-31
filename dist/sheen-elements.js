@@ -316,18 +316,24 @@ function typingPause(el) {
 function ofInputMethod(e) { return e.isComposing || e.keyCode === 229; }
 
 // Calls typed() after each change a person makes in the field. While an input method composes a word nothing is called; the
-// finished word is one change. Returns a function that stops it.
+// finished word is one change. A script that changes or moves the field in the middle of a word ends it with no
+// compositionend; leaving the field, or a key of no input method, shows that it is over. Returns a function that stops it.
 function whenTyped(field, typed) {
   var composing = false;
   function onStart() { composing = true; }
   function onEnd() { composing = false; typed(); }
   function onInput(e) { if (!composing && !e.isComposing) typed(); }
+  function onOver(e) { if (composing && !ofInputMethod(e)) onEnd(); }
   field.addEventListener('compositionstart', onStart);
   field.addEventListener('compositionend', onEnd);
+  field.addEventListener('blur', onOver);
+  field.addEventListener('keydown', onOver);
   field.addEventListener('input', onInput);
   return function () {
     field.removeEventListener('compositionstart', onStart);
     field.removeEventListener('compositionend', onEnd);
+    field.removeEventListener('blur', onOver);
+    field.removeEventListener('keydown', onOver);
     field.removeEventListener('input', onInput);
   };
 }
@@ -350,8 +356,8 @@ function searchAsYouType(field, search, options) {
   });
   function onKey(e) {
     if (e.key !== 'Enter' || ofInputMethod(e)) return;
-    entered = field.value;
     now();
+    entered = field.value; // read after the search, which may trim or empty the field
   }
   // Chromium and Safari fire "search" on a type="search" field for its clear button, and for Enter too, which has just asked
   // for the same text.
@@ -1843,8 +1849,8 @@ class SheenScopePicker extends HTMLElement {
       return h('label', { class: 'sheen-scope-mode' }, h('input', { type: 'radio', name: name, value: m[0], onchange: function () { self.setMode(m[0]); } }), h('span', { text: self.getAttribute(m[1]) || '' }));
     });
     this.search = h('input', { type: 'search', class: 'sheen-scope-search', autocomplete: 'off', 'aria-label': this.getAttribute('search-label') || '', placeholder: this.getAttribute('search-label') || '',
-      oninput: function (e) { self.typed(e.target.value); },
-      onkeydown: function (e) { if (e.key === 'Enter' && self.failed) { e.preventDefault(); self.ask(); } } });
+      onkeydown: function (e) { if (e.key === 'Enter' && self.failed && !ofInputMethod(e)) { e.preventDefault(); self.ask(); } } });
+    whenTyped(this.search, function () { self.askSoon(self.search.value); });
     this.shown = h('button', { type: 'button', class: 'sheen-button sheen-small sheen-scope-shown', text: this.getAttribute('select-shown-label') || '', onclick: function () { self.selectShown(); } });
     this.shown.hidden = !this.getAttribute('select-shown-label');
     this.tools = h('div', { class: 'sheen-scope-tools' }, this.search, this.shown);
@@ -1972,7 +1978,7 @@ class SheenScopePicker extends HTMLElement {
     this.changed();
   }
   // ---- the search the page answers
-  typed(text) {
+  askSoon(text) {
     this.query = text.trim().toLowerCase();
     this.asked = text.trim();
     this.halt();
@@ -3832,8 +3838,9 @@ if (typeof SheenSelect === 'function' && typeof SheenSelect.prototype.buildSearc
     // The typing comes through whenTyped (buildMore), which waits for an input method's word.
     searched() {}
 
-    // The typing: an ask once the person pauses; back to the query asked last, nothing new.
-    typed() {
+    // The typing: an ask once the person pauses; back to the query asked last, nothing new. (Not typed(): the select keeps
+    // its type-ahead letters in this.typed.)
+    askSoon() {
       var self = this, q = this.searchInput.value.trim();
       clearTimeout(this.timer);
       this.timer = null;
@@ -3852,7 +3859,7 @@ if (typeof SheenSelect === 'function' && typeof SheenSelect.prototype.buildSearc
         this.spin.classList.add('sheen-lookup-spin');
         this.spin.setAttribute('hidden', '');
         input.parentElement.insertBefore(this.spin, input);
-        whenTyped(input, function () { self.typed(); });
+        whenTyped(input, function () { self.askSoon(); });
       }
       if (!this.statusLine) {
         this.statusWords = h('span', { class: 'sheen-lookup-words' });

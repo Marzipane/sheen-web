@@ -38,8 +38,8 @@ class SheenScopePicker extends HTMLElement {
       return h('label', { class: 'sheen-scope-mode' }, h('input', { type: 'radio', name: name, value: m[0], onchange: function () { self.setMode(m[0]); } }), h('span', { text: self.getAttribute(m[1]) || '' }));
     });
     this.search = h('input', { type: 'search', class: 'sheen-scope-search', autocomplete: 'off', 'aria-label': this.getAttribute('search-label') || '', placeholder: this.getAttribute('search-label') || '',
-      oninput: function (e) { self.typed(e.target.value); },
-      onkeydown: function (e) { if (e.key === 'Enter' && self.failed) { e.preventDefault(); self.ask(); } } });
+      onkeydown: function (e) { if (e.key === 'Enter' && self.failed && !ofInputMethod(e)) { e.preventDefault(); self.ask(); } } });
+    whenTyped(this.search, function () { self.askSoon(self.search.value); });
     this.shown = h('button', { type: 'button', class: 'sheen-button sheen-small sheen-scope-shown', text: this.getAttribute('select-shown-label') || '', onclick: function () { self.selectShown(); } });
     this.shown.hidden = !this.getAttribute('select-shown-label');
     this.tools = h('div', { class: 'sheen-scope-tools' }, this.search, this.shown);
@@ -167,7 +167,7 @@ class SheenScopePicker extends HTMLElement {
     this.changed();
   }
   // ---- the search the page answers
-  typed(text) {
+  askSoon(text) {
     this.query = text.trim().toLowerCase();
     this.asked = text.trim();
     this.halt();

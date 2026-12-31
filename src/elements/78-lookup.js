@@ -252,8 +252,9 @@ if (typeof SheenSelect === 'function' && typeof SheenSelect.prototype.buildSearc
     // The typing comes through whenTyped (buildMore), which waits for an input method's word.
     searched() {}
 
-    // The typing: an ask once the person pauses; back to the query asked last, nothing new.
-    typed() {
+    // The typing: an ask once the person pauses; back to the query asked last, nothing new. (Not typed(): the select keeps
+    // its type-ahead letters in this.typed.)
+    askSoon() {
       var self = this, q = this.searchInput.value.trim();
       clearTimeout(this.timer);
       this.timer = null;
@@ -272,7 +273,7 @@ if (typeof SheenSelect === 'function' && typeof SheenSelect.prototype.buildSearc
         this.spin.classList.add('sheen-lookup-spin');
         this.spin.setAttribute('hidden', '');
         input.parentElement.insertBefore(this.spin, input);
-        whenTyped(input, function () { self.typed(); });
+        whenTyped(input, function () { self.askSoon(); });
       }
       if (!this.statusLine) {
         this.statusWords = h('span', { class: 'sheen-lookup-words' });

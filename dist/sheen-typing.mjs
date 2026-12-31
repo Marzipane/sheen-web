@@ -16,18 +16,24 @@ function typingPause(el) {
 function ofInputMethod(e) { return e.isComposing || e.keyCode === 229; }
 
 // Calls typed() after each change a person makes in the field. While an input method composes a word nothing is called; the
-// finished word is one change. Returns a function that stops it.
+// finished word is one change. A script that changes or moves the field in the middle of a word ends it with no
+// compositionend; leaving the field, or a key of no input method, shows that it is over. Returns a function that stops it.
 function whenTyped(field, typed) {
   var composing = false;
   function onStart() { composing = true; }
   function onEnd() { composing = false; typed(); }
   function onInput(e) { if (!composing && !e.isComposing) typed(); }
+  function onOver(e) { if (composing && !ofInputMethod(e)) onEnd(); }
   field.addEventListener('compositionstart', onStart);
   field.addEventListener('compositionend', onEnd);
+  field.addEventListener('blur', onOver);
+  field.addEventListener('keydown', onOver);
   field.addEventListener('input', onInput);
   return function () {
     field.removeEventListener('compositionstart', onStart);
     field.removeEventListener('compositionend', onEnd);
+    field.removeEventListener('blur', onOver);
+    field.removeEventListener('keydown', onOver);
     field.removeEventListener('input', onInput);
   };
 }
@@ -50,8 +56,8 @@ function searchAsYouType(field, search, options) {
   });
   function onKey(e) {
     if (e.key !== 'Enter' || ofInputMethod(e)) return;
-    entered = field.value;
     now();
+    entered = field.value; // read after the search, which may trim or empty the field
   }
   // Chromium and Safari fire "search" on a type="search" field for its clear button, and for Enter too, which has just asked
   // for the same text.
