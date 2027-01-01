@@ -69,12 +69,12 @@ class SheenMenuButton extends HTMLElement {
   // and names the button by its label, so it keeps a name when compact hides the words.
   name(label) {
     var g = this.getAttribute('glyph'), icon = this.getAttribute('icon'), f = this.getAttribute('flag');
-    if (g) { this.button.replaceChildren(glyph(g, 20)); this.button.setAttribute('aria-label', label); }
+    if (g) { this.button.replaceChildren(glyphOrNone(g, 20) || glyphPlace(20)); this.button.setAttribute('aria-label', label); }
     else if (f) { this.button.replaceChildren(flag(f)); this.button.setAttribute('aria-label', label); }
     else if (icon || this.hasAttribute('chevron')) {
       var chev = this.hasAttribute('chevron') ? glyph('chevron-down', 16) : null;
       if (chev) chev.classList.add('sheen-control-chevron');
-      this.button.replaceChildren.apply(this.button, [icon ? glyph(icon, 16) : null, h('span', { text: label }), chev].filter(Boolean));
+      this.button.replaceChildren.apply(this.button, [icon ? glyphOrNone(icon, 16) : null, h('span', { text: label }), chev].filter(Boolean));
       this.button.setAttribute('aria-label', label);
     }
     else this.button.textContent = label;
@@ -94,8 +94,8 @@ class SheenMenuButton extends HTMLElement {
       // A plain item is its label alone; a glyph or a flag goes before it, a hint (why it is off, who can) under it, a note,
       // a shortcut and the check of the current choice at the end of its line.
       if (item.hint || item.note || item.shortcut || item.glyph || item.flag || choice) {
-        if (item.glyph) row.appendChild(glyph(item.glyph, 16));
-        else if (item.flag) row.appendChild(flag(item.flag));
+        var sign = item.glyph ? glyphOrNone(item.glyph, 16) : item.flag ? flag(item.flag) : null;
+        if (sign) row.appendChild(sign);
         var words = h('span', { class: 'sheen-menu-words' }, h('span', { text: item.label }));
         if (item.hint) words.appendChild(h('small', { class: 'sheen-menu-hint', text: item.hint }));
         row.appendChild(words);

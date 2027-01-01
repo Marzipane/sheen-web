@@ -299,9 +299,19 @@ answer lacks them, and the chips keep the order they were chosen in. Answer ever
 spinner turns and Enter picks nothing, so a page that skips a query (one too short to send) answers it with `[]`.
 
 Glyph names are the Flutter sheen icons, the media glyphs and, from 0.7.0, the filled Flutter sheen icons as
-`<name>-fill` (`check-circle-fill`), drawn filled in the text colour; `alert` is a warning triangle.
+`<name>-fill` (`check-circle-fill`), drawn filled in the text colour; `alert` is a warning triangle. An element that gets a
+name the kit doesn't have leaves the icon out, draws everything else and writes the name to the console once (0.17.1).
 
-`window.sheenElements` gives `version`, `glyph(name, size, label)`, `glyphNames()`, `fmtTime(seconds)` and
+TypeScript knows the names as a type (0.17.1), so a wrong one in a page's own code doesn't build:
+
+```ts
+import type { GlyphName } from '@marzipane/sheen-web/dist/sheen-elements';
+
+const row: { label: string; glyph: GlyphName } = { label: 'Call', glyph: 'phone' };
+```
+
+`window.sheenElements` gives `version`, `glyph(name, size, label)` (it throws for a name the kit doesn't have),
+`glyphNames()`, `fmtTime(seconds)` and
 `toast({title, message, tone: 'info'|'success'|'warning'|'danger', timeout, action: {label, onClick}})`.
 `paintRange(input)` sets a slider's `--sheen-range-fill`; you rarely need it, because every
 `<input class="sheen-range">` on the page is painted by itself when it is added and while it moves.

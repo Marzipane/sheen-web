@@ -1,0 +1,46 @@
+<!doctype html>
+<!-- 0.17.1 icon names the kit doesn't have. #menu a menu whose second and fourth entries ask for one, #more an icon button and
+     #views a control that ask for one, a chip and an icon button with a <sheen-glyph> of such a name, each beside one the kit
+     has. ?dir=rtl&theme=dark for Arabic dark; ?open opens the menu. -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Icon names the kit doesn't have</title>
+<link rel="stylesheet" href="../../dist/sheen.css">
+<style>
+  html, body { margin: 0; }
+  body { background: var(--sheen-background); color: var(--sheen-text); padding: 24px; }
+  main { display: flex; align-items: center; flex-wrap: wrap; gap: 24px; }
+</style>
+</head>
+<body class="sheen sheen-solid">
+<main>
+  <sheen-menu-button id="menu" class="sheen-small" label="Actions" data-label-ar="الإجراءات"></sheen-menu-button>
+  <sheen-menu-button id="more" glyph="no-such-dots" label="More actions" data-label-ar="المزيد من الإجراءات"></sheen-menu-button>
+  <sheen-menu-button id="more-known" glyph="more" label="More actions" data-label-ar="المزيد من الإجراءات"></sheen-menu-button>
+  <sheen-menu-button id="views" variant="control" icon="no-such-star" chevron label="Views" data-label-ar="طرق العرض"></sheen-menu-button>
+  <sheen-menu-button id="views-known" variant="control" icon="star" chevron label="Views" data-label-ar="طرق العرض"></sheen-menu-button>
+  <button type="button" class="sheen-icon-button" id="bell" aria-label="Messages" data-label-ar="الرسائل"><sheen-glyph name="no-such-bell"></sheen-glyph></button>
+  <button type="button" class="sheen-chip" id="chip"><sheen-glyph name="no-such-clock" size="16"></sheen-glyph><span data-ar="متأخر">Late</span></button>
+</main>
+<script src="../../dist/sheen-elements.js"></script>
+<script>
+  const q = new URLSearchParams(location.search), ar = q.get('dir') === 'rtl';
+  if (q.get('theme')) document.documentElement.setAttribute('data-theme', q.get('theme'));
+  if (ar) {
+    document.documentElement.setAttribute('dir', 'rtl');
+    document.documentElement.setAttribute('lang', 'ar');
+    for (const el of document.querySelectorAll('[data-ar]')) el.textContent = el.dataset.ar;
+    for (const el of document.querySelectorAll('[data-label-ar]')) el.setAttribute(el.localName === 'button' ? 'aria-label' : 'label', el.dataset.labelAr);
+  }
+  const W = ar ? ['فتح الزيارة', 'فتح العميل', 'تذكرة جديدة', 'اتصال', 'حذف'] : ['Open visit', 'Open client', 'New ticket', 'Call', 'Delete'];
+  const G = ['calendar', 'no-such-person', 'document', 'no-such-phone', 'trash'];
+  const items = W.map((label, i) => ({ id: 'i' + i, label, glyph: G[i], danger: i === 4 }));
+  // the kit before 0.17.1 threw here; the fixture goes on, so it can be drawn with that kit too
+  try { document.getElementById('menu').items = items; } catch (e) { document.documentElement.dataset.threw = e.message; }
+  for (const id of ['more', 'views']) document.getElementById(id).items = [{ id: 'a', label: W[0] }];
+  if (q.has('open')) document.getElementById('menu').open();
+</script>
+</body>
+</html>

@@ -97,7 +97,7 @@ class SheenCommandPalette extends HTMLElement {
       var id = self.list.id + '-' + i;
       var row = h('div', { class: 'sheen-cmd-row' + (r.free ? ' sheen-cmd-free' : ''), role: 'option', id: id,
           'aria-selected': i === self.active ? 'true' : 'false', 'aria-disabled': r.disabled ? 'true' : null },
-        r.glyph ? glyph(r.glyph, 20) : h('span', { class: 'sheen-cmd-dot', 'aria-hidden': 'true' }),
+        (r.glyph && glyphOrNone(r.glyph, 20)) || h('span', { class: 'sheen-cmd-dot', 'aria-hidden': 'true' }),
         h('span', { class: 'sheen-cmd-label' }, h('span', { text: r.label }),
           r.disabled && r.reason ? h('small', { class: 'sheen-tertiary', text: r.reason })
             : r.hint ? h('small', { class: 'sheen-secondary', text: r.hint }) : null),

@@ -33,11 +33,15 @@ function h(tag, attrs) {
 
 // A sheen glyph (the Flutter sheen icons plus the media glyphs) as an inline SVG. Decorative unless label is given.
 // A Flutter sheen filled icon ("check-circle-fill") is filled with the text colour instead of stroked.
+// A name it doesn't have throws, so a script that asks for one learns at once; an element draws with glyphOrNone().
+function hasGlyph(name) { return Object.prototype.hasOwnProperty.call(GLYPHS, name); }
 function glyph(name, size, label) {
-  var body = GLYPHS[name];
-  if (!body) throw new Error('Unknown sheen glyph "' + name + '"');
+  if (!hasGlyph(name)) throw new Error('Unknown sheen glyph "' + name + '"');
+  return glyphSvg(GLYPHS[name], FILLED[name], size, label);
+}
+function glyphSvg(body, filled, size, label) {
   var t = document.createElement('template');
-  t.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" ' + (FILLED[name] ? 'fill="currentColor" stroke="none">'
+  t.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" ' + (filled ? 'fill="currentColor" stroke="none">'
     : 'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">') + body + '</svg>';
   var svg = t.content.firstChild;
   var s = String(size || 20);
@@ -49,6 +53,21 @@ function glyph(name, size, label) {
   else svg.setAttribute('aria-hidden', 'true');
   return svg;
 }
+
+// The glyph an element draws for a name the page gave it (0.17.1). A name the kit doesn't have costs the page that icon and
+// nothing else: the element gets null, draws the rest, and the console gets the name once. A button that shows the icon
+// alone puts glyphPlace() there, an empty svg of the icon's size, so it stands in line with the buttons beside it.
+var missedGlyphs = [];
+function glyphOrNone(name, size, label) {
+  if (hasGlyph(name)) return glyph(name, size, label);
+  name = String(name);
+  if (missedGlyphs.indexOf(name) < 0) {
+    missedGlyphs.push(name);
+    console.error('sheen-web has no glyph "' + name + '", so it is left out. sheenElements.glyphNames() lists them all.');
+  }
+  return null;
+}
+function glyphPlace(size) { return glyphSvg('', false, size); }
 
 // A shortcut as key caps (0.16.0). A string is one cap ("Enter", "?"). A list is keys pressed together or one after the
 // other, each in its own cap with a plus between them: ["G", "H"] reads "G + H" (.sheen-keys.sheen-plus).

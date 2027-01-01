@@ -1,5 +1,6 @@
 // <sheen-glyph name="play" size="20" label="Play">
-//   A sheen glyph. Without label it is decorative (aria-hidden); with label it is an image with that name.
+//   A sheen glyph. Without label it is decorative (aria-hidden); with label it is an image with that name. A name the kit
+//   doesn't have draws nothing, and a label is still read out (0.17.1).
 class SheenGlyph extends HTMLElement {
   static get observedAttributes() { return ['name', 'size', 'label']; }
   connectedCallback() { this.render(); }
@@ -7,7 +8,9 @@ class SheenGlyph extends HTMLElement {
   render() {
     var name = this.getAttribute('name');
     if (!name) return;
-    this.replaceChildren(glyph(name, this.getAttribute('size') || 20, this.getAttribute('label')));
+    var label = this.getAttribute('label'), svg = glyphOrNone(name, this.getAttribute('size') || 20, label);
+    var said = !svg && label ? h('span', { class: 'sheen-visually-hidden', role: 'img', 'aria-label': label }) : null;
+    this.replaceChildren.apply(this, [svg, said].filter(Boolean));
   }
 }
 define('sheen-glyph', SheenGlyph);
@@ -56,7 +59,7 @@ class SheenDropZone extends HTMLElement {
     this.input.addEventListener('change', function () { self.take(self.input.files); self.input.value = ''; });
     var extra = Array.prototype.slice.call(this.childNodes);
     var face = h('div', { class: 'sheen-drop-face' },
-      glyph(this.getAttribute('glyph') || 'upload', 30),
+      glyphOrNone(this.getAttribute('glyph') || 'upload', 30),
       h('span', { class: 'sheen-drop-label', text: this.getAttribute('label') || '' }),
       this.getAttribute('hint') ? h('span', { class: 'sheen-drop-hint', text: this.getAttribute('hint') }) : null);
     extra.forEach(function (n) { face.appendChild(n); });
@@ -121,8 +124,8 @@ class SheenToaster extends HTMLElement {
     // toast closes it, and its close button shows only while it has keyboard focus. Esc on any toast closes it. A danger
     // toast's action (Retry) is a small button there too (0.14.0), as the app mockups draw a step that failed.
     var link = top && tone !== 'danger';
-    var mark = o.glyph ? glyph(o.glyph, 18) : h('span', { class: 'sheen-toast-dot', 'aria-hidden': 'true' });
-    if (o.glyph) mark.classList.add('sheen-toast-glyph');
+    var mark = o.glyph ? glyphOrNone(o.glyph, 18) : null;
+    if (mark) mark.classList.add('sheen-toast-glyph'); else mark = h('span', { class: 'sheen-toast-dot', 'aria-hidden': 'true' });
     var node = h('div', { class: 'sheen-toast sheen-glass sheen-toast-' + tone, id: item.id, role: tone === 'danger' ? 'alert' : 'status' },
       mark,
       h('div', { class: 'sheen-toast-text' },

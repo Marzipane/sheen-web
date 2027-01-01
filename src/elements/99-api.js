@@ -1,5 +1,6 @@
 // window.sheenElements: the version, the glyphs and a toast shortcut.
-//   sheenElements.glyph(name, size?, label?) → <svg>    sheenElements.glyphNames() → [names]
+//   sheenElements.glyph(name, size?, label?) → <svg>, and throws for a name the kit doesn't have
+//   sheenElements.glyphNames() → [names]; dist/sheen-elements.d.ts has them as the type GlyphName (0.17.1)
 //   sheenElements.toast({title, message, tone, timeout, action}) → id   (uses or adds a <sheen-toaster>)
 //   sheenElements.fmtTime(seconds, precise?) → "1:05"
 //   sheenElements.isCommandKey(keydownEvent) → true for Ctrl K or ⌘K, by the key's place, as the palette's hotkey reads
