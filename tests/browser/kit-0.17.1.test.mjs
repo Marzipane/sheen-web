@@ -87,3 +87,43 @@ for (const [query, lang] of LANGS) {
     } finally { await page.close(); }
   });
 }
+
+// ---- a search list with many two-line rows
+
+for (const [query, lang] of LANGS) {
+  test(`search list (${lang}): two-line rows keep their height however many there are, and the list scrolls`, async () => {
+    const measure = async (rows) => {
+      const page = await open('tests/size/search-list.html', `${query || '?'}&rows=${rows}`);
+      try {
+        const at = await page.evaluate(() => {
+          const list = document.querySelector('.sheen-cmd-list');
+          return { room: list.clientHeight, all: list.scrollHeight, kids: [...list.children].map((el) => {
+            const box = el.getBoundingClientRect(), words = (el.querySelector('.sheen-cmd-label') ?? el).getBoundingClientRect();
+            return { kind: el.className + (el.querySelector('small') ? ' two lines' : ''), top: box.top, bottom: box.bottom, height: box.height, words: { top: words.top, bottom: words.bottom } };
+          }) };
+        });
+        await page.keyboard.press('Control+End');
+        at.last = await page.evaluate(() => {
+          const list = document.querySelector('.sheen-cmd-list').getBoundingClientRect(), row = document.querySelector('.sheen-cmd-row[aria-selected="true"]').getBoundingClientRect();
+          return { text: document.querySelector('.sheen-cmd-row[aria-selected="true"]').innerText, inside: row.top >= list.top - 0.5 && row.bottom <= list.bottom + 0.5 };
+        });
+        return at;
+      } finally { await page.close(); }
+    };
+    const few = await measure(2), many = await measure(40);
+    const heights = (list) => Object.fromEntries(list.kids.map((k) => [k.kind, k.height]));
+    // the one-line pages make the short list scroll as well, so each row is also held against its own words
+    for (const [name, list] of Object.entries({ few, many })) {
+      for (const [i, kid] of list.kids.entries()) {
+        assert.ok(kid.words.top >= kid.top - 0.5 && kid.words.bottom <= kid.bottom + 0.5, `${name}: the words of row ${i} (${kid.words.bottom - kid.words.top}px) stay inside it (${kid.height}px)`);
+        if (i) assert.ok(kid.top >= list.kids[i - 1].bottom - 0.5, `${name}: row ${i} starts under the one before`);
+      }
+    }
+    assert.deepEqual(heights(many), heights(few), 'as tall in a long list as in a short one');
+    const twoLines = many.kids.find((k) => k.kind.includes('two lines'));
+    near(twoLines.height, twoLines.words.bottom - twoLines.words.top + 12, 'the row keeps its 6px over and under the words');
+    near(many.room, 340, "the list keeps the small palette's height");
+    assert.ok(many.all > many.room * 2, `the list scrolls: ${many.all}px in ${many.room}px`);
+    assert.ok(many.last.inside && /20$/.test(many.last.text.trim()), 'Ctrl End brings the last row into view');
+  });
+}
