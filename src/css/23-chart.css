@@ -18,8 +18,11 @@ sheen-chart[hidden]{display:none}
 .sheen-chart-bar.sheen-chart-dim{background:color-mix(in srgb,var(--sheen-accent) 35%,var(--sheen-track))}
 .sheen-chart-at{position:absolute;inset-inline-start:var(--sheen-chart-x);transform:translateX(-50%);white-space:nowrap;font-size:11px;line-height:14px;pointer-events:none}
 .sheen-chart-at:dir(rtl){transform:translateX(50%)}
+/* a line's point that stands alone (0.17.1): a round mark on it, and its words as much higher as the mark is over the point */
+.sheen-chart-point{inline-size:var(--sheen-size-chart-point);block-size:var(--sheen-size-chart-point);margin-block-start:calc(var(--sheen-size-chart-point) / -2);border-radius:50%;background:var(--sheen-accent)}
+.sheen-chart-over-point{margin-block-start:calc(var(--sheen-size-chart-point) / -2)}
 .sheen-chart-value{font-weight:600;color:var(--sheen-text-secondary);font-variant-numeric:tabular-nums}
 .sheen-chart-label{color:var(--sheen-text-tertiary)}
 .sheen-chart-limit-label{position:absolute;inset-inline-end:0;white-space:nowrap;font-size:11px;font-weight:600;line-height:1.5;color:var(--sheen-danger);pointer-events:none}
 /* forced colours paint every box's background over: the bars keep a system colour, the dimmed ones grey */
-@media (forced-colors: active){.sheen-chart-bar{forced-color-adjust:none;background:CanvasText}.sheen-chart-bar.sheen-chart-dim{background:GrayText}.sheen-chart-line,.sheen-chart-limit{stroke:CanvasText}.sheen-chart-area{fill:none}}
+@media (forced-colors: active){.sheen-chart-bar{forced-color-adjust:none;background:CanvasText}.sheen-chart-bar.sheen-chart-dim{background:GrayText}.sheen-chart-point{forced-color-adjust:none;background:CanvasText}.sheen-chart-line,.sheen-chart-limit{stroke:CanvasText}.sheen-chart-area{fill:none}}

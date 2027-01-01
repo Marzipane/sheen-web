@@ -3977,7 +3977,8 @@ if (typeof SheenSelect === 'function' && typeof SheenSelect.prototype.buildSearc
 //   bar or point, the labels under them, an optional highlighted bar, an optional dashed limit line with its words.
 //   chart.points = [{label, value, text}]: value is a number, or null for a gap (no bar, a break in the line); a value
 //   below 0 sits on the axis. text, when given, is the value as the page writes it, else the value in the nearest lang's
-//   digits followed by unit. kind: "bar" (the default) or "line". highlight: the index of the bar that stands out, the
+//   digits followed by unit. kind: "bar" (the default) or "line"; a line's point that stands alone, a line of one or a
+//   point between two gaps, draws as a round mark (0.17.1). highlight: the index of the bar that stands out, the
 //   others dimmed (bars only). limit: a value drawn as a dashed line, with limit-label as its words (else the limit's
 //   value and unit). height: the chart's height in px, else --sheen-chart-height as it is when the chart draws, else the
 //   size token (180). label: the chart's name for screen readers. The shapes are SVG stretched to the width; every word
@@ -4048,7 +4049,7 @@ class SheenChart extends HTMLElement {
     var svg = svgEl('svg', { viewBox: '0 0 ' + CHART_W + ' ' + H, preserveAspectRatio: 'none', focusable: 'false' });
     svg.appendChild(svgEl('line', { class: 'sheen-chart-axis', x1: 0, x2: CHART_W, y1: base, y2: base }));
     if (limit != null) svg.appendChild(svgEl('line', { class: 'sheen-chart-limit', x1: 0, x2: CHART_W, y1: y(limit), y2: y(limit) }));
-    var plot = h('div', { class: 'sheen-chart-plot', 'aria-hidden': 'true' }, svg);
+    var plot = h('div', { class: 'sheen-chart-plot', 'aria-hidden': 'true' }, svg), alone = {};
     if (bar) {
       values.forEach(function (v, i) {
         if (v == null) return;
@@ -4061,20 +4062,22 @@ class SheenChart extends HTMLElement {
       });
     } else {
       // Each run of points without a gap is one line over its own shaded area.
+      // A run of one has no line to draw: a mark stands at its point, and its words make room for it (0.17.1).
       var runs = [], run = [];
       values.forEach(function (v, i) {
         if (v == null) { if (run.length) runs.push(run); run = []; return; }
-        run.push([(i + 0.5) * CHART_W / n, y(v)]);
+        run.push([(i + 0.5) * CHART_W / n, y(v), i]);
       });
       if (run.length) runs.push(run);
       runs.forEach(function (r) {
         var line = r.map(function (p) { return p[0] + ' ' + p[1]; }).join(' L ');
         svg.appendChild(svgEl('path', { class: 'sheen-chart-area', d: 'M ' + r[0][0] + ' ' + base + ' L ' + line + ' L ' + r[r.length - 1][0] + ' ' + base + ' Z' }));
         svg.appendChild(svgEl('path', { class: 'sheen-chart-line', d: 'M ' + line }));
+        if (r.length === 1) { alone[r[0][2]] = true; plot.appendChild(at('sheen-chart-point', r[0][2], r[0][1], null)); }
       });
     }
     var shown = pts.map(function (p, i) { return self.words(values[i], p.text); });
-    values.forEach(function (v, i) { if (v != null && shown[i]) plot.appendChild(at('sheen-chart-value', i, y(v) - 17, shown[i])); });
+    values.forEach(function (v, i) { if (v != null && shown[i]) plot.appendChild(at('sheen-chart-value' + (alone[i] ? ' sheen-chart-over-point' : ''), i, y(v) - 17, shown[i])); });
     pts.forEach(function (p, i) { if (p.label != null && p.label !== '') plot.appendChild(at('sheen-chart-label', i, H - 15, String(p.label))); });
     var limitWords = limit == null ? '' : this.getAttribute('limit-label') || this.words(limit);
     if (limitWords) {

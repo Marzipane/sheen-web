@@ -127,3 +127,68 @@ for (const [query, lang] of LANGS) {
     assert.ok(many.last.inside && /20$/.test(many.last.text.trim()), 'Ctrl End brings the last row into view');
   });
 }
+
+// ---- a line chart with one point
+
+// how many pixels of a colour a place on the screen has
+async function painted(page, clip, colour) {
+  const src = 'data:image/png;base64,' + (await page.screenshot({ clip })).toString('base64');
+  return page.evaluate(async ([png, want]) => {
+    const img = new Image();
+    img.src = png;
+    await img.decode();
+    const canvas = Object.assign(document.createElement('canvas'), { width: img.width, height: img.height }), g = canvas.getContext('2d', { willReadFrequently: true });
+    g.fillStyle = want;
+    g.fillRect(0, 0, 1, 1);
+    const [r, gr, b] = g.getImageData(0, 0, 1, 1).data;
+    g.drawImage(img, 0, 0);
+    const d = g.getImageData(0, 0, img.width, img.height).data;
+    let n = 0;
+    for (let i = 0; i < d.length; i += 4) if (Math.abs(d[i] - r) < 6 && Math.abs(d[i + 1] - gr) < 6 && Math.abs(d[i + 2] - b) < 6) n += 1;
+    return n;
+  }, [src, colour]);
+}
+
+for (const [query, lang] of [['', 'English light'], ['?theme=dark', 'English dark'], ['?dir=rtl', 'Arabic light'], ['?dir=rtl&theme=dark', 'Arabic dark']]) {
+  test(`chart (${lang}): a point that stands alone is a round mark over its label, clear of its words`, async () => {
+    const page = await open('tests/size/chart-one-point.html', query);
+    try {
+      const m = await page.evaluate(() => {
+        const box = (el) => el.getBoundingClientRect().toJSON(), mid = (b) => b.left + b.width / 2;
+        const of = (id) => {
+          const c = document.getElementById(id), labels = [...c.querySelectorAll('.sheen-chart-label')].map(box), values = [...c.querySelectorAll('.sheen-chart-value')].map(box);
+          return [...c.querySelectorAll('.sheen-chart-point')].map(box).map((mark) => ({ mark, mid: mid(mark),
+            label: labels.map(mid).reduce((a, b) => (Math.abs(b - mid(mark)) < Math.abs(a - mid(mark)) ? b : a)),
+            words: values.reduce((a, b) => (Math.abs(mid(b) - mid(mark)) < Math.abs(mid(a) - mid(mark)) ? b : a)) }));
+        };
+        return { one: of('one'), gaps: of('gaps'), line: of('line'), accent: getComputedStyle(document.querySelector('#line .sheen-chart-line')).stroke };
+      });
+      assert.deepEqual([m.one.length, m.gaps.length, m.line.length], [1, 2, 0]);
+      for (const at of [...m.one, ...m.gaps]) {
+        near(at.mark.width, 8, 'the mark is 8px wide');
+        near(at.mark.height, 8, 'and round');
+        near(at.mid, at.label, 'it stands over its label');
+        assert.ok(at.words.bottom <= at.mark.top - 1, `its words end above it: ${at.words.bottom} and ${at.mark.top}`);
+        // a circle of 8px has about 50 pixels; its edge is smoothed
+        const ink = await painted(page, { x: at.mark.x, y: at.mark.y, width: 8, height: 8 }, m.accent);
+        assert.ok(ink >= 30 && ink <= 60, `${ink} pixels in the line's colour`);
+      }
+    } finally { await page.close(); }
+  });
+}
+
+test('chart: with forced colours the mark keeps a system colour', async () => {
+  const page = await open('tests/size/chart-one-point.html');
+  try {
+    await page.emulateMedia({ forcedColors: 'active' });
+    const [ink, ground] = await page.evaluate(() => {
+      const probe = document.createElement('span');
+      probe.style.cssText = 'forced-color-adjust:none;color:CanvasText;background:Canvas';
+      document.body.append(probe);
+      return [getComputedStyle(probe).color, getComputedStyle(probe).backgroundColor];
+    });
+    const mark = await page.evaluate(() => getComputedStyle(document.querySelector('.sheen-chart-point')).backgroundColor);
+    assert.equal(mark, ink);
+    assert.notEqual(mark, ground);
+  } finally { await page.close(); }
+});

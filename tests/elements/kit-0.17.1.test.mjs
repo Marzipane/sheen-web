@@ -140,3 +140,43 @@ test('hidden: one rule names every element the kit defines, over any display the
   assert.equal(rule.length, 1, 'one rule');
   assert.deepEqual([...rule[0]].sort(), tags);
 });
+
+// ---- a line with one point
+
+test('chart: a line draws a mark at a point that stands alone, for a line of one and between gaps, and at no other', () => {
+  const draw = (html, points) => {
+    const w = page(`<sheen-chart ${html} label="Revenue by week" height="160"></sheen-chart>`), c = w.document.querySelector('sheen-chart');
+    c.points = points;
+    return { c, marks: [...c.querySelectorAll('.sheen-chart-point')] };
+  };
+  const one = draw('kind="line" unit="%"', [{ label: 'W1', value: 91 }]);
+  assert.equal(one.marks.length, 1);
+  const [mark] = one.marks, words = one.c.querySelector('.sheen-chart-value');
+  assert.equal(mark.style.getPropertyValue('--sheen-chart-x'), '50.00%');
+  // the mark stands where the line's path puts the point
+  const [x, y] = one.c.querySelector('.sheen-chart-line').getAttribute('d').slice(2).split(' ').map(Number);
+  assert.equal(x, 300);
+  assert.equal(parseFloat(mark.style.top), Number(y.toFixed(1)));
+  assert.equal(words.textContent, '91%');
+  assert.ok(words.classList.contains('sheen-chart-over-point'), 'its words make room for it');
+  assert.ok(mark.closest('[aria-hidden="true"]'), 'screen readers read the table');
+  const value = (v, i) => ({ label: 'W' + (i + 1), value: v });
+  const gaps = draw('kind="line"', [4, null, 5, 6, null, 0].map(value));
+  assert.deepEqual(gaps.marks.map((m) => m.style.getPropertyValue('--sheen-chart-x')), ['8.33%', '91.67%'], 'the first and the last stand alone');
+  assert.equal(parseFloat(gaps.marks[1].style.top), 160 - 18, 'a 0 on the axis');
+  assert.deepEqual([...gaps.c.querySelectorAll('.sheen-chart-value')].map((v) => v.classList.contains('sheen-chart-over-point')), [true, false, false, true]);
+  assert.equal(draw('kind="line"', [4, 5, 6].map(value)).marks.length, 0, 'a line needs none');
+  assert.equal(draw('', [value(4, 0)]).marks.length, 0, 'a bar needs none');
+  assert.equal(draw('kind="line"', [value(null, 0)]).marks.length, 0, 'no value, no mark');
+});
+
+test('chart: the mark takes its size from a token and its colour from the line', () => {
+  const css = flat(read('dist/sheen.css'));
+  assert.equal(JSON.parse(read('tokens/tokens.json')).size.chartPoint, 8);
+  for (const rule of ['--sheen-size-chart-point:8px', '.sheen-chart-point{inline-size:var(--sheen-size-chart-point);block-size:var(--sheen-size-chart-point);',
+    '.sheen-chart-over-point{margin-block-start:calc(var(--sheen-size-chart-point) / -2)}']) assert.ok(css.includes(rule), rule);
+  assert.match(css, /\.sheen-chart-point\{[^}]*background:var\(--sheen-accent\)\}/);
+  // forced colours paint a box's background over, so the mark keeps a system colour as the bars do
+  assert.match(css, /@media \(forced-colors:active\)\{[^@]*\.sheen-chart-point\{forced-color-adjust:none;background:CanvasText\}/);
+  assert.ok(read('README.md').includes('`--sheen-size-chart-point`'));
+});
