@@ -1,5 +1,51 @@
 # Changelog
 
+## 0.17.1
+
+Four fixes, and the icon names as a type. Markup from 0.17.0 keeps working unchanged.
+
+### Icon names
+
+- Fixed: a menu stopped drawing at the first icon name the kit doesn't have, so that entry and all after it were missing. An
+  element now leaves such an icon out, draws everything else and writes the name to the console, once for each name. That
+  holds for every element that takes a name: a menu's entries and its button (`glyph`, `icon`), `<sheen-glyph>`, the rows of
+  the command palette, a toast, a drop zone, a node graph and an avatar. A row, a toast and an avatar show what they show
+  without an icon (an empty place, the tone's dot, the initials). A menu button with an icon alone keeps its size, its place
+  and its name. A `<sheen-glyph>` drops the icon it had before and keeps its `label` for screen readers.
+- `sheenElements.glyph(name)` still throws for a name the kit doesn't have. It now throws for a word every object has too,
+  such as `constructor`, which drew a broken picture.
+- Additive: `dist/sheen-elements.d.ts` exports `GlyphName`, a union of every icon name, built from the list the elements
+  carry. Type your own fields with it and a wrong name doesn't build. The kit takes what it took before: a name from a
+  server stays a plain string.
+
+### The hidden attribute
+
+- Fixed: `hidden` hides every element the kit defines. Fifteen kept showing, because their own display rule beat the browser's:
+  `sheen-glyph`, `sheen-progress-ring`, `sheen-drop-zone`, `sheen-toaster`, `sheen-video`, `sheen-waveform`, `sheen-compare`,
+  `sheen-timeline`, `sheen-transcript`, `sheen-node-graph`, `sheen-scope-picker`, `sheen-select`, `sheen-lookup`,
+  `sheen-date-field` and `sheen-date-range`. One rule names all 23, over any display a page sets on them.
+
+### Search list
+
+- Fixed: in the small command palette with many rows, a two-line row shrank to 36px and its second line ran into the row
+  below. Rows keep their height and the list scrolls, still 340px tall.
+
+### Chart
+
+- Fixed: a line chart with one point drew no line and no mark. A point that stands alone, in a line of one or between two
+  gaps, now gets a round mark in the line's colour (`--sheen-size-chart-point`, 8px), and its value stands 4px higher, clear
+  of the mark. Lines, bars and the table for screen readers stay as they were.
+
+### Tests
+
+- `tests/elements/kit-0.17.1.test.mjs` (jsdom) gives each element that takes a name one the kit doesn't have and reads the
+  console, holds the type against the elements' own list, and reads the hidden rule against every `define()` in the source.
+- `tests/browser/kit-0.17.1.test.mjs` (Chromium, English light and Arabic dark) opens such a menu and picks from it, makes
+  every element the bundle defines with and without `hidden`, measures the rows of a long search list, and counts the
+  mark's pixels in both directions and both themes. Four new fixtures in `tests/size/`: `unknown-glyph.html`,
+  `hidden.html`, `search-list.html` and `chart-one-point.html`.
+- The version check moved here from the 0.17.0 file.
+
 ## 0.17.0
 
 A QR code, a count on an icon button, a search field that searches as the person types, and one tick for both directions.

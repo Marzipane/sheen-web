@@ -464,14 +464,7 @@ test('docs: the elements page shows a QR code, an icon button with its count and
   for (const part of ['`<sheen-qr-code>` (0.17.0)', '`.sheen-icon-count` (0.17.0)', 'dist/sheen-typing.mjs', '`--sheen-time-typing-pause`', '`--sheen-weight-count`']) assert.ok(readme.includes(part), part);
 });
 
-test('0.17.0: the version, in package.json, the elements and the elements page; the docs bundles are dist’s', () => {
-  assert.equal(JSON.parse(read('package.json')).version, '0.17.0');
-  assert.equal(JSON.parse(read('package-lock.json')).version, '0.17.0');
-  assert.equal(page('').sheenElements.version, '0.17.0');
-  assert.match(read('docs/elements.html'), /sheen elements <span class="sheen-footnote sheen-secondary">0\.17\.0<\/span>/);
-  for (const f of ['sheen.min.css', 'sheen.min.js', 'sheen-elements.min.js']) assert.equal(read('docs/' + f), read('dist/' + f), f);
-  assert.match(read('CHANGELOG.md'), /^# Changelog\n\n## 0\.17\.0\n/);
-});
+// The version check moved to kit-0.17.1.test.mjs with 0.17.1.
 
 test('CI: no checkout keeps its token for the steps after it, and CI may only read the repo', () => {
   for (const f of ['ci.yml', 'release.yml']) {
