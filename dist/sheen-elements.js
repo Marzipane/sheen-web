@@ -12,7 +12,7 @@ var TYPING_PAUSE_MS = 250;
 // - takes all of its words from attributes (already translated); it never renders text of its own;
 // - mirrors for dir="rtl" (positions use inset-inline-start, keys follow the reading direction);
 // - follows light/dark through the sheen tokens and stops motion under prefers-reduced-motion.
-var VERSION = '0.17.0';
+var VERSION = '0.17.1';
 
 function define(tag, cls) {
   if (!window.customElements.get(tag)) window.customElements.define(tag, cls);
@@ -42,11 +42,15 @@ function h(tag, attrs) {
 
 // A sheen glyph (the Flutter sheen icons plus the media glyphs) as an inline SVG. Decorative unless label is given.
 // A Flutter sheen filled icon ("check-circle-fill") is filled with the text colour instead of stroked.
+// A name it doesn't have throws, so a script that asks for one learns at once; an element draws with glyphOrNone().
+function hasGlyph(name) { return Object.prototype.hasOwnProperty.call(GLYPHS, name); }
 function glyph(name, size, label) {
-  var body = GLYPHS[name];
-  if (!body) throw new Error('Unknown sheen glyph "' + name + '"');
+  if (!hasGlyph(name)) throw new Error('Unknown sheen glyph "' + name + '"');
+  return glyphSvg(GLYPHS[name], FILLED[name], size, label);
+}
+function glyphSvg(body, filled, size, label) {
   var t = document.createElement('template');
-  t.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" ' + (FILLED[name] ? 'fill="currentColor" stroke="none">'
+  t.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" ' + (filled ? 'fill="currentColor" stroke="none">'
     : 'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">') + body + '</svg>';
   var svg = t.content.firstChild;
   var s = String(size || 20);
@@ -58,6 +62,21 @@ function glyph(name, size, label) {
   else svg.setAttribute('aria-hidden', 'true');
   return svg;
 }
+
+// The glyph an element draws for a name the page gave it (0.17.1). A name the kit doesn't have costs the page that icon and
+// nothing else: the element gets null, draws the rest, and the console gets the name once. A button that shows the icon
+// alone puts glyphPlace() there, an empty svg of the icon's size, so it stands in line with the buttons beside it.
+var missedGlyphs = [];
+function glyphOrNone(name, size, label) {
+  if (hasGlyph(name)) return glyph(name, size, label);
+  name = String(name);
+  if (missedGlyphs.indexOf(name) < 0) {
+    missedGlyphs.push(name);
+    console.error('sheen-web has no glyph "' + name + '", so it is left out. sheenElements.glyphNames() lists them all.');
+  }
+  return null;
+}
+function glyphPlace(size) { return glyphSvg('', false, size); }
 
 // A shortcut as key caps (0.16.0). A string is one cap ("Enter", "?"). A list is keys pressed together or one after the
 // other, each in its own cap with a plus between them: ["G", "H"] reads "G + H" (.sheen-keys.sheen-plus).
@@ -378,7 +397,8 @@ function searchAsYouType(field, search, options) {
 
 // ---- 10-basics.js
 // <sheen-glyph name="play" size="20" label="Play">
-//   A sheen glyph. Without label it is decorative (aria-hidden); with label it is an image with that name.
+//   A sheen glyph. Without label it is decorative (aria-hidden); with label it is an image with that name. A name the kit
+//   doesn't have draws nothing, and a label is still read out (0.17.1).
 class SheenGlyph extends HTMLElement {
   static get observedAttributes() { return ['name', 'size', 'label']; }
   connectedCallback() { this.render(); }
@@ -386,7 +406,9 @@ class SheenGlyph extends HTMLElement {
   render() {
     var name = this.getAttribute('name');
     if (!name) return;
-    this.replaceChildren(glyph(name, this.getAttribute('size') || 20, this.getAttribute('label')));
+    var label = this.getAttribute('label'), svg = glyphOrNone(name, this.getAttribute('size') || 20, label);
+    var said = !svg && label ? h('span', { class: 'sheen-visually-hidden', role: 'img', 'aria-label': label }) : null;
+    this.replaceChildren.apply(this, [svg, said].filter(Boolean));
   }
 }
 define('sheen-glyph', SheenGlyph);
@@ -435,7 +457,7 @@ class SheenDropZone extends HTMLElement {
     this.input.addEventListener('change', function () { self.take(self.input.files); self.input.value = ''; });
     var extra = Array.prototype.slice.call(this.childNodes);
     var face = h('div', { class: 'sheen-drop-face' },
-      glyph(this.getAttribute('glyph') || 'upload', 30),
+      glyphOrNone(this.getAttribute('glyph') || 'upload', 30),
       h('span', { class: 'sheen-drop-label', text: this.getAttribute('label') || '' }),
       this.getAttribute('hint') ? h('span', { class: 'sheen-drop-hint', text: this.getAttribute('hint') }) : null);
     extra.forEach(function (n) { face.appendChild(n); });
@@ -500,8 +522,8 @@ class SheenToaster extends HTMLElement {
     // toast closes it, and its close button shows only while it has keyboard focus. Esc on any toast closes it. A danger
     // toast's action (Retry) is a small button there too (0.14.0), as the app mockups draw a step that failed.
     var link = top && tone !== 'danger';
-    var mark = o.glyph ? glyph(o.glyph, 18) : h('span', { class: 'sheen-toast-dot', 'aria-hidden': 'true' });
-    if (o.glyph) mark.classList.add('sheen-toast-glyph');
+    var mark = o.glyph ? glyphOrNone(o.glyph, 18) : null;
+    if (mark) mark.classList.add('sheen-toast-glyph'); else mark = h('span', { class: 'sheen-toast-dot', 'aria-hidden': 'true' });
     var node = h('div', { class: 'sheen-toast sheen-glass sheen-toast-' + tone, id: item.id, role: tone === 'danger' ? 'alert' : 'status' },
       mark,
       h('div', { class: 'sheen-toast-text' },
@@ -667,7 +689,7 @@ class SheenCommandPalette extends HTMLElement {
       var id = self.list.id + '-' + i;
       var row = h('div', { class: 'sheen-cmd-row' + (r.free ? ' sheen-cmd-free' : ''), role: 'option', id: id,
           'aria-selected': i === self.active ? 'true' : 'false', 'aria-disabled': r.disabled ? 'true' : null },
-        r.glyph ? glyph(r.glyph, 20) : h('span', { class: 'sheen-cmd-dot', 'aria-hidden': 'true' }),
+        (r.glyph && glyphOrNone(r.glyph, 20)) || h('span', { class: 'sheen-cmd-dot', 'aria-hidden': 'true' }),
         h('span', { class: 'sheen-cmd-label' }, h('span', { text: r.label }),
           r.disabled && r.reason ? h('small', { class: 'sheen-tertiary', text: r.reason })
             : r.hint ? h('small', { class: 'sheen-secondary', text: r.hint }) : null),
@@ -1310,7 +1332,7 @@ class SheenNodeGraph extends HTMLElement {
     var el = h('button', { type: 'button', class: 'sheen-graph-node sheen-glass', 'data-node': n.id,
         style: 'inset-inline-start:' + (n.x || 0) + 'px;inset-block-start:' + (n.y || 0) + 'px' },
       h('span', { class: 'sheen-graph-port sheen-graph-in', 'aria-hidden': 'true' }),
-      n.glyph ? glyph(n.glyph, 20) : null,
+      n.glyph ? glyphOrNone(n.glyph, 20) : null,
       h('span', { class: 'sheen-graph-text' }, h('b', { class: 'sheen-ellipsis', text: n.label || '' }),
         n.sub ? h('small', { class: 'sheen-secondary sheen-ellipsis', text: n.sub }) : null),
       h('span', { class: 'sheen-graph-port sheen-graph-out', 'data-port': 'out', 'aria-hidden': 'true' }));
@@ -2177,12 +2199,12 @@ class SheenMenuButton extends HTMLElement {
   // and names the button by its label, so it keeps a name when compact hides the words.
   name(label) {
     var g = this.getAttribute('glyph'), icon = this.getAttribute('icon'), f = this.getAttribute('flag');
-    if (g) { this.button.replaceChildren(glyph(g, 20)); this.button.setAttribute('aria-label', label); }
+    if (g) { this.button.replaceChildren(glyphOrNone(g, 20) || glyphPlace(20)); this.button.setAttribute('aria-label', label); }
     else if (f) { this.button.replaceChildren(flag(f)); this.button.setAttribute('aria-label', label); }
     else if (icon || this.hasAttribute('chevron')) {
       var chev = this.hasAttribute('chevron') ? glyph('chevron-down', 16) : null;
       if (chev) chev.classList.add('sheen-control-chevron');
-      this.button.replaceChildren.apply(this.button, [icon ? glyph(icon, 16) : null, h('span', { text: label }), chev].filter(Boolean));
+      this.button.replaceChildren.apply(this.button, [icon ? glyphOrNone(icon, 16) : null, h('span', { text: label }), chev].filter(Boolean));
       this.button.setAttribute('aria-label', label);
     }
     else this.button.textContent = label;
@@ -2202,8 +2224,8 @@ class SheenMenuButton extends HTMLElement {
       // A plain item is its label alone; a glyph or a flag goes before it, a hint (why it is off, who can) under it, a note,
       // a shortcut and the check of the current choice at the end of its line.
       if (item.hint || item.note || item.shortcut || item.glyph || item.flag || choice) {
-        if (item.glyph) row.appendChild(glyph(item.glyph, 16));
-        else if (item.flag) row.appendChild(flag(item.flag));
+        var sign = item.glyph ? glyphOrNone(item.glyph, 16) : item.flag ? flag(item.flag) : null;
+        if (sign) row.appendChild(sign);
         var words = h('span', { class: 'sheen-menu-words' }, h('span', { text: item.label }));
         if (item.hint) words.appendChild(h('small', { class: 'sheen-menu-hint', text: item.hint }));
         row.appendChild(words);
@@ -2258,7 +2280,7 @@ define('sheen-menu-button', SheenMenuButton);
 //   (0.14.0) glyph="phone" shows that sheen glyph instead of the initials; tint="green" (a tint name, or "accent") sets the
 //   fill where the key would pick one, with or without a name; shape="square" (the stylesheet) makes it a tile:
 //   <sheen-avatar shape="square" size="s" glyph="phone" tint="green"></sheen-avatar>. A glyph or tint it doesn't know is
-//   left out, as if the attribute weren't there.
+//   left out, as if the attribute weren't there; the console gets an unknown glyph's name once (0.17.1).
 
 // "Maria Santos" → "MS": the first code point of each of the first n words, in capitals.
 function avatarInitials(name, n) {
@@ -2309,7 +2331,7 @@ class SheenAvatar extends HTMLElement {
       img.setAttribute('src', src);
       this.photo = img;
     }
-    var face = Object.prototype.hasOwnProperty.call(GLYPHS, mark) ? glyph(mark, 20) : name ? h('span', { text: avatarInitials(name, letters > 0 ? letters : 2) }) : glyph('user-fill', 22);
+    var face = (mark && glyphOrNone(mark, 20)) || (name ? h('span', { text: avatarInitials(name, letters > 0 ? letters : 2) }) : glyph('user-fill', 22));
     if (this.photo) this.replaceChildren(face, this.photo); else this.replaceChildren(face);
   }
 }
@@ -3955,7 +3977,8 @@ if (typeof SheenSelect === 'function' && typeof SheenSelect.prototype.buildSearc
 //   bar or point, the labels under them, an optional highlighted bar, an optional dashed limit line with its words.
 //   chart.points = [{label, value, text}]: value is a number, or null for a gap (no bar, a break in the line); a value
 //   below 0 sits on the axis. text, when given, is the value as the page writes it, else the value in the nearest lang's
-//   digits followed by unit. kind: "bar" (the default) or "line". highlight: the index of the bar that stands out, the
+//   digits followed by unit. kind: "bar" (the default) or "line"; a line's point that stands alone, a line of one or a
+//   point between two gaps, draws as a round mark (0.17.1). highlight: the index of the bar that stands out, the
 //   others dimmed (bars only). limit: a value drawn as a dashed line, with limit-label as its words (else the limit's
 //   value and unit). height: the chart's height in px, else --sheen-chart-height as it is when the chart draws, else the
 //   size token (180). label: the chart's name for screen readers. The shapes are SVG stretched to the width; every word
@@ -4026,7 +4049,7 @@ class SheenChart extends HTMLElement {
     var svg = svgEl('svg', { viewBox: '0 0 ' + CHART_W + ' ' + H, preserveAspectRatio: 'none', focusable: 'false' });
     svg.appendChild(svgEl('line', { class: 'sheen-chart-axis', x1: 0, x2: CHART_W, y1: base, y2: base }));
     if (limit != null) svg.appendChild(svgEl('line', { class: 'sheen-chart-limit', x1: 0, x2: CHART_W, y1: y(limit), y2: y(limit) }));
-    var plot = h('div', { class: 'sheen-chart-plot', 'aria-hidden': 'true' }, svg);
+    var plot = h('div', { class: 'sheen-chart-plot', 'aria-hidden': 'true' }, svg), alone = {};
     if (bar) {
       values.forEach(function (v, i) {
         if (v == null) return;
@@ -4039,20 +4062,22 @@ class SheenChart extends HTMLElement {
       });
     } else {
       // Each run of points without a gap is one line over its own shaded area.
+      // A run of one has no line to draw: a mark stands at its point, and its words make room for it (0.17.1).
       var runs = [], run = [];
       values.forEach(function (v, i) {
         if (v == null) { if (run.length) runs.push(run); run = []; return; }
-        run.push([(i + 0.5) * CHART_W / n, y(v)]);
+        run.push([(i + 0.5) * CHART_W / n, y(v), i]);
       });
       if (run.length) runs.push(run);
       runs.forEach(function (r) {
         var line = r.map(function (p) { return p[0] + ' ' + p[1]; }).join(' L ');
         svg.appendChild(svgEl('path', { class: 'sheen-chart-area', d: 'M ' + r[0][0] + ' ' + base + ' L ' + line + ' L ' + r[r.length - 1][0] + ' ' + base + ' Z' }));
         svg.appendChild(svgEl('path', { class: 'sheen-chart-line', d: 'M ' + line }));
+        if (r.length === 1) { alone[r[0][2]] = true; plot.appendChild(at('sheen-chart-point', r[0][2], r[0][1], null)); }
       });
     }
     var shown = pts.map(function (p, i) { return self.words(values[i], p.text); });
-    values.forEach(function (v, i) { if (v != null && shown[i]) plot.appendChild(at('sheen-chart-value', i, y(v) - 17, shown[i])); });
+    values.forEach(function (v, i) { if (v != null && shown[i]) plot.appendChild(at('sheen-chart-value' + (alone[i] ? ' sheen-chart-over-point' : ''), i, y(v) - 17, shown[i])); });
     pts.forEach(function (p, i) { if (p.label != null && p.label !== '') plot.appendChild(at('sheen-chart-label', i, H - 15, String(p.label))); });
     var limitWords = limit == null ? '' : this.getAttribute('limit-label') || this.words(limit);
     if (limitWords) {
@@ -4409,7 +4434,8 @@ define('sheen-qr-code', SheenQrCode);
 
 // ---- 99-api.js
 // window.sheenElements: the version, the glyphs and a toast shortcut.
-//   sheenElements.glyph(name, size?, label?) → <svg>    sheenElements.glyphNames() → [names]
+//   sheenElements.glyph(name, size?, label?) → <svg>, and throws for a name the kit doesn't have
+//   sheenElements.glyphNames() → [names]; dist/sheen-elements.d.ts has them as the type GlyphName (0.17.1)
 //   sheenElements.toast({title, message, tone, timeout, action}) → id   (uses or adds a <sheen-toaster>)
 //   sheenElements.fmtTime(seconds, precise?) → "1:05"
 //   sheenElements.isCommandKey(keydownEvent) → true for Ctrl K or ⌘K, by the key's place, as the palette's hotkey reads

@@ -3,6 +3,7 @@
 // - dist/sheen.min.css  the same without comments and spare whitespace
 // - dist/sheen.js       src/js/sheen.js (and .min.js)
 // - dist/sheen-typing.mjs  src/elements/05-typing.js as a module, with its types from src/types (0.17.0)
+// - dist/sheen-elements.d.ts  the glyphs' names as the type GlyphName (0.17.1)
 // With --check, nothing is written: it fails when dist/ is out of date (CI runs this).
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 
@@ -96,10 +97,19 @@ export const TYPING_PAUSE_MS = ${tokens.time.typingPause};
 ${readFileSync('src/elements/05-typing.js', 'utf8')}
 export { searchAsYouType };
 `;
+// 0.17.1: the names of GLYPHS as a type, so a page's wrong name doesn't build. Only the type: a page that declares
+// window.sheenElements for itself keeps its own words for it.
+const elementsTypes = `/*! sheen-web elements | MIT | https://github.com/Marzipane/sheen-web */
+
+/** A glyph the elements have: what <sheen-glyph name>, a menu entry's glyph and sheenElements.glyph() take. */
+export type GlyphName =
+${Object.keys(glyphs).sort().map((name) => `  | '${name}'`).join('\n')};
+`;
 const minElementsJs = elementsJs.replace(/^\s*\/\/.*$/gm, '').replace(/\n\s*\n/g, '\n').trim();
 
 const out = { 'dist/sheen.css': css, 'dist/sheen.min.css': minCss + '\n', 'dist/sheen.js': js, 'dist/sheen.min.js': minJs + '\n', 'resources/icons.php': iconsPhp,
   'dist/sheen-elements.js': elementsJs, 'dist/sheen-elements.min.js': minElementsJs + '\n',
+  'dist/sheen-elements.d.ts': elementsTypes,
   'dist/sheen-typing.mjs': typingModule, 'dist/sheen-typing.d.mts': readFileSync('src/types/sheen-typing.d.mts', 'utf8') };
 if (process.argv.includes('--check')) {
   const stale = Object.entries(out).filter(([p, s]) => !existsSync(p) || readFileSync(p, 'utf8') !== s).map(([p]) => p);

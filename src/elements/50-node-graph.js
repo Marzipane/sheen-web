@@ -57,7 +57,7 @@ class SheenNodeGraph extends HTMLElement {
     var el = h('button', { type: 'button', class: 'sheen-graph-node sheen-glass', 'data-node': n.id,
         style: 'inset-inline-start:' + (n.x || 0) + 'px;inset-block-start:' + (n.y || 0) + 'px' },
       h('span', { class: 'sheen-graph-port sheen-graph-in', 'aria-hidden': 'true' }),
-      n.glyph ? glyph(n.glyph, 20) : null,
+      n.glyph ? glyphOrNone(n.glyph, 20) : null,
       h('span', { class: 'sheen-graph-text' }, h('b', { class: 'sheen-ellipsis', text: n.label || '' }),
         n.sub ? h('small', { class: 'sheen-secondary sheen-ellipsis', text: n.sub }) : null),
       h('span', { class: 'sheen-graph-port sheen-graph-out', 'data-port': 'out', 'aria-hidden': 'true' }));

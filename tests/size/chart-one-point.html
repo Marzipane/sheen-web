@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- 0.17.1 line charts with points that stand alone: #one a line of one point, #gaps one with gaps (the first and the last
+     point alone), #line the same card with a whole line. ?dir=rtl&theme=dark for Arabic dark, or either alone. -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A line chart with one point</title>
+<link rel="stylesheet" href="../../dist/sheen.css">
+<style>
+  html, body { margin: 0; }
+  body { background: var(--sheen-background); color: var(--sheen-text); padding: 24px; }
+  main { display: grid; gap: 16px; max-inline-size: 720px; }
+  .fixture-card { padding: 16px 18px; border-radius: 18px; background: var(--sheen-surface); }
+</style>
+</head>
+<body class="sheen sheen-solid">
+<main>
+  <div class="fixture-card"><sheen-chart id="one" kind="line" height="160" label="Revenue by week" data-label-ar="الإيرادات أسبوعيًا"></sheen-chart></div>
+  <div class="fixture-card"><sheen-chart id="gaps" kind="line" height="160" label="Rating by week" data-label-ar="التقييم أسبوعيًا"></sheen-chart></div>
+  <div class="fixture-card"><sheen-chart id="line" kind="line" height="160" label="Rating by week" data-label-ar="التقييم أسبوعيًا"></sheen-chart></div>
+</main>
+<script src="../../dist/sheen-elements.js"></script>
+<script>
+  const q = new URLSearchParams(location.search), ar = q.get('dir') === 'rtl';
+  if (q.get('theme')) document.documentElement.setAttribute('data-theme', q.get('theme'));
+  if (ar) {
+    document.documentElement.setAttribute('dir', 'rtl');
+    document.documentElement.setAttribute('lang', 'ar');
+    for (const el of document.querySelectorAll('[data-label-ar]')) el.setAttribute('label', el.dataset.labelAr);
+  }
+  const points = (values) => values.map((value, i) => ({ label: (ar ? 'أ' : 'W') + (i + 1), value }));
+  document.getElementById('one').points = points([1240]);
+  document.getElementById('gaps').points = points([4.2, null, 4.6, 4.8, 4.5, null, 4.9]);
+  document.getElementById('line').points = points([4.2, 4.4, 4.6, 4.8, 4.5, 4.7, 4.9]);
+</script>
+</body>
+</html>

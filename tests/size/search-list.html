@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- 0.17.1 a search list with many two-line rows: the small command palette over 40 people, each with a phone number under the
+     name, and 20 one-line pages after them. ?rows=<n> sets how many people; ?dir=rtl&theme=dark for Arabic dark. -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A search list with two-line rows</title>
+<link rel="stylesheet" href="../../dist/sheen.css">
+<style>
+  html, body { margin: 0; }
+  body { background: var(--sheen-background); color: var(--sheen-text); }
+</style>
+</head>
+<body class="sheen sheen-solid">
+<sheen-command-palette class="sheen-small"></sheen-command-palette>
+<script src="../../dist/sheen-elements.js"></script>
+<script>
+  const q = new URLSearchParams(location.search), ar = q.get('dir') === 'rtl';
+  if (q.get('theme')) document.documentElement.setAttribute('data-theme', q.get('theme'));
+  if (ar) { document.documentElement.setAttribute('dir', 'rtl'); document.documentElement.setAttribute('lang', 'ar'); }
+  const W = ar ? { label: 'بحث', people: 'الأشخاص', pages: 'الصفحات', page: 'صفحة', names: ['مريم سالم', 'عمر حداد', 'لينا خان', 'سامي نور'] }
+    : { label: 'Search', people: 'People', pages: 'Pages', page: 'Page', names: ['Maria Silva', 'Omar Haddad', 'Lina Khan', 'Sam Park'] };
+  const count = Number(q.get('rows')) || 40, palette = document.querySelector('sheen-command-palette');
+  palette.setAttribute('label', W.label);
+  palette.setAttribute('placeholder', W.label);
+  // the number keeps its own direction in an Arabic line
+  palette.items = Array.from({ length: count }, (_, i) => ({ id: 'p' + i, group: W.people, label: W.names[i % 4] + ' ' + (i + 1), hint: '\u2066+1 555 01' + String(i).padStart(2, '0') + '\u2069', glyph: 'user' }))
+    .concat(Array.from({ length: 20 }, (_, i) => ({ id: 'g' + i, group: W.pages, label: W.page + ' ' + (i + 1), glyph: 'document' })));
+  palette.open();
+</script>
+</body>
+</html>

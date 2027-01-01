@@ -8,7 +8,7 @@
 //   (0.14.0) glyph="phone" shows that sheen glyph instead of the initials; tint="green" (a tint name, or "accent") sets the
 //   fill where the key would pick one, with or without a name; shape="square" (the stylesheet) makes it a tile:
 //   <sheen-avatar shape="square" size="s" glyph="phone" tint="green"></sheen-avatar>. A glyph or tint it doesn't know is
-//   left out, as if the attribute weren't there.
+//   left out, as if the attribute weren't there; the console gets an unknown glyph's name once (0.17.1).
 
 // "Maria Santos" → "MS": the first code point of each of the first n words, in capitals.
 function avatarInitials(name, n) {
@@ -59,7 +59,7 @@ class SheenAvatar extends HTMLElement {
       img.setAttribute('src', src);
       this.photo = img;
     }
-    var face = Object.prototype.hasOwnProperty.call(GLYPHS, mark) ? glyph(mark, 20) : name ? h('span', { text: avatarInitials(name, letters > 0 ? letters : 2) }) : glyph('user-fill', 22);
+    var face = (mark && glyphOrNone(mark, 20)) || (name ? h('span', { text: avatarInitials(name, letters > 0 ? letters : 2) }) : glyph('user-fill', 22));
     if (this.photo) this.replaceChildren(face, this.photo); else this.replaceChildren(face);
   }
 }

@@ -1,5 +1,8 @@
 /* The sheen elements (dist/sheen-elements.js): progress ring, drop zone, toasts, command palette, video, waveform,
    compare, timeline, transcript, node graph and tour. They draw in the light DOM, so these rules style them. */
+/* the hidden attribute hides every element the kit defines, whichever stylesheet sets its display (0.17.1). A new element
+   joins this list: the tests read the names the elements define and fail without it. */
+:where(sheen-glyph,sheen-progress-ring,sheen-drop-zone,sheen-toaster,sheen-command-palette,sheen-video,sheen-waveform,sheen-compare,sheen-timeline,sheen-transcript,sheen-node-graph,sheen-tour,sheen-hover-card,sheen-side-panel,sheen-scope-picker,sheen-menu-button,sheen-avatar,sheen-select,sheen-date-field,sheen-date-range,sheen-lookup,sheen-chart,sheen-qr-code)[hidden]{display:none!important}
 sheen-glyph{display:inline-flex;line-height:0}
 .sheen-glyph{flex:none}
 sheen-progress-ring{position:relative;display:inline-grid;place-items:center;inline-size:var(--sheen-ring-size,48px);block-size:var(--sheen-ring-size,48px)}
@@ -128,7 +131,6 @@ sheen-node-graph{position:relative;display:block;overflow:auto;min-block-size:32
 sheen-node-graph.sheen-connecting .sheen-graph-node{box-shadow:0 0 0 2px var(--sheen-warning)}
 
 sheen-tour{position:fixed;inset:0;z-index:1100;pointer-events:none}
-sheen-tour[hidden]{display:none}
 .sheen-tour-spot{position:fixed;border-radius:18px;box-shadow:0 0 0 9999px rgba(5,7,11,.62),0 0 0 2px var(--sheen-accent-text);transition:all .25s;pointer-events:none}
 .sheen-tour-card{position:fixed;inline-size:min(360px,calc(100vw - 24px));padding:18px;border-radius:22px;color:var(--sheen-text);pointer-events:auto;display:flex;flex-direction:column;gap:6px}
 .sheen-tour-card p{margin:0 0 8px}
@@ -140,9 +142,7 @@ sheen-tour[hidden]{display:none}
 @media (forced-colors: active){.sheen-tl-clip,.sheen-graph-node,.sheen-word[aria-selected="true"]{outline:1px solid CanvasText}}
 
 sheen-hover-card.sheen-glass{display:block;position:fixed;z-index:1000;inline-size:min(320px,calc(100vw - 24px));max-block-size:calc(100vh - 24px);overflow:auto;box-sizing:border-box;padding:14px;border-radius:16px}
-sheen-hover-card.sheen-glass[hidden]{display:none}
 sheen-side-panel.sheen-glass{position:fixed;inset-block:0;inset-inline-end:0;z-index:900;display:flex;flex-direction:column;inline-size:min(var(--sheen-panel-size,var(--sheen-size-panel)),100vw);padding:16px;overflow:auto}
-sheen-side-panel.sheen-glass[hidden]{display:none}
 /* class="sheen-small" is the 400px panel of an app's filters and editors (0.7.0), at no specificity: an app's class rule
    on the panel or an inline --sheen-panel-size wins over it; a value set on an ancestor does not, since this rule sets it
    on the panel itself. Menu buttons inside it take the dense size, as inside any .sheen-small box. The 440 and 400px are
