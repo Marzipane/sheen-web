@@ -158,6 +158,7 @@ The rules every element follows:
 - It takes every word from its attributes, already translated; it never shows text of its own.
 - It mirrors for `dir="rtl"`: positions use logical properties, and the arrow keys follow the reading direction.
 - It follows light and dark through the tokens, and stops moving under `prefers-reduced-motion`.
+- The `hidden` attribute hides it, whatever display its own rules set (every element from 0.17.1).
 
 Live stories for every element: `docs/elements.html` (open it from a local server or the demo site).
 

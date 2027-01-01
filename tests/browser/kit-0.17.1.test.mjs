@@ -53,3 +53,37 @@ for (const [query, lang, rtl] of LANGS) {
     } finally { await page.close(); }
   });
 }
+
+// ---- the hidden attribute
+
+// Every element the bundle defines, read from its own customElements.define() calls, so a new one can't be forgotten.
+const DEFINED = () => {
+  window.sheenDefined = [];
+  const define = customElements.define;
+  customElements.define = function (tag, ...rest) { window.sheenDefined.push(tag); return define.call(this, tag, ...rest); };
+};
+
+for (const [query, lang] of LANGS) {
+  test(`hidden (${lang}): the attribute hides every element the kit defines, in each of its looks, and without it each shows`, async () => {
+    const page = await open('tests/size/hidden.html', query, { init: DEFINED });
+    try {
+      const seen = await page.evaluate(() => window.sheenDefined.flatMap((tag) => {
+        // what some of them need to draw anything, then the classes and variants that set a display of their own
+        const base = { 'sheen-glyph': { name: 'play' }, 'sheen-qr-code': { text: 'a' } }[tag] ?? {};
+        const looks = [{}, { variant: 'control' }, { variant: 'control', glyph: 'more' }, { class: 'sheen-glass' }, { class: 'sheen-small sheen-solid' }, { position: 'top' }];
+        return looks.map((look) => {
+          const el = document.createElement(tag);
+          for (const [k, v] of Object.entries({ ...base, label: 'Name', ...look })) el.setAttribute(k, v);
+          document.querySelector('main').append(el);
+          const at = (hidden) => { el.hidden = hidden; return getComputedStyle(el).display; };
+          const shown = at(false), hidden = at(true), again = at(false);
+          el.remove();
+          return { what: `${tag} ${JSON.stringify(look)}`, tag, shown, hidden, again };
+        });
+      }));
+      assert.ok(new Set(seen.map((s) => s.tag)).size >= 23, 'every element was made');
+      assert.deepEqual(seen.filter((s) => s.hidden !== 'none').map((s) => s.what), [], 'still on the page with hidden');
+      assert.deepEqual(seen.filter((s) => s.shown === 'none' || s.again !== s.shown).map((s) => s.what), [], 'gone without hidden');
+    } finally { await page.close(); }
+  });
+}

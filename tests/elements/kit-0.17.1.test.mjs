@@ -3,10 +3,11 @@
 // and the rules; the layout and the pictures are in tests/browser/kit-0.17.1.test.mjs.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { page, plain } from './setup.mjs';
 
 const read = (p) => readFileSync(new URL('../../' + p, import.meta.url), 'utf8');
+const flat = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{};:,])\s*/g, '$1');
 
 // ---- an icon name the kit doesn't have
 
@@ -128,4 +129,14 @@ test('GlyphName: the type names each icon the elements have and no other', () =>
   assert.deepEqual([...union[0].matchAll(/'([^']+)'/g)].map((m) => m[1]), plain(page('').sheenElements.glyphNames()));
   // a page that declares window.sheenElements itself keeps its own types
   assert.doesNotMatch(types, /declare global|interface Window/);
+});
+
+// ---- the hidden attribute
+
+test('hidden: one rule names every element the kit defines, over any display their own rules set', () => {
+  const tags = readdirSync(new URL('../../src/elements/', import.meta.url))
+    .flatMap((f) => [...read('src/elements/' + f).matchAll(/\bdefine\('(sheen-[a-z-]+)'/g)].map((m) => m[1])).sort();
+  const rule = [...flat(read('dist/sheen.css')).matchAll(/:where\((sheen-[a-z,-]+)\)\[hidden\]\{display:none!important\}/g)].map((m) => m[1].split(','));
+  assert.equal(rule.length, 1, 'one rule');
+  assert.deepEqual([...rule[0]].sort(), tags);
 });
